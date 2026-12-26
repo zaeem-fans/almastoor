@@ -226,7 +226,7 @@ function table(){
     else if(can.k){ev='طلع لك K';todo='تقدر تسحب كرتين، واحد بعد الثاني'}
     else if(can.look){ev='طلع لك Q';todo='تقدر تشوف كرت واحد من كروتك'}
     else if(can.jack){ev='طلع لك J';todo='تقدر تبدّل كرتك مع كرت أي لاعب'}
-    else if(d.r==='J'){ev=V.kk?'J بعد K ما ينستخدم':'طلع لك J، بس ما في كروت تبدّل معها';todo=put}
+    else if(d.r==='J'){ev=V.kk?'J بعد K ما ينفعك':'طلع لك J، بس ما في كروت تبدّل معها';todo=put}
     else if(V.peek.length){const sh=!peekLeft(me.cards[V.peek[0]]?.id);ev=sh?'خلص الوقت':'تشوفه 5 ثواني بس';todo=sh?'ارمِ الـQ أو بدّله':'اضغط عليه مطوّل'}
     else{ev=`${kk} ${label(d)}، قيمته ${val(d)}`;todo=put}
   }
