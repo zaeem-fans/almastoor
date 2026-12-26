@@ -200,6 +200,16 @@ const badge=i=>{
   const w=i===V.me?(V.caller>=0?'دورك الأخير':'دورك'):V.drawn?(V.kk?(V.more?'سحب الأول':'سحب الثاني'):'سحب كرت'):'دوره';
   return `<span class="turn ${low()?'low':''}">${V.phase==='claim'?'رمى':w}${live_()?` <b id="clk">${V.left}</b><s style="transform:scaleX(${V.left/lim()})"></s>`:''}</span>`};
 const lim=()=>V.phase==='claim'?5:LIMIT,low=()=>live_()&&V.left<=(V.phase==='claim'?2:5);
+// أماكن المستور: كم لاعب فوق وكم على كل جنب، والكروت تكبر على قد المساحة
+const SEATS=[,[1,0],[0,1],[1,1],[2,1],[3,1],[2,2],[3,2],[4,2],[5,2]];
+const seatAt=(n,q)=>{ // q: ترتيبه بعدي، من يميني
+  const [t,s]=SEATS[n],side=j=>n>7||n===5?`calc(var(--sh)*${j+1.5} + ${5*(j+1)}px)`:n>5?`calc(var(--H)*${n===6?.07:.05} + var(--sh)*${j+.5} + ${6*j}px)`:`calc(var(--H)*${[,,.28,.36,.44][n]})`;
+  if(q<s)return `left:calc(100% - var(--sw)/2);top:${side(s-1-q)}`;
+  if(q>=s+t)return `left:calc(var(--sw)/2);top:${side(q-s-t)}`;
+  const i=q-s;return `left:${t>3?`calc(100% - var(--sw)/2 - (100% - var(--sw))*${i/(t-1)})`:`calc(50% + (var(--sw) + 8px)*${(t-1)/2-i})`};top:calc(var(--sh)/2)`;
+};
+const seatW=n=>({5:'(var(--H)*.96 - 6px)/2',6:'(var(--H)*.93 - 6px)/2',7:'(var(--H)*.95 - 6px)/2',8:'(var(--H) - 10px)/3',9:'(var(--H) - 10px)/3'}[n]||'var(--H)');
+const wide=n=>({6:4,7:5,8:4,9:5}[n]||4); // كم خانة جنب بعض في أعرض صف
 function table(){
   const v=V.me,me=V.p[v],k=V.p.length,mine=V.turn===v&&!V.auto,d=V.drawn,can=V.can;
   // خطوتي الحالية
@@ -210,8 +220,8 @@ function table(){
   else if(U.m)ph=U.m;
   const tgt=ph==='jr'||(ph==='jb'&&U.sel>=0)||(ph==='jt'&&U.from<0);
   let ops='';
-  for(let q=1;q<k;q++){const i=(v+q)%k,x=V.p[i],hit=tgt&&(ph!=='jt'||x.cards.length),t=hit?'button':'div',l=100-POS[k-1][q-1][0],p=POS[k-1][q-1][1];
-    ops+=`<${t} class="op ${V.turn===i&&V.phase!=='peek'?'on':''} ${hit||(ph==='jt'&&U.from===i)?'tgt':''} ${x.away?'gone':''}" style="--p:${COL[i]};left:${l}%;top:${p}%" data-s="${i}" ${hit?`data-a="tgt" data-i="${i}"`:''}>${badge(i)}<strong>${pill(i)}</strong><span class="cs" style="--k:${Math.ceil(most(x.cards)/2)}">${slots(x.cards,c=>face(c,{z:'h'+i,no:c.n,cls:c.pub?'pub':''}))}</span></${t}>${mark(i,`left:${l}%;top:${p}%`)}`}
+  for(let q=1;q<k;q++){const i=(v+q)%k,x=V.p[i],hit=tgt&&(ph!=='jt'||x.cards.length),t=hit?'button':'div',at=seatAt(k-1,q-1);
+    ops+=`<${t} class="op ${V.turn===i&&V.phase!=='peek'?'on':''} ${hit||(ph==='jt'&&U.from===i)?'tgt':''} ${x.away?'gone':''}" style="--p:${COL[i]};${at}" data-s="${i}" ${hit?`data-a="tgt" data-i="${i}"`:''}>${badge(i)}<strong>${pill(i)}</strong><span class="cs" style="--k:${Math.ceil(most(x.cards)/2)}">${slots(x.cards,c=>face(c,{z:'h'+i,no:c.n,cls:c.pub?'pub':''}))}</span></${t}>${mark(i,at)}`}
   const pick=ph==='jt'&&U.from>=0,a={peek:me.cards.filter(c=>c.r).length<2?'peek':'',drawn:'swap',jb:'sel',jo:'sel',burn:'burn',burn2:'burn',q:'look',take:'takeit'}[ph],list=pick?V.p[U.from].cards:me.cards,k2=Math.ceil(most(list)/2);
   const hand=slots(list,(c,i)=>{const no=c.n,sec=!pick&&c.r&&c.id!==V.show,left=sec?peekLeft(c.id):0,shut=sec&&!left;if(shut)c={id:c.id,seen:true};const hide=sec&&!shut;
     return `${face(pick?{...c,id:0}:c,{z:'h'+v,i,no,a:hide?'see':pick?'grab':shut&&ph==='peek'?'':a,cls:(hide?`seen sec ${H?.i===i?'held':''} `:c.r?'':c.pub?'pub ':c.seen?'seen ':'')+(!pick&&U.sel===i?'sel':''),al:pick?`كرت ${no} عند ${esc(V.p[U.from].n)}`:`كرتك رقم ${no}`})}${hide?`<s class="cd" style="animation-delay:${left-SEE}ms"></s>`:''}`});
@@ -247,10 +257,10 @@ function table(){
   const acts=ph==='turn'?go('draw','اسحب','go')+(can.pick?go('pickup','خذ '+V.top.r):'')+(can.burn?go('tryburn','احرق '+can.burn):'')
     :ph==='burn2'?go('enough','بس كرت واحد'):ph==='second'?go('second','اسحب الثاني','go'):['burn','jo','jt','q','take'].includes(ph)?go('back','رجوع')
     :ph==='drawn'?(can.k?go('two','اسحب كرتين','go'):'')+(can.look?go('queen','شوف كرت','go'):'')+(can.jack?go('usej','بدّل مع لاعب','go'):'')+go('drop','ارمه'):'';
-  return `<div class="ring ${k>6?'crowd':''}"><div class="felt"></div>${[[19.5,67,58],[80.5,67,-58]].map(([l,p,r])=>`<svg class="way" viewBox="0 0 24 24" style="left:${l}%;top:${p}%;rotate:${r}deg" aria-hidden="true"><path d="M8 5l8 7-8 7"/></svg>`).join('')}
+  return `<div class="ring big ${k>6?'crowd':''}" style="--hl:${seatW(k-1)};--n:${wide(k-1)}"><div class="felt"></div>${[[19.5,67,58],[80.5,67,-58]].map(([l,p,r])=>`<svg class="way" viewBox="0 0 24 24" style="left:${l}%;top:${p}%;rotate:${r}deg" aria-hidden="true"><path d="M8 5l8 7-8 7"/></svg>`).join('')}
   <div class="mid"><div class="now" style="--p:${mine?'var(--gold)':COL[V.turn]}">${now}</div>
   <div class="pile">${ph==='turn'||ph==='second'?`<button class="c back stack pick" id="deck" data-a="${ph==='turn'?'draw':'second'}" aria-label="اسحب كرت"></button>`:'<span class="c back stack" id="deck"></span>'}</div>
-  <div class="pile heap">${(V.under||[]).map(c=>`<span style="rotate:${(c.id*37)%49-24}deg;translate:${(c.id*13)%17-8}px ${(c.id*7)%15-7}px">${face(c,{z:'d'})}</span>`).join('')}${V.top?face(V.top,{z:'d',a:ph==='turn'&&can.pick?'pickup':''}):'<span class="c slot"></span>'}</div></div>${ops}
+  <div class="pile heap">${(V.under||[]).map(c=>`<span style="rotate:${(c.id*37)%49-24}deg;translate:${(c.id*13)%17-8}px ${(c.id*7)%15-7}px">${face(c,{z:'d'})}</span>`).join('')}${V.top?face(V.top,{z:'d',a:ph==='turn'&&can.pick?'pickup':''}):'<span class="c slot"></span>'}</div></div><div class="seats">${ops}</div>
   <div class="say" aria-live="polite">${ev?`<small>${rich(ev)}</small>`:''}<b>${rich(todo)}</b></div></div>
   <section class="me"><div class="mine">${ph==='turn'&&can.call?'<button class="fin" data-a="call">إنهاء الجولة</button>':''}<div data-s="${v}">${badge(v)}${pill(v)}</div>${micBtn()}</div><div class="hand" style="--k:${k2}">${hand}</div>
   <div class="acts">${acts}</div></section>`;

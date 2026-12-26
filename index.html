@@ -146,13 +146,18 @@ button:disabled{opacity:.5;cursor:default}
 .op.gone{opacity:.62}
 /* الطاولة الدائرية */
 .pl{display:inline-block;background:var(--p);color:#22040c;border-radius:8px;padding:0 9px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;white-space:nowrap}
-:root{--h:clamp(40px,min(17vw,7.3dvh),70px);--rest:calc(224px + var(--h)*2.84)}
+:root{--h:clamp(40px,min(17.6vw,7.7dvh),72px);--rest:calc(224px + var(--h)*2.84)}
 .ring{position:relative;width:100%;max-width:min(500px,calc((100dvh - var(--rest) - env(safe-area-inset-top) - env(safe-area-inset-bottom))/1.08));min-width:min(100%,196px);container-type:inline-size;aspect-ratio:1/1.08;margin:20px auto 14px}
 .felt{position:absolute;inset:7% 9% 5%;border-radius:50%;background:radial-gradient(closest-side,#5d0b20 0,var(--deep) 91%,var(--ink) 91.5%,var(--ink) 92.5%,transparent 93%),repeating-conic-gradient(var(--black) 0 6deg,var(--ink) 6deg 9deg,var(--red) 9deg 12deg,var(--ink) 12deg 15deg);box-shadow:0 8px 0 #0004}
 .op{position:absolute;translate:-50% -50%;width:max(21%,60px);min-height:44px;background:var(--bg);border-radius:14px;padding:4px 2px 5px;text-align:center;font-weight:400;box-shadow:0 0 0 2px #0005}
 .op strong{display:block;font-size:14px}.op .pl{padding:0 6px;font-size:13px}
 .crowd .op{width:max(17.5%,56px)}.crowd .op .cs{--w2:min(4.7cqw,calc((16cqw - (var(--k) - 1)*3px)/var(--k)))}.crowd .op .pl{padding:0 4px}.crowd .turn{padding-inline:6px}
 @container (max-width:240px){.say small{display:none!important}}
+/* المستور: الطاولة تطول إذا في مساحة، وكروت اللاعبين تاخذ أكبر مقاس يناسب عددهم */
+.ring.big{--av:calc(100dvh - var(--rest) - env(safe-area-inset-top) - env(safe-area-inset-bottom));--Wr:max(196px,min(100vw - 32px,500px,var(--av)/1.08));--H:max(var(--Wr)*1.08,min(var(--av),var(--Wr)*1.25));--W:min(100vw - 32px,560px);width:var(--Wr);max-width:none;min-width:0;height:var(--H);aspect-ratio:auto}
+.big .seats{--cw:max(12px,min(40px,((var(--W) - 57cqw)/2 - 13px)/2,((var(--W) - 32px)/var(--n) - 13px)/2,(var(--hl) - 36px)/2.84,(var(--H)*.53 - 12.1cqw - 40px)/2.84));--sw:max(54px,var(--cw)*2 + 13px);--sh:calc(var(--cw)*2.84 + 36px);position:absolute;top:0;left:50%;translate:-50% 0;width:var(--W);height:100%;pointer-events:none}.seats>*{pointer-events:auto}
+.big .op,.big.crowd .op{width:var(--sw)}.big .op .cs,.big.crowd .op .cs{--w2:min(var(--cw),calc((var(--cw)*2 + 3px - (var(--k) - 1)*3px)/var(--k)))}.big .mk{translate:calc(-50% + var(--sw)/2) 6px}
+.big .op .no{font-size:calc(var(--w)*.56);line-height:1.2;width:auto;height:auto}.big .op .c.back{box-shadow:inset 0 0 0 calc(var(--w)*.07) var(--red)}
 /* كل كرتين جنب بعض وتحتهم كرتين. الكرت الزايد يفتح عمود جديد */
 .no{font:700 15px/22px 'Readex Pro',Tahoma,sans-serif;font-style:normal;text-align:center;pointer-events:none;position:absolute;left:50%;top:50%;translate:-50% -50%;width:22px;height:22px;border-radius:50%;background:var(--card,#fffdf6);color:#17131a}.c:not(.back):not(.gap):not(.sec) .no,.c.held .no{left:4px;top:auto;bottom:4px;translate:none;width:auto;height:auto;background:none;font-size:13px;line-height:1.2;opacity:.6}.c.sec .no{visibility:visible!important}.c.gap{position:relative;background:none;box-shadow:none;border:2px dashed #fff5}.c.gap .no{background:none;color:#fff9}.op .no{padding:0;font-size:12px;line-height:14px;width:14px;height:14px;background:none;color:#fff}.op .c.back::before{display:none}.op .c:not(.back):not(.gap) .no{display:none}.op .cs>span{display:block;line-height:0}
 .op .cs{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;justify-content:center;gap:3px;margin-top:3px;--w2:min(5.3cqw,calc((20cqw - (var(--k) - 1)*3px)/var(--k)))}
@@ -951,6 +956,16 @@ const badge=i=>{
   const w=i===V.me?(V.caller>=0?'دورك الأخير':'دورك'):V.drawn?(V.kk?(V.more?'سحب الأول':'سحب الثاني'):'سحب كرت'):'دوره';
   return `<span class="turn ${low()?'low':''}">${V.phase==='claim'?'رمى':w}${live_()?` <b id="clk">${V.left}</b><s style="transform:scaleX(${V.left/lim()})"></s>`:''}</span>`};
 const lim=()=>V.phase==='claim'?5:LIMIT,low=()=>live_()&&V.left<=(V.phase==='claim'?2:5);
+// أماكن المستور: كم لاعب فوق وكم على كل جنب، والكروت تكبر على قد المساحة
+const SEATS=[,[1,0],[0,1],[1,1],[2,1],[3,1],[2,2],[3,2],[4,2],[5,2]];
+const seatAt=(n,q)=>{ // q: ترتيبه بعدي، من يميني
+  const [t,s]=SEATS[n],side=j=>n>7||n===5?`calc(var(--sh)*${j+1.5} + ${5*(j+1)}px)`:n>5?`calc(var(--H)*${n===6?.07:.05} + var(--sh)*${j+.5} + ${6*j}px)`:`calc(var(--H)*${[,,.28,.36,.44][n]})`;
+  if(q<s)return `left:calc(100% - var(--sw)/2);top:${side(s-1-q)}`;
+  if(q>=s+t)return `left:calc(var(--sw)/2);top:${side(q-s-t)}`;
+  const i=q-s;return `left:${t>3?`calc(100% - var(--sw)/2 - (100% - var(--sw))*${i/(t-1)})`:`calc(50% + (var(--sw) + 8px)*${(t-1)/2-i})`};top:calc(var(--sh)/2)`;
+};
+const seatW=n=>({5:'(var(--H)*.96 - 6px)/2',6:'(var(--H)*.93 - 6px)/2',7:'(var(--H)*.95 - 6px)/2',8:'(var(--H) - 10px)/3',9:'(var(--H) - 10px)/3'}[n]||'var(--H)');
+const wide=n=>({6:4,7:5,8:4,9:5}[n]||4); // كم خانة جنب بعض في أعرض صف
 function table(){
   const v=V.me,me=V.p[v],k=V.p.length,mine=V.turn===v&&!V.auto,d=V.drawn,can=V.can;
   // خطوتي الحالية
@@ -961,8 +976,8 @@ function table(){
   else if(U.m)ph=U.m;
   const tgt=ph==='jr'||(ph==='jb'&&U.sel>=0)||(ph==='jt'&&U.from<0);
   let ops='';
-  for(let q=1;q<k;q++){const i=(v+q)%k,x=V.p[i],hit=tgt&&(ph!=='jt'||x.cards.length),t=hit?'button':'div',l=100-POS[k-1][q-1][0],p=POS[k-1][q-1][1];
-    ops+=`<${t} class="op ${V.turn===i&&V.phase!=='peek'?'on':''} ${hit||(ph==='jt'&&U.from===i)?'tgt':''} ${x.away?'gone':''}" style="--p:${COL[i]};left:${l}%;top:${p}%" data-s="${i}" ${hit?`data-a="tgt" data-i="${i}"`:''}>${badge(i)}<strong>${pill(i)}</strong><span class="cs" style="--k:${Math.ceil(most(x.cards)/2)}">${slots(x.cards,c=>face(c,{z:'h'+i,no:c.n,cls:c.pub?'pub':''}))}</span></${t}>${mark(i,`left:${l}%;top:${p}%`)}`}
+  for(let q=1;q<k;q++){const i=(v+q)%k,x=V.p[i],hit=tgt&&(ph!=='jt'||x.cards.length),t=hit?'button':'div',at=seatAt(k-1,q-1);
+    ops+=`<${t} class="op ${V.turn===i&&V.phase!=='peek'?'on':''} ${hit||(ph==='jt'&&U.from===i)?'tgt':''} ${x.away?'gone':''}" style="--p:${COL[i]};${at}" data-s="${i}" ${hit?`data-a="tgt" data-i="${i}"`:''}>${badge(i)}<strong>${pill(i)}</strong><span class="cs" style="--k:${Math.ceil(most(x.cards)/2)}">${slots(x.cards,c=>face(c,{z:'h'+i,no:c.n,cls:c.pub?'pub':''}))}</span></${t}>${mark(i,at)}`}
   const pick=ph==='jt'&&U.from>=0,a={peek:me.cards.filter(c=>c.r).length<2?'peek':'',drawn:'swap',jb:'sel',jo:'sel',burn:'burn',burn2:'burn',q:'look',take:'takeit'}[ph],list=pick?V.p[U.from].cards:me.cards,k2=Math.ceil(most(list)/2);
   const hand=slots(list,(c,i)=>{const no=c.n,sec=!pick&&c.r&&c.id!==V.show,left=sec?peekLeft(c.id):0,shut=sec&&!left;if(shut)c={id:c.id,seen:true};const hide=sec&&!shut;
     return `${face(pick?{...c,id:0}:c,{z:'h'+v,i,no,a:hide?'see':pick?'grab':shut&&ph==='peek'?'':a,cls:(hide?`seen sec ${H?.i===i?'held':''} `:c.r?'':c.pub?'pub ':c.seen?'seen ':'')+(!pick&&U.sel===i?'sel':''),al:pick?`كرت ${no} عند ${esc(V.p[U.from].n)}`:`كرتك رقم ${no}`})}${hide?`<s class="cd" style="animation-delay:${left-SEE}ms"></s>`:''}`});
@@ -998,10 +1013,10 @@ function table(){
   const acts=ph==='turn'?go('draw','اسحب','go')+(can.pick?go('pickup','خذ '+V.top.r):'')+(can.burn?go('tryburn','احرق '+can.burn):'')
     :ph==='burn2'?go('enough','بس كرت واحد'):ph==='second'?go('second','اسحب الثاني','go'):['burn','jo','jt','q','take'].includes(ph)?go('back','رجوع')
     :ph==='drawn'?(can.k?go('two','اسحب كرتين','go'):'')+(can.look?go('queen','شوف كرت','go'):'')+(can.jack?go('usej','بدّل مع لاعب','go'):'')+go('drop','ارمه'):'';
-  return `<div class="ring ${k>6?'crowd':''}"><div class="felt"></div>${[[19.5,67,58],[80.5,67,-58]].map(([l,p,r])=>`<svg class="way" viewBox="0 0 24 24" style="left:${l}%;top:${p}%;rotate:${r}deg" aria-hidden="true"><path d="M8 5l8 7-8 7"/></svg>`).join('')}
+  return `<div class="ring big ${k>6?'crowd':''}" style="--hl:${seatW(k-1)};--n:${wide(k-1)}"><div class="felt"></div>${[[19.5,67,58],[80.5,67,-58]].map(([l,p,r])=>`<svg class="way" viewBox="0 0 24 24" style="left:${l}%;top:${p}%;rotate:${r}deg" aria-hidden="true"><path d="M8 5l8 7-8 7"/></svg>`).join('')}
   <div class="mid"><div class="now" style="--p:${mine?'var(--gold)':COL[V.turn]}">${now}</div>
   <div class="pile">${ph==='turn'||ph==='second'?`<button class="c back stack pick" id="deck" data-a="${ph==='turn'?'draw':'second'}" aria-label="اسحب كرت"></button>`:'<span class="c back stack" id="deck"></span>'}</div>
-  <div class="pile heap">${(V.under||[]).map(c=>`<span style="rotate:${(c.id*37)%49-24}deg;translate:${(c.id*13)%17-8}px ${(c.id*7)%15-7}px">${face(c,{z:'d'})}</span>`).join('')}${V.top?face(V.top,{z:'d',a:ph==='turn'&&can.pick?'pickup':''}):'<span class="c slot"></span>'}</div></div>${ops}
+  <div class="pile heap">${(V.under||[]).map(c=>`<span style="rotate:${(c.id*37)%49-24}deg;translate:${(c.id*13)%17-8}px ${(c.id*7)%15-7}px">${face(c,{z:'d'})}</span>`).join('')}${V.top?face(V.top,{z:'d',a:ph==='turn'&&can.pick?'pickup':''}):'<span class="c slot"></span>'}</div></div><div class="seats">${ops}</div>
   <div class="say" aria-live="polite">${ev?`<small>${rich(ev)}</small>`:''}<b>${rich(todo)}</b></div></div>
   <section class="me"><div class="mine">${ph==='turn'&&can.call?'<button class="fin" data-a="call">إنهاء الجولة</button>':''}<div data-s="${v}">${badge(v)}${pill(v)}</div>${micBtn()}</div><div class="hand" style="--k:${k2}">${hand}</div>
   <div class="acts">${acts}</div></section>`;
