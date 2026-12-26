@@ -1,5 +1,5 @@
 // محرك اللعبة: نفسه يشتغل في المتصفح (ضد البوتات) وعلى الخادم (غرف الأونلاين)
-export const LIMIT = 30, GOAL = 100;
+export const LIMIT = 20, GOAL = 100;
 export const SLOW = { turn: 2400, draw: 3600, act: 4400, show: 4600 };
 const RK = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
 export const red = c => c.s === 'h' || c.s === 'd' || c.s === 'R';
@@ -78,8 +78,9 @@ export class Game {
   drop(late) { const S = this.S, c = S.drawn; this.toss(c); S.ev = late ? `خلص وقت ${N(S.turn)}!|انرمى ${label(c)}` : `${N(S.turn)} رمى ${label(c)}`; this.end(); }
   pickup(i) { const S = this.S, c = S.disc.pop(), o = this.cur.cards[i]; c.k = this.all(); this.cur.cards[i] = c; this.toss(o); S.pick = o.id; S.ev = `${N(S.turn)} أخذ ${label(c)} من الميدان، وطلع من يده ${label(o)}`; this.end(); }
   burn(i) {
-    const S = this.S, c = this.cur.cards[i], was = S.fresh; S.pick = 0; S.fresh = null;
-    if (c.r === was) { this.cur.cards.splice(i, 1); S.disc.push(c); S.ev = `${N(S.turn)} حرق ${label(c)}! باقي عنده ${this.cur.cards.length}`; return this.end(); }
+    const S = this.S, c = this.cur.cards[i], was = S.fresh; S.pick = 0;
+    if (c.r === was) { S.fresh = null; this.cur.cards.splice(i, 1); S.disc.push(c); S.ev = `${N(S.turn)} حرق ${label(c)}! باقي عنده ${this.cur.cards.length}`; return this.end(); }
+    // غلط: الرقم يظل في الميدان، واللي بعده يقدر يحرقه
     c.k = this.all(); S.show = c.id; S.phase = 'show'; S.ev = `${N(S.turn)} رمى بالغلط!|هذا ${label(c)} مو ${was}`; this.later('penalty', SLOW.show); this.sync();
   }
   penalty() { const S = this.S, c = this.take(true); S.show = 0; c.k = []; this.cur.cards.push(c); S.ev = `انزاد على ${N(S.turn)} كرت|وانتقل الدور للي بعده`; this.end(); }

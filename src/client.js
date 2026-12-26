@@ -26,7 +26,7 @@ const WHY={none:'ما في غرفة بهالرقم. تأكد من الرقم',st
 function room(code,mk){
   let key=store.get('mst-key');if(!key){key=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');store.set('mst-key',key)}
   let ws,off=false,tries=0,ok=false,ping=0;
-  const quit=e=>{off=true;clearInterval(ping);try{ws.close()}catch{}if(R===api){R=null;L=V=null;store.set('mst-room',null);note=e||'';busy=false;render()}};
+  const quit=e=>{off=true;clearInterval(ping);try{ws.close()}catch{}if(R===api){R=null;L=V=null;store.set('mst-room',null);note=e||'';page=e?'on':page;busy=false;render()}};
   const open=()=>{
     if(off)return;
     const w=ws=new WebSocket(`${SERVERS[srv%SERVERS.length]}/ws/${code}`);
@@ -116,26 +116,49 @@ const live_=()=>['turn','drawn','second','bot'].includes(V.phase)||(!!R&&V.phase
 /* ---------- الرسم ---------- */
 const pill=i=>`<span class="pl" style="--p:${COL[i]}">${esc(V.p[i].n)}</span>`;
 const rich=t=>esc(t).replace(/§(\d)§/g,(_,i)=>V.p[i]?pill(+i):'');
+let scr='';
 function render(){
-  const s=V?(V.phase==='end'?'end':'game'):L?'lobby':'home';
+  const s=V?(V.phase==='end'?'end':'game'):L?'lobby':'home';document.body.className='s-'+s;if(s!=='home')page=R?'on':'bots';
   $('bQuit').hidden=s==='home';$('ttl').hidden=s==='home';$('bBoard').hidden=s!=='game';
   if(!R)$('net').hidden=true;
   const f=document.activeElement?.id;
   M.innerHTML=s==='home'?home():s==='lobby'?lobby():s==='end'?results():table();
   if(f&&s==='home')$(f)?.focus();
+  if(s!==scr){scr=s;M.scrollTop=0}
+  $('bQuit').textContent=s==='home'?'رجوع':'خروج';if(s==='home'){$('bQuit').hidden=page==='home';$('ttl').hidden=true}
 }
+const IC={ // أيقونتين الشاشة الأولى
+  on:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16a34 34 0 100 68 34 34 0 000-68z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M16 50h68M50 16c-22 20-22 48 0 68M50 16c22 20 22 48 0 68" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="24" cy="74" r="13" fill="#4fd8d0"/><path d="M4 100c0-26 40-26 40 0z" fill="#4fd8d0"/><circle cx="76" cy="74" r="13" fill="#ff9a4d"/><path d="M56 100c0-26 40-26 40 0z" fill="#ff9a4d"/></svg>',
+  bot:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8v14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="8" r="6" fill="#ffc02e"/><rect x="18" y="22" width="64" height="52" rx="16" fill="currentColor"/><rect x="6" y="38" width="9" height="20" rx="4" fill="currentColor"/><rect x="85" y="38" width="9" height="20" rx="4" fill="currentColor"/><circle cx="37" cy="45" r="7.5" fill="#d3122f"/><circle cx="63" cy="45" r="7.5" fill="#d3122f"/><path d="M37 61h26" stroke="#17131a" stroke-width="5" stroke-linecap="round"/><path d="M26 100c0-26 48-26 48 0z" fill="currentColor"/></svg>'};
+let page='home'; // home / on / bots
 function home(){
-  const n=seats.length-1;
-  return `<div class="home"><div class="hero"><div class="disc"></div><div class="fan" aria-hidden="true">${[{r:'10',s:'h'},{r:'K',s:'s'},{r:'JK',s:'R'},{}].map(c=>face(c)).join('')}</div></div>
-  <h2>المستور</h2>
-  <div class="set"><label for="n0">اسمك</label><input id="n0" maxlength="14" value="${esc(seats[0].n)}" autocomplete="off">
-  ${note?`<p class="note" role="alert">${esc(note)}</p>`:''}
-  ${ONLINE?`<section><h3>مع ربعك أونلاين</h3>
+  const n=seats.length-1,err=note?`<p class="note" role="alert">${esc(note)}</p>`:'',name=`<label for="n0">اسمك</label><input id="n0" maxlength="14" value="${esc(seats[0].n)}" autocomplete="off">`;
+  if(busy&&page==='home')return '<div class="home wait"><h2>المستور</h2><p>نرجعك لغرفتك...</p></div>';
+  if(page==='on')return `<div class="set sub"><div class="ico">${IC.on}</div><h2>أونلاين</h2>${name}${err}
     <button class="go" data-a="create" ${busy?'disabled':''}>${busy?'لحظة...':'أنشئ غرفة'}</button>
-    <div class="join"><input id="code" inputmode="numeric" maxlength="5" placeholder="رقم الغرفة" aria-label="رقم الغرفة" autocomplete="off" value="${esc(wantCode)}"><button data-a="join" ${busy?'disabled':''}>ادخل</button></div></section>`:''}
-  <section><h3 id="lb">ضد البوتات</h3><div class="cnt" role="group" aria-labelledby="lb">${[1,2,3,4,5].map(i=>`<button data-a="count" data-i="${i}" aria-pressed="${i===n}" aria-label="${i} بوت">${i}</button>`).join('')}</div>
-  <button class="${ONLINE?'alt':'go'}" data-a="start">العب ضد ${n===1?'بوت واحد':n===2?'بوتين':n+' بوتات'}</button>
-  <details><summary>غيّر أسماء البوتات</summary>${seats.slice(1).map((s,i)=>`<input id="n${i+1}" maxlength="14" value="${esc(s.n)}" aria-label="اسم البوت ${i+1}" style="border-inline-start:10px solid ${COL[i+1]}">`).join('')}</details></section></div></div>`;
+    <p class="or">أو ادخل غرفة ربعك</p>
+    <div class="join"><input id="code" inputmode="numeric" maxlength="5" placeholder="رقم الغرفة" aria-label="رقم الغرفة" autocomplete="off" value="${esc(wantCode)}"><button data-a="join" ${busy?'disabled':''}>ادخل</button></div></div>`;
+  if(page==='bots')return `<div class="set sub"><div class="ico">${IC.bot}</div><h2>ضد البوتات</h2>${name}
+    <span class="lb" id="lb">كم بوت تلعب ضده؟</span><div class="cnt" role="group" aria-labelledby="lb">${[1,2,3,4,5].map(i=>`<button data-a="count" data-i="${i}" aria-pressed="${i===n}" aria-label="${i} بوت">${i}</button>`).join('')}</div>
+    <button class="go" data-a="start">ابدأ اللعب</button>
+    <details><summary>غيّر أسماء البوتات</summary>${seats.slice(1).map((s,i)=>`<input id="n${i+1}" maxlength="14" value="${esc(s.n)}" aria-label="اسم البوت ${i+1}" style="border-inline-start:10px solid ${COL[i+1]}">`).join('')}</details></div>`;
+  return `<div class="home"><div class="hero"><div class="disc"></div><div class="fan" aria-hidden="true">${[{r:'10',s:'h'},{r:'K',s:'s'},{r:'JK',s:'R'},{}].map(c=>face(c)).join('')}</div></div>
+  <h2>المستور</h2>${err}
+  <div class="tiles">${ONLINE?`<button data-a="page" data-i="1">${IC.on}<b>أونلاين</b><small>غرفة مع ربعك</small></button>`:''}<button data-a="page" data-i="2">${IC.bot}<b>ضد البوتات</b><small>من 1 إلى 5</small></button></div>
+  <div class="more"><button data-a="video">فيديو القوانين</button>${ONLINE&&!APP?'<button class="go" data-a="install">ثبّت اللعبة</button>':''}</div></div>`;
+}
+/* ---------- التثبيت ---------- */
+const APP=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let ask=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
+addEventListener('appinstalled',()=>{ask=null;$('inst').close()});
+async function install(){
+  if(ask){const e=ask;ask=null;await e.prompt();return}
+  const inApp=/FBAN|FBAV|Instagram|Snapchat|Twitter|TikTok|musical_ly/i.test(navigator.userAgent);
+  $('how').innerHTML=(IOS?[...(inApp?['افتح الرابط في Safari أول: اضغط النقاط الثلاث واختر الفتح في المتصفح']:[]),'اضغط زر المشاركة <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#0a7aff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 6.5L12 3l4 3.5M7 10H5v11h14V10h-2"/></svg>','انزل واختر <b>إضافة إلى الشاشة الرئيسية</b>','اضغط <b>إضافة</b>']
+    :['افتح قائمة المتصفح (النقاط الثلاث)','اختر <b>تثبيت التطبيق</b> أو <b>إضافة إلى الشاشة الرئيسية</b>','اضغط <b>تثبيت</b>']).map(x=>`<li>${x}</li>`).join('');
+  $('inst').showModal();
 }
 let wantCode=(location.hash.match(/^#(\d{5})$/)||[])[1]||'';
 function lobby(){
@@ -171,7 +194,7 @@ function table(){
   const kk=V.kk?(V.more?'الأول:':'الثاني:'):'سحبت';
   let [ev,todo]=V.ev.includes('|')?V.ev.split('|'):['',V.ev];
   const flat=V.ev.replace('|',' ');
-  if(ph==='peek'){ev=R?'معك 30 ثانية':'';todo=a?'اضغط كرتين عشان تشوفهم':'احفظهم زين!'}
+  if(ph==='peek'){ev=R?`معك ${LIMIT} ثانية`:'';todo=a?'اضغط كرتين عشان تشوفهم':'احفظهم زين!'}
   if(ph==='wait'){ev='';todo='ننتظر الباقين يحفظون كروتهم'}
   if(ph==='turn'){ev=flat;todo=can.pick?`اسحب كرت، أو خذ ${V.top.r}`:'اسحب كرت'}
   if(ph==='second'){ev=flat;todo='اسحب الكرت الثاني'}
@@ -230,6 +253,8 @@ const ui=(m,x={})=>{U={m,sel:-1,from:-1,...x};render()};
 const A={
   count(n){while(seats.length>n+1)seats.pop();while(seats.length<n+1)seats.push({n:BOTS.find(b=>!seats.some(s=>s.n===b))||'بوت',b:true});saveSeats();render()},
   start(){note='';local();V=null;G.deal(seats.map((s,i)=>({n:s.n.replace(/[§|]/g,'').trim()||(i?`بوت ${i}`:'أنت'),b:s.b})))},
+  page(i){page=i===1?'on':'bots';note='';render();M.scrollTop=0},install,
+  video(){$('film').showModal();const v=$('vid');if(!v.src)v.src=v.dataset.src;v.currentTime=0;v.play().catch(()=>{})},
   create(){if(named())create()},
   join(){const c=$('code').value.replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x)).replace(/\D/g,'');wantCode=c;if(!named())return;if(c.length!==5){note='رقم الغرفة 5 أرقام';return render()}room(c)},
   async share(){const url=`${location.origin}/#${L.code}`,text=`تعال العب معي المستور! رقم الغرفة ${L.code}`;
@@ -246,20 +271,25 @@ const A={
 M.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](+b.dataset.i)});
 M.addEventListener('input',e=>{if(/^n\d$/.test(e.target.id)){seats[+e.target.id[1]].n=e.target.value;saveSeats()}if(e.target.id==='code')wantCode=e.target.value});
 M.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='code')A.join()});
-$('bQuit').onclick=()=>{if(R&&V&&V.phase!=='end')$('sure').showModal();else quit()};
+$('bQuit').onclick=()=>{if(!V&&!L){page='home';note='';if(R)R.leave();return render()}if(R&&V&&V.phase!=='end')$('sure').showModal();else quit()};
 $('bYes').onclick=()=>{$('sure').close();quit()};$('bNo').onclick=()=>$('sure').close();
 const icon=()=>{$('bSnd').setAttribute('aria-pressed',!mute);$('bSnd').setAttribute('aria-label',mute?'شغّل الصوت':'اقفل الصوت');$('waves').setAttribute('d',mute?'M16 9l6 6M22 9l-6 6':'M16 8.5a5 5 0 010 7M19 5.5a9 9 0 010 13')};
 $('bSnd').onclick=()=>{mute=!mute;store.set('mst-mute',mute);icon();snd('mine')};icon();
 addEventListener('pointerdown',()=>{if(AC&&AC.state!=='running')AC.resume()});
 $('bRules').onclick=()=>{$('rules').showModal();$('rules').scrollTop=0};
 $('bBoard').onclick=()=>{$('bt').innerHTML=board();$('board').showModal()};
-$('bC2').onclick=()=>$('board').close();$('bClose').onclick=()=>$('rules').close();
+$('bC2').onclick=()=>$('board').close();$('bClose').onclick=()=>$('rules').close();$('bVid').onclick=()=>{$('rules').close();A.video()};$('film').addEventListener('close',()=>$('vid').pause());$('bV2').onclick=()=>$('film').close();$('bI2').onclick=()=>$('inst').close();
 $('sp').innerHTML=[[{r:'K',s:'s'},'ترميه وتسحب كرتين: تشوف الأول وتبدّله أو ترميه، وبعدها تسحب الثاني. إذا طلع واحد منهم J ما تقدر تستخدمه'],[{r:'Q',s:'h'},'تشوف كرت واحد من كروتك، أي كرت تختاره، حتى لو شفته من قبل'],[{r:'J',s:'s'},'تبدّل كرت من كروتك مع أي كرت عند أي لاعب، بدون ما تشوفه'],[{r:'JK',s:'R'},'تزيد أي لاعب كرت من التوزيعة'],[{r:'JK',s:'B'},'تعطي أي لاعب كرت من كروتك']].map(([c,x])=>`<div class="sp">${face(c)}<div>${x}</div></div>`).join('');
 $('vals').innerHTML=[[{r:'10',s:'h'},0],[{r:'10',s:'s'},10],[{r:'A',s:'s'},1],[{r:'J',s:'c'},10],[{r:'Q',s:'d'},10],[{r:'K',s:'s'},10]].map(([c,n])=>`<div>${face(c)}= ${n}</div>`).join('')+'<div>2 إلى 9 = رقمها</div>';
 
 /* يكمل من مكانه إذا انقفلت الصفحة */
 const lastRoom=store.get('mst-room'),saved=store.get('mst-g6');
-addEventListener('hashchange',()=>{wantCode=(location.hash.match(/^#(\d{5})$/)||[])[1]||wantCode;if(!V&&!L)render()});
+addEventListener('hashchange',()=>{wantCode=(location.hash.match(/^#(\d{5})$/)||[])[1]||wantCode;if(!V&&!L){if(wantCode)page='on';render()}});
+/* ثابتة مثل التطبيق: بدون تكبير ولا سحب */
+for(const g of['gesturestart','gesturechange'])document.addEventListener(g,e=>e.preventDefault());
+document.addEventListener('dblclick',e=>e.preventDefault());
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+if(wantCode)page='on';
 if(ONLINE&&lastRoom&&(!wantCode||wantCode===lastRoom))room(lastRoom);
 else if(!wantCode&&saved&&saved.phase!=='end'){local();G.S=saved;update(G.view(0));G.resume()}
 else render();

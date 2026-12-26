@@ -33,11 +33,11 @@ open('index.html','w',encoding='utf8').write(t)
 json.dump({"name":"المستور","short_name":"المستور","description":D,"lang":"ar","dir":"rtl","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#74102a","theme_color":"#74102a","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},open('manifest.webmanifest','w',encoding='utf8'),ensure_ascii=False,indent=1)
 files=['./','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png']+['fonts/'+x for x in sorted(os.listdir('fonts'))]
 open('sw.js','w').write("""/* Network first, so updates show at once; the saved copy is for playing offline. */
-const C='mastoor-2',F="""+json.dumps(files)+""";
+const C='mastoor-3',F="""+json.dumps(files)+""";
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
-  if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
+  if(e.request.method!=='GET'||e.request.headers.get('range')||e.request.url.endsWith('.mp4')||new URL(e.request.url).origin!==location.origin)return;
   e.respondWith(fetch(e.request).then(r=>{if(r.ok){const k=r.clone();caches.open(C).then(c=>c.put(e.request,k))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('./'))));
 });
 """)
