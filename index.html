@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>لعبة المستور</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="لعبة ورق عربية: احفظ كروتك، غيّرها بذكاء، وخلّ مجموعك أقل واحد. العب ضد البوتات من جوالك.">
+<meta name="theme-color" content="#74102a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="المستور | لعبة ورق">
+<meta property="og:description" content="لعبة ورق عربية: احفظ كروتك، غيّرها بذكاء، وخلّ مجموعك أقل واحد. العب ضد البوتات من جوالك.">
+<meta property="og:image" content="https://almastoor.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="المستور">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+@font-face{font-family:'Lalezar';font-weight:400;font-display:swap;src:url(fonts/lalezar-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'Lalezar';font-weight:400;font-display:swap;src:url(fonts/lalezar-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2012-206F}
+@font-face{font-family:'Readex Pro';font-weight:400;font-display:swap;src:url(fonts/readex-pro-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'Readex Pro';font-weight:400;font-display:swap;src:url(fonts/readex-pro-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2012-206F}
+@font-face{font-family:'Readex Pro';font-weight:600;font-display:swap;src:url(fonts/readex-pro-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'Readex Pro';font-weight:600;font-display:swap;src:url(fonts/readex-pro-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2012-206F}
+@font-face{font-family:'Readex Pro';font-weight:700;font-display:swap;src:url(fonts/readex-pro-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'Readex Pro';font-weight:700;font-display:swap;src:url(fonts/readex-pro-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2012-206F}
+</style>
+<style>
+:root{color-scheme:dark;--bg:#74102a;--deep:#4d0719;--ink:#fff6ea;--soft:#f3c9c4;--gold:#ffc02e;--card:#fffdf8;--red:#d3122f;--black:#17131a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+html{overflow-x:clip}main{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+h1,h2{font:400 34px/1.05 Lalezar,Tahoma,sans-serif;margin:0}
+button{font:600 16px "Readex Pro",Tahoma,sans-serif;color:inherit;min-height:44px;border:0;border-radius:12px;padding:8px 18px;cursor:pointer;background:var(--deep);touch-action:manipulation}
+button.go{background:var(--gold);color:#2b0610}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.sadu{position:relative;z-index:3;height:22px;flex:none;background:var(--black) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Cpath d='M0 22 11 4l11 18L33 4l11 18z' fill='%23fff6ea'/%3E%3Cpath d='M6 22l5-8 5 8zM28 22l5-8 5 8z' fill='%23d3122f'/%3E%3Cpath d='M19 0h6l-3 6z' fill='%23ffc02e'/%3E%3C/svg%3E") center/44px 22px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{min-height:100%;display:flex;flex-direction:column;max-width:900px;margin:auto}
+header{position:relative;z-index:3;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px}
+header div{display:flex;gap:8px;margin-inline-start:auto}
+header button{padding:6px 14px;font-size:14px}#bSnd{padding:6px 11px;display:grid;place-content:center}
+main{flex:1;display:flex;flex-direction:column;padding:4px 16px 18px}
+/* الكرت */
+.c{--w:62px;width:var(--w);height:calc(var(--w)*1.42);border-radius:calc(var(--w)*.13);flex:none;position:relative;display:block;padding:0;min-height:0;background:var(--card);color:var(--black);box-shadow:0 3px 0 #0005;direction:ltr;font-family:"Readex Pro",Tahoma,sans-serif}
+.c.r{color:var(--red)}
+.c b{position:absolute;top:5%;left:9%;font-size:calc(var(--w)*.34);line-height:1;font-weight:700}
+.c i{position:absolute;right:8%;bottom:4%;font:normal calc(var(--w)*.68)/1 "Segoe UI Symbol","Noto Sans Symbols2",Arial,sans-serif}
+.c svg{position:absolute;inset:16% 8% 6%;width:84%;height:78%}
+.c.back{background:var(--black);border:calc(var(--w)*.055) solid var(--card)}
+.c.back::before{content:"";position:absolute;inset:0;border-radius:4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 38 20 20 38 2 20z' fill='%23fff6ea'/%3E%3Cpath d='M20 9 31 20 20 31 9 20z' fill='%23d3122f'/%3E%3Cpath d='M20 15l5 5-5 5-5-5z' fill='%23ffc02e'/%3E%3C/svg%3E") center/50% auto}
+.c.seen::after{content:"";position:absolute;top:-6px;right:-6px;width:15px;height:15px;border-radius:50%;background:var(--gold);border:3px solid var(--bg)}
+.c.pub::after{content:"";position:absolute;top:-6px;right:-6px;width:15px;height:15px;border-radius:50%;background:#fff;border:4px solid var(--red)}
+.op .c.pub::after{width:11px;height:11px;border-width:3px;top:-5px;right:-5px}
+button.c{cursor:pointer;transition:transform .15s}
+button.c.pick{outline:3px solid var(--gold);outline-offset:3px}
+button.c.pick:hover{transform:translateY(-5px)}
+.c.sel{transform:translateY(-12px)}
+</style>
+<div id="app">
+<div class="sadu"></div>
+<header><h1 id="ttl">المستور</h1><div><button id="bSnd"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path id="waves"/></svg></button><button id="bRules">القوانين</button><button id="bQuit" hidden>خروج</button></div></header>
+<main id="m"></main>
+</div>
+
+<style>
+/* الشاشة الرئيسية */
+.home{text-align:center;width:100%;max-width:480px;margin:auto}
+.home h2{font-size:clamp(64px,20vw,92px);line-height:.95;margin:6px 0 4px}
+.hero{position:relative;display:grid;place-items:center;height:clamp(200px,58vw,280px)}
+.disc{position:absolute;width:min(120vw,560px);aspect-ratio:1;bottom:8%;left:50%;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,#651027 0,var(--deep) 93%,var(--ink) 93.4%,var(--ink) 94.2%,transparent 94.4%),repeating-conic-gradient(var(--black) 0 4deg,var(--ink) 4deg 6deg,var(--red) 6deg 8deg,var(--ink) 8deg 10deg)}
+.fan{position:relative;display:flex;justify-content:center;margin-top:14px}
+.fan .c{--w:clamp(76px,21vw,118px);margin-inline:-9px;transform-origin:50% 130%;box-shadow:0 6px 0 #0005}
+.fan .c:nth-child(1){transform:rotate(15deg)}.fan .c:nth-child(2){transform:rotate(5deg)}.fan .c:nth-child(3){transform:rotate(-5deg)}.fan .c:nth-child(4){transform:rotate(-15deg)}
+.lead{margin:0 auto 14px;color:var(--soft)}
+.set{display:grid;gap:8px;text-align:start}
+.set label,.set .lb{font-weight:600}
+.set input{width:100%;font:16px "Readex Pro",Tahoma,sans-serif;background:var(--card);color:var(--black);border:0;border-radius:12px;padding:8px 14px;min-height:48px}
+.cnt{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cnt button{padding:0;min-height:48px;font-size:19px}.cnt [aria-pressed=true]{background:var(--ink);color:var(--deep)}
+.set>.go{min-height:58px;font-size:21px;margin-top:8px}
+summary{min-height:44px;display:grid;place-content:center;color:var(--soft);cursor:pointer}
+details input{margin-bottom:8px}
+/* الطاولة الدائرية */
+.pl{display:inline-block;background:var(--p);color:#22040c;border-radius:8px;padding:0 9px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;white-space:nowrap}
+.ring{position:relative;width:100%;max-width:min(500px,62vh);min-width:min(100%,340px);aspect-ratio:1/1.08;margin:12px auto 14px}
+.felt{position:absolute;inset:7% 9% 5%;border-radius:50%;background:radial-gradient(closest-side,#5d0b20 0,var(--deep) 91%,var(--ink) 91.5%,var(--ink) 92.5%,transparent 93%),repeating-conic-gradient(var(--black) 0 6deg,var(--ink) 6deg 9deg,var(--red) 9deg 12deg,var(--ink) 12deg 15deg);box-shadow:0 8px 0 #0004}
+.op{position:absolute;translate:-50% -50%;width:26%;min-height:44px;background:var(--bg);border-radius:14px;padding:6px 3px;text-align:center;font-weight:400;box-shadow:0 0 0 2px #0005}
+.op strong{display:block;font-size:14px}
+.op .cs{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin-top:4px}
+.op .c{--w:18px;box-shadow:none}.op .c.back{border-width:2px}
+.op.on{box-shadow:0 0 0 4px var(--p)}
+.op.tgt{box-shadow:0 0 0 4px var(--gold)}
+.turn{display:block;background:var(--ink);color:#22040c;border-radius:8px;font-size:13px;line-height:1.35;font-weight:700;padding:2px 9px 3px;white-space:nowrap;width:max-content;margin:0 auto 3px;overflow:hidden;position:relative}
+.op .turn{position:absolute;bottom:calc(100% - 5px);left:50%;translate:-50% 0;margin:0;z-index:2;padding-bottom:6px}
+.turn s{position:absolute;inset:auto 0 0;height:4px;background:var(--red);transform-origin:right;animation:drain linear both}
+@keyframes drain{to{transform:scaleX(0)}}
+.op.on{z-index:2}
+.mine{margin:-20px 0 6px;font-size:14px;min-height:47px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.mid{position:absolute;left:50%;top:53%;translate:-50% -50%;display:grid;grid-template-columns:repeat(3,auto);gap:12px;direction:ltr;align-items:center}
+.mid>div{width:clamp(54px,15.5vw,76px)}
+.pile{text-align:center;font-size:13px;color:var(--soft)}
+.mid .c{--w:clamp(54px,15.5vw,76px);margin:0}
+.pile .stack{box-shadow:0 3px 0 #0005,3px 5px 0 -1px var(--card),5px 8px 0 -2px #0006}
+.now .c{box-shadow:0 0 0 4px var(--p,var(--gold))}
+.way{position:absolute;width:24px;height:24px;translate:-50% -50%;fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.slot{border-radius:10px;border:2px dashed #ffffff55;background:none;box-shadow:none}
+.say{position:absolute;left:50%;top:77.5%;translate:-50% -50%;width:58%;text-align:center;text-wrap:balance}
+.say small{display:block;font-size:13px;line-height:1.4;color:var(--soft);margin-bottom:3px}
+.say b{display:block;font-size:clamp(16px,4.4vw,20px);line-height:1.35}
+.me{text-align:center}
+.hand{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding-top:4px}
+.hand .c{--w:clamp(58px,17.5vw,84px)}
+.hand.many{gap:8px}.hand.many .c{--w:clamp(46px,13vw,66px)}
+.hand>div{font-size:14px}.hand>div .c{margin:0 auto 8px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:48px;margin-top:20px}
+.acts button{flex:1;max-width:260px;background:var(--deep)}.acts .go{background:var(--gold)}
+/* التسليم والنتيجة */
+.res{background:var(--deep);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.res.win{background:var(--gold);color:#2b0610}
+.res div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.res span{font-size:14px}.res b.n{font:400 34px/1 Lalezar,Tahoma}
+.res p{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.res .c{--w:44px}
+.dbl{display:block;color:var(--gold);font-weight:700;margin-top:8px}
+.acts .fin{flex:1 0 100%;max-width:none;background:var(--red);color:#fff}
+dialog{background:var(--card);color:var(--black);border:0;border-radius:18px;padding:20px;width:min(92vw,520px);max-height:86vh;overflow:auto}
+dialog::backdrop{background:#2b0610cc}
+dialog p{margin:8px 0}
+.sp{display:flex;gap:12px;align-items:center;margin:10px 0}.sp .c{--w:42px;box-shadow:0 0 0 1px #0003}.sp div{flex:1}.sp b.t{display:block}
+.steps{list-style:none;padding:0;margin:0 0 16px;text-align:center;color:var(--soft)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:12px 0}
+.vals div{display:flex;align-items:center;gap:8px;font-weight:700}.vals .c{--w:36px;box-shadow:0 0 0 1px #0003}
+</style>
+
+<dialog id="rules">
+<h2>كيف تلعب</h2>
+<p><b>الهدف:</b> يكون مجموع كروتك أقل واحد.</p>
+<p><b>الدور:</b> يمشي بشكل دائري، ويبدأ من اللي على يمينك. الكرت اللي تسحبه ما يشوفه غيرك إلا إذا رميته.</p>
+<p><b>دورك:</b> اسحب كرت، وبعدها بدّله بواحد من كروتك أو ارمه. تسحب مرة وحدة (إلا إذا طلع لك K)، وينتقل الدور للي بعدك.</p>
+<p><b>أخذ الكرت:</b> إذا اللي قبلك بدّل كرت، تقدر تاخذ الكرت اللي طلع من يده بدل ما تسحب، وتبدّله بواحد من كروتك. الكرت المحروق ما ينأخذ.</p>
+<p><b>النهاية:</b> بعد ما يلعب كل واحد 3 أدوار، يطلع في دورك زر «إنهاء القيم». إذا ضغطته يلعب الباقين دور أخير وتنكشف الكروت.</p>
+<p><b>انتبه:</b> إذا أنهيت القيم وطلع أي لاعب مجموعه أقل منك، يتضاعف مجموعك. يعني 10 تصير 20.</p>
+<h2 style="font-size:26px;margin-top:18px">الكروت الخاصة</h2>
+<div id="sp"></div>
+<h2 style="font-size:26px;margin-top:18px">الحرق</h2>
+<p>اللي قبلك رمى 7 وعندك 7؟ احرقه وينقص كروتك، وينتقل الدور للي بعدك بدون ما تسحب. عادي تجرّب كرت ما شفته، بس إذا غلطت ينكشف للكل وينزاد عليك كرت ويروح دورك.</p>
+<p><b>النقاط:</b> الصفراء على كرت شفته، والبيضاء على كرت انكشف للكل.</p>
+<h2 style="font-size:26px;margin-top:18px">قيمة الكروت</h2>
+<div class="vals" id="vals"></div>
+<button class="go" id="bClose">فهمت</button>
+</dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i), M=$('m');
+const esc=t=>String(t).replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';');
+const SU={h:'♥\uFE0E',d:'♦\uFE0E',s:'♠\uFE0E',c:'♣\uFE0E'}, RK=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+const red=c=>c.s==='h'||c.s==='d'||c.s==='R';
+const joker=c=>c.r==='JK';
+const val=c=>c.r==='A'?1:c.r==='10'?(red(c)?0:10):'JQK'.includes(c.r)?10:+c.r;
+const label=c=>joker(c)?(red(c)?'الجوكر الأحمر':'الجوكر الأسود'):`${c.r} ${red(c)?'أحمر':'أسود'}`;
+const HAT='<svg viewBox="0 0 60 70" aria-hidden="true"><path d="M10 44C2 30 2 14 12 9c8 2 11 11 12 18C24 16 26 8 30 3c4 5 6 13 6 24 1-7 4-16 12-18 10 5 10 21 2 35z" fill="currentColor"/><path d="M10 44h40v7H10z" fill="#ffc02e"/><circle cx="12" cy="9" r="4.5" fill="#ffc02e"/><circle cx="30" cy="4" r="4" fill="#ffc02e"/><circle cx="48" cy="9" r="4.5" fill="#ffc02e"/><path d="M15 53h30c0 10-6 16-15 16s-15-6-15-16z" fill="#f2d3b8"/><path d="M23 61q7 5 14 0" stroke="#17131a" stroke-width="2" fill="none"/></svg>';
+const face=(c,o={})=>{const t=o.a?'button':'span',up=o.up;
+  const cl=['c',up?(red(c)?'r':''):'back',o.cls||'',o.a?'pick':''].join(' ');
+  return `<${t} class="${cl}" ${c.id!=null?`data-c="${c.id}"`:''} ${o.a?`data-a="${o.a}" data-i="${o.i}"`:''} aria-label="${up?label(c):o.al||'كرت مقلوب'}">${up?(joker(c)?HAT:`<b>${c.r}</b><i>${SU[c.s]}</i>`):''}</${t}>`};
+const rnd=n=>Math.floor(Math.random()*n);
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+
+const COL=['#ffd75e','#4fd8d0','#ff9a4d','#8fc1ff','#b9e34f','#ff9ad5'];
+const N=i=>`§${i}§`, pill=i=>`<span class="pl" style="--p:${COL[i]}">${esc(S.p[i].n)}</span>`;
+const rich=t=>esc(t).replace(/§(\d)§/g,(_,i)=>pill(+i));
+const SLOW={turn:2400,draw:3600,act:4400,show:4600};
+let mute=store.get('mst-mute')===true,AC=null;
+function snd(k){
+  if(mute)return;
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state!=='running')AC.resume();
+    const t=AC.currentTime+.02;
+    if(k==='draw'){ /* حفيف ورقة */
+      const n=AC.createBuffer(1,AC.sampleRate*.34,AC.sampleRate),d=n.getChannelData(0);
+      for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/d.length)**2;
+      const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();
+      s.buffer=n;f.type='bandpass';f.Q.value=.9;f.frequency.setValueAtTime(1300,t);f.frequency.exponentialRampToValueAtTime(4800,t+.3);g.gain.value=.55;
+      s.connect(f).connect(g).connect(AC.destination);s.start(t);
+    }else (k==='mine'?[[587,0],[880,.15]]:[[392,0]]).forEach(([hz,w])=>{ /* نغمة الدور */
+      const o=AC.createOscillator(),g=AC.createGain(),a=t+w;
+      o.type='triangle';o.frequency.value=hz;g.gain.setValueAtTime(.0001,a);
+      g.gain.exponentialRampToValueAtTime(k==='mine'?.3:.14,a+.02);g.gain.exponentialRampToValueAtTime(.0001,a+.5);
+      o.connect(g).connect(AC.destination);o.start(a);o.stop(a+.55);
+    });
+  }catch{}
+}
+const BOTS=['سالم','حمدان','راشد','مبارك','خليفة','سيف'];
+let seats=store.get('mst-seats')||[{n:'أنت',b:false},{n:'سالم',b:true},{n:'حمدان',b:true},{n:'راشد',b:true}];
+seats.forEach((s,i)=>{s.b=i>0;if(i&&!s.n.trim())s.n=BOTS[i-1]});
+let S=null, T=0;
+const later=(f,ms)=>{clearTimeout(T);T=setTimeout(f,ms)};
+const toss=c=>{S.disc.push(c);S.fresh=joker(c)?null:c.r;S.pick=null};
+const box2=()=>document.querySelector('.now .c')?.getBoundingClientRect();
+const pub=c=>S.p.every((_,i)=>c.k.includes(i));
+const box=id=>document.querySelector(`[data-c="${id}"]`)?.getBoundingClientRect();
+const cur=()=>S.p[S.turn], canLook=()=>S.drawn.r==='Q'&&S.looked!==S.drawn.id&&cur().cards.length>0;
+
+/* ---------- سير اللعب ---------- */
+function deal(prev){
+  const d=[];let id=0;
+  for(const s of 'hdsc')for(const r of RK)d.push({id:id++,r,s,k:[]});
+  shuf(d);
+  const p=prev?prev.p.map(x=>({n:x.n,b:x.b,tot:x.tot,cards:[]})):seats.map((x,i)=>({n:x.n.trim()||`اللاعب ${i+1}`,b:x.b,tot:0,cards:[]}));
+  p.forEach((x,i)=>{x.cards=d.splice(0,4);x.ok=x.b;if(x.b){x.cards[0].k.push(i);x.cards[1].k.push(i)}});
+  d.push({id:id++,r:'JK',s:'R',k:[]},{id:id++,r:'JK',s:'B',k:[]});shuf(d);
+  const round=prev?prev.round+1:1;
+  S={p,deck:d,disc:[],turn:(round-1)%p.length,round,count:0,caller:-1,viewer:0,phase:'',peek:[],drawn:null,sel:-1,msg:'',fresh:null,pick:null,more:false,again:false,kk:false,looked:null,t0:0,show:null,after:null};
+  nextPeek();
+}
+function nextPeek(){
+  const i=S.p.findIndex(x=>!x.ok);
+  S.peek=[];
+  if(i<0)return begin();
+  S.phase='peek';S.msg='اضغط كرتين عشان تشوفهم';
+  render();
+}
+function begin(){
+  if(S.caller===S.turn)return reveal();
+  S.drawn=S.looked=null;S.kk=S.more=S.again=false;S.sel=-1;S.peek=[];S.t0=Date.now();snd(cur().b?'turn':'mine');
+  if(cur().b){S.phase='bot';render();later(bot,SLOW.turn)}
+  else{S.phase='turn';render()}
+}
+function end(){
+  S.sel=-1;S.peek=[];
+  /* بعد الـK: خلص من الكرت الأول، الحين يسحب الثاني */
+  if(S.more){
+    S.more=false;S.drawn=null;
+    if(cur().b){S.phase='bot';S.again=true;render();return later(bot,SLOW.act)}
+    S.phase='second';return render();
+  }
+  S.drawn=null;S.phase='pause';render();later(advance,SLOW.act)}
+function advance(){S.count++;S.turn=(S.turn+1)%S.p.length;begin()}
+function take(noJoker){
+  if(!S.deck.length||(noJoker&&S.deck.every(joker))){
+    const top=S.disc.pop();S.disc.forEach(c=>c.k=[]);S.deck=shuf(S.deck.concat(S.disc));S.disc=top?[top]:[];
+  }
+  snd('draw');
+  let i=S.deck.length-1;
+  if(noJoker)while(i>0&&joker(S.deck[i]))i--;
+  return S.deck.splice(i,1)[0];
+}
+function swap(i){
+  const from=box2(),c=S.drawn,o=cur().cards[i],out=box(o.id);c.k=[S.turn];cur().cards[i]=c;toss(o);S.pick=o.id;
+  S.msg=`${N(S.turn)} بدّل كرت، وطلع من يده ${label(o)}`;S.drawn=null;end();fly(from,`[data-c="${c.id}"]`);fly(out,`[data-c="${o.id}"]`);
+}
+/* الكرت اللي طلع من تبديل اللاعب السابق: ياخذه اللي بعده بدل السحب، إلا إذا انحرق */
+const canPick=()=>S.pick!=null&&S.disc.length>0&&S.disc[S.disc.length-1].id===S.pick&&cur().cards.length>0;
+function takeCard(i){
+  const c=S.disc.pop(),o=cur().cards[i],from=box(c.id),out=box(o.id);
+  c.k=S.p.map((_,j)=>j);cur().cards[i]=c;toss(o);S.pick=o.id;
+  S.msg=`${N(S.turn)} أخذ ${label(c)} من الميدان، وطلع من يده ${label(o)}`;end();
+  fly(from,`[data-c="${c.id}"]`);fly(out,`[data-c="${o.id}"]`);
+}
+function drop(){
+  const from=box2(),c=S.drawn;
+  toss(c);S.msg=`${N(S.turn)} رمى ${label(c)}`;end();fly(from,`[data-c="${c.id}"]`);
+}
+function addTo(j){
+  const c=take(true);c.k=[];S.p[j].cards.push(c);
+  S.msg=`جوكر أحمر! ${N(S.turn)} زاد ${N(j)} كرت من التوزيعة`;toss(S.drawn);end();fly('#deck',`[data-c="${c.id}"]`);
+}
+function give(i,j){
+  const c=cur().cards[i],from=document.querySelector(`[data-c="${c.id}"]`)?.getBoundingClientRect();
+  cur().cards.splice(i,1);S.p[j].cards.push(c);
+  S.msg=`جوكر أسود! ${N(S.turn)} عطى ${N(j)} كرت من كروته`;toss(S.drawn);end();fly(from,`[data-c="${c.id}"]`);
+}
+function call(){S.fresh=S.pick=null;S.caller=S.turn;S.msg=`${N(S.turn)} أنهى القيم!|باقي لكل لاعب دور أخير`;end()}
+/* حرق كرت يطابق المرمي */
+function burn(i){
+  S.pick=null;
+  const c=cur().cards[i];
+  if(c.r===S.fresh){
+    const from=box(c.id);cur().cards.splice(i,1);S.disc.push(c);S.fresh=null;
+    S.msg=`${N(S.turn)} حرق ${label(c)}! باقي عنده ${cur().cards.length}`;
+    end();fly(from,`[data-c="${c.id}"]`);
+  }else{S.msg=`${N(S.turn)} رمى بالغلط! |هذا ${label(c)} مو ${S.fresh}`;S.fresh=null;expose(c,{t:'w'})}
+}
+/* الـJ: يبدّل كرته مع أي كرت عند أي لاعب، والكرتين يظلون مقلوبين */
+function jack(i,j,h){S.after={t:'j',i,j,h};settle()}
+function expose(c,after){c.k=S.p.map((_,i)=>i);S.show=c.id;S.after=after;S.phase='show';render();later(settle,SLOW.show)}
+function settle(){
+  const a=S.after;S.show=S.after=null;
+  if(a.t==='w'){
+    const c=take(true);c.k=[];cur().cards.push(c);S.msg=`انزاد على ${N(S.turn)} كرت|وانتقل الدور للي بعده`;end();fly('#deck',`[data-c="${c.id}"]`);return;
+  }
+  const A=cur().cards,B=S.p[a.j].cards,x=A[a.i],y=B[a.h],bx=box(x.id),by=box(y.id);
+  A[a.i]=y;B[a.h]=x;toss(S.drawn);S.msg=`${N(S.turn)} بدّل كرته مع كرت من ${N(a.j)}`;end();
+  fly(bx,`[data-c="${x.id}"]`);fly(by,`[data-c="${y.id}"]`);
+}
+const canK=()=>S.drawn.r==='K'&&!S.kk;
+const canJack=()=>!S.kk&&cur().cards.length&&S.p.some((x,i)=>i!==S.turn&&x.cards.length);
+const canCall=()=>S.caller<0&&S.count>=S.p.length*3;
+function reveal(){
+  S.phase='end';
+  S.p.forEach(x=>{x.raw=x.sum=x.cards.reduce((a,c)=>a+val(c),0)});
+  /* اللي أنهى القيم وفيه أي لاعب أقل منه يتضاعف مجموعه */
+  const k=S.p[S.caller];S.dbl=S.p.some(x=>x.raw<k.raw);if(S.dbl)k.sum*=2;
+  S.p.forEach(x=>x.tot+=x.sum);
+  render();
+}
+/* البوت يلعب باللي يعرفه بس */
+function bot(){
+  const me=S.turn,p=cur(),est=c=>c.k.includes(me)?val(c):6.2;
+  const best=()=>p.cards.reduce((b,c,i)=>b<0||est(c)>est(p.cards[b])?i:b,-1);
+  if(S.again){S.again=false;S.drawn=take();render();fly('#deck','.now .c');return later(bot,SLOW.draw)}
+  if(!S.drawn&&S.fresh){
+    const b=p.cards.findIndex(c=>c.k.includes(me)&&c.r===S.fresh&&val(c)>0);
+    if(b>=0)return burn(b);
+    /* أحياناً يجرّب حظه بكرت ما شافه */
+    const u=p.cards.findIndex(c=>!c.k.includes(me));
+    if(u>=0&&S.caller<0&&Math.random()<.15)return burn(u);
+  }
+  const unk=p.cards.filter(c=>!c.k.includes(me)).length,sum=p.cards.reduce((a,c)=>a+est(c),0);
+  if(!S.drawn&&canCall()&&unk<2&&sum<=7+S.count/S.p.length*.3)return call();
+  if(!S.drawn&&canPick()){
+    const v=val(S.disc[S.disc.length-1]),b=best();
+    if(v<=4&&est(p.cards[b])-v>2)return takeCard(b);
+  }
+  if(!S.drawn){S.fresh=S.pick=null;S.drawn=take();render();fly('#deck','.now .c');return later(bot,SLOW.draw)}
+  if(canK()){two();return later(bot,SLOW.act)}
+  const c=S.drawn;
+  const rivals=shuf(S.p.map((_,i)=>i).filter(i=>i!==me)).sort((a,b)=>S.p[a].cards.length-S.p[b].cards.length);
+  const tgt=S.caller>=0&&S.caller!==me?S.caller:rivals[0];
+  if(joker(c)){
+    if(red(c))return addTo(tgt);
+    if(p.cards.length)return give(best(),tgt);
+    return drop();
+  }
+  if(c.r==='Q'&&unk){shuf(p.cards.filter(x=>!x.k.includes(me)))[0].k.push(me);drop();S.msg=`${N(me)} طلع له Q وشاف كرت واحد من كروته`;return render()}
+  const i=best();
+  if(c.r==='J'&&canJack()){
+    const o=[];S.p.forEach((x,j)=>j!==me&&x.cards.forEach((y,h)=>o.push([est(y)+Math.random()*.1,j,h])));
+    o.sort((a,b)=>a[0]-b[0]);
+    if(est(p.cards[i])-o[0][0]>1.5)return jack(i,o[0][1],o[0][2]);
+  }
+  if(i>=0&&val(c)<est(p.cards[i])-(p.cards[i].k.includes(me)?0:1))swap(i);else drop();
+}
+function draw(){S.fresh=S.pick=null;S.drawn=take();present();fly('#deck','.now .c')}
+function two(){
+  S.kk=S.more=true;toss(S.drawn);S.drawn=take();
+  if(cur().b){S.msg=`${N(S.turn)} طلع له K، وبيسحب كرتين`;S.phase='bot';render()}else present();
+  fly('#deck','.now .c');
+}
+function second(){S.drawn=take();present();fly('#deck','.now .c')}
+function present(){
+  const c=S.drawn;S.peek=[];S.sel=-1;
+  if(joker(c)){
+    if(red(c)){S.phase='jr';S.msg='طلع لك الجوكر الأحمر|اضغط لاعب تزيده كرت'}
+    else if(cur().cards.length){S.phase='jb';S.msg='طلع لك الجوكر الأسود|اضغط كرت من كروتك تعطيه غيرك'}
+    else{S.phase='drawn';S.msg='جوكر أسود، بس ما عندك كروت|ارمه'}
+  }else if(canK()){S.phase='drawn';S.msg='طلع لك K|تقدر تسحب كرتين، واحد بعد الثاني'}
+  else if(canLook()){S.phase='drawn';S.msg='طلع لك Q|تقدر تشوف كرت واحد من كروتك'}
+  else if(c.r==='J'&&canJack()){S.phase='drawn';S.msg='طلع لك J|تقدر تبدّل كرتك مع كرت أي لاعب'}
+  else if(c.r==='J'){S.phase='drawn';S.msg=(S.kk?'J بعد K ما ينستخدم':'طلع لك J، بس ما في كروت تبدّل معها')+'|ارمه، أو بدّله بكرت من كروتك'}
+  else{S.phase='drawn';S.msg=`${S.kk?(S.more?'الأول:':'الثاني:'):'سحبت'} ${label(c)}، قيمته ${val(c)}|${cur().cards.length?'ارمه، أو بدّله بكرت من كروتك':'ارمه'}`}
+  render();
+}
+function fly(a,b){
+  const to=document.querySelector(b),r=typeof a==='string'?document.querySelector(a)?.getBoundingClientRect():a;
+  if(!to||!r||!to.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const t=to.getBoundingClientRect();
+  to.animate([{transform:`translate(${r.x+r.width/2-t.x-t.width/2}px,${r.y+r.height/2-t.y-t.height/2}px)`},{transform:'none'}],{duration:1700,easing:'cubic-bezier(.45,.05,.25,1)'});
+}
+
+/* ---------- الرسم ---------- */
+function render(){
+  store.set('mst-game4',S);
+  $('bQuit').hidden=!S;$('ttl').hidden=!S;
+  M.innerHTML=!S?setup():S.phase==='end'?results():table();
+}
+function setup(){
+  const n=seats.length-1;
+  return `<div class="home"><div class="hero"><div class="disc"></div><div class="fan" aria-hidden="true">${[{r:'10',s:'h'},{r:'K',s:'s'},{r:'JK',s:'R'},{}].map((c,i)=>face(c,{up:i<3})).join('')}</div></div>
+  <h2>المستور</h2><p class="lead">احفظ كروتك، غيّرها بذكاء، وخلّ مجموعك أقل واحد</p>
+  <div class="set"><label for="n0">اسمك</label><input id="n0" maxlength="14" value="${esc(seats[0].n)}">
+  <span class="lb" id="lb">كم بوت تلعب ضده؟</span><div class="cnt" role="group" aria-labelledby="lb">${[1,2,3,4,5].map(i=>`<button data-a="count" data-i="${i}" aria-pressed="${i===n}">${i}</button>`).join('')}</div>
+  <button class="go" data-a="start">ابدأ اللعب</button>
+  <details><summary>غيّر أسماء البوتات</summary>${seats.slice(1).map((s,i)=>`<input id="n${i+1}" maxlength="14" value="${esc(s.n)}" aria-label="اسم البوت ${i+1}" style="border-inline-start:10px solid ${COL[i+1]}">`).join('')}</details></div></div>`;
+}
+/* أماكن اللاعبين حول الدائرة: أنت تحت، بعدك اللي على يمينك ثم فوق ثم اليسار */
+const POS=[,[[50,9]],[[18,20],[82,20]],[[13.5,28],[50,9],[86.5,28]],[[13.5,33],[29,9],[71,9],[86.5,33]],[[13.5,33],[18,10],[50,8],[82,10],[86.5,33]]];
+const BOT=SLOW.turn+SLOW.draw+SLOW.act;
+const badge=i=>S.turn!==i||S.phase==='peek'?'':`<span class="turn">${i===S.viewer?(S.caller>=0?'دورك الأخير':'دورك'):S.drawn?(S.kk?(S.more?'سحب الأول':'سحب الثاني'):'سحب كرت'):'دوره'}${i===S.viewer?'':`<s style="animation-duration:${BOT}ms;animation-delay:${-Math.min(BOT,Date.now()-S.t0)}ms"></s>`}</span>`;
+function table(){
+  const v=S.viewer,me=S.p[v],ph=S.phase,n=S.p.length-1;
+  const tgt=ph==='jr'||(ph==='jb'&&S.sel>=0)||(ph==='jt'&&S.from<0);
+  const ops=S.p.map((x,i)=>{if(i===v)return '';const can=tgt&&(ph!=='jt'||x.cards.length),t=can?'button':'div',[l,p]=[100-POS[n][i-1][0],POS[n][i-1][1]];
+    return `<${t} class="op ${S.turn===i&&ph!=='peek'?'on':''} ${can||(ph==='jt'&&S.from===i)?'tgt':''}" style="--p:${COL[i]};left:${l}%;top:${p}%" ${can?`data-a="tgt" data-i="${i}"`:''}>${badge(i)}<strong>${pill(i)}</strong><span class="cs">${x.cards.map(c=>face(c,{up:c.id===S.show,cls:pub(c)?'pub':''})).join('')}</span></${t}>`}).join('');
+  const act={peek:'peek',drawn:'swap',jb:'sel',jo:'sel',burn:'burn',q:'look',take:'takeit'}[ph],many=me.cards.length>4,m=(me.cards.length-1)/2;
+  const pick=ph==='jt'&&S.from>=0;
+  const hand=pick
+    ?S.p[S.from].cards.map((c,h)=>`<div>${face(c,{cls:pub(c)?'pub':'',a:'grab',i:S.from*100+h,al:`كرت ${h+1} عند ${esc(S.p[S.from].n)}`})}</div>`).join('')
+    :me.cards.map((c,i)=>{const up=(ph==='peek'||ph==='drawn')&&S.peek.includes(i)||c.id===S.show;
+    return `<span${many?'':` style="rotate:${(m-i)*4}deg;translate:0 ${(m-i)**2*3}px"`}>${face(c,{up,i,a:act&&!(ph==='peek'&&(up||S.peek.length>1))?act:'',cls:(up?'':pub(c)?'pub ':c.k.includes(v)?'seen ':'')+(S.sel===i?'sel':''),al:`كرتك رقم ${i+1}`})}</span>`}).join('');
+  const top=S.disc[S.disc.length-1],shown=S.show!=null&&S.p.flatMap(x=>x.cards).find(c=>c.id===S.show);
+  let now='';
+  if(shown)now=face({...shown,id:null},{up:true});
+  else if(S.drawn)now=face({...S.drawn,id:null},{up:S.turn===v});
+  let [ev,todo]=S.msg.includes('|')?S.msg.split('|'):['',S.msg];
+  if(ph==='turn'){ev=S.msg.replace('|',' ');todo=canPick()?`اسحب كرت، أو خذ ${top.r}`:'اسحب كرت'}
+  if(ph==='second'){ev=S.msg.replace('|',' ');todo='اسحب الكرت الثاني'}
+  if(ph==='bot'){ev='';todo=S.msg.replace('|',' ')}
+  return `<div class="ring"><div class="felt"></div>${[[19.5,67,58],[80.5,67,-58]].map(([l,p,a])=>`<svg class="way" viewBox="0 0 24 24" style="left:${l}%;top:${p}%;rotate:${a}deg" aria-hidden="true"><path d="M8 5l8 7-8 7"/></svg>`).join('')}
+  <div class="mid"><div class="now" style="--p:${S.turn===v?'var(--gold)':COL[S.turn]}">${now}</div>
+  <div class="pile">${ph==='turn'||ph==='second'?`<button class="c back stack pick" id="deck" data-a="${ph==='turn'?'draw':'second'}" aria-label="اسحب كرت"></button>`:'<span class="c back stack" id="deck"></span>'}</div>
+  <div class="pile">${top?face(top,ph==='turn'&&canPick()?{up:true,a:'pickup'}:{up:true}):'<span class="c slot"></span>'}</div></div>${ops}
+  <div class="say" aria-live="polite">${ev?`<small>${rich(ev)}</small>`:''}<b>${rich(todo)}</b></div></div>
+  <section class="me"><div class="mine">${badge(v)}${pill(v)}</div><div class="hand ${(pick?S.p[S.from].cards.length>4:many)?'many':''}">${hand||'ما عندك كروت، مجموعك 0'}</div>
+  <div class="acts">${ph==='peek'&&S.peek.length>1?'<button class="go" data-a="memo">حفظتهم</button>':''}${ph==='turn'?`<button class="go" data-a="draw">اسحب</button>${canPick()?`<button data-a="pickup">خذ ${top.r}</button>`:''}${S.fresh&&me.cards.length?`<button data-a="tryburn">احرق ${S.fresh}</button>`:''}${canCall()?'<button class="fin" data-a="call">إنهاء القيم</button>':''}`:''}${ph==='second'?'<button class="go" data-a="second">اسحب الثاني</button>':''}${ph==='drawn'&&canK()?'<button class="go" data-a="two">اسحب كرتين</button>':''}${ph==='drawn'&&canLook()?'<button class="go" data-a="queen">شوف كرت</button>':''}${ph==='drawn'&&S.drawn.r==='J'&&canJack()?'<button class="go" data-a="usej">بدّل مع لاعب</button>':''}${['burn','jo','jt','q','take'].includes(ph)?'<button data-a="back">رجوع</button>':''}${ph==='drawn'?'<button data-a="drop">ارمه</button>':''}</div></section>`;
+}
+function results(){
+  const o=[...S.p].sort((a,b)=>a.sum-b.sum),w=o.filter(x=>x.sum===o[0].sum);
+  return `<h2 style="margin:10px 0 16px">${w.length>1?'تعادل: '+w.map(x=>esc(x.n)).join(' و'):esc(w[0].n)+' فاز بالجولة'}</h2>
+  ${o.map(x=>`<div class="res ${w.includes(x)?'win':''}"><div><strong>${pill(S.p.indexOf(x))}${S.p[S.caller]===x?' (أنهى القيم)':''}</strong><b class="n">${x.sum}</b></div><p>${x.cards.map(c=>face(c,{up:true})).join('')||'بدون كروت'}</p>${S.dbl&&S.p[S.caller]===x?`<span class="dbl">أنهى القيم وفيه أقل منه، فتضاعف: ${x.raw} × 2 = ${x.sum}</span>`:''}${S.round>1?`<span>مجموع ${S.round} جولات: ${x.tot}</span>`:''}</div>`).join('')}
+  <div class="acts"><button class="go" data-a="again">جولة جديدة</button><button data-a="quit" style="background:var(--deep)">تغيير اللاعبين</button></div>`;
+}
+
+/* ---------- الأحداث ---------- */
+const save=()=>store.set('mst-seats',seats);
+const quit=()=>{clearTimeout(T);S=null;render()};
+const A={
+  count(n){while(seats.length>n+1)seats.pop();while(seats.length<n+1)seats.push({n:BOTS.find(b=>!seats.some(s=>s.n===b))||'بوت',b:true});save();render()},
+  start(){deal()},again(){deal(S)},quit,
+  queen(){S.phase='q';S.msg='كرت واحد بس، حتى لو شفته من قبل|اضغط الكرت اللي تبي تشوفه';render()},
+  look(i){const c=S.p[0].cards[i];if(!c.k.includes(0))c.k.push(0);S.peek=[i];S.looked=S.drawn.id;S.phase='drawn';S.msg='احفظه|بعدها ارمِ الـQ أو بدّله';render()},
+  peek(i){S.peek.push(i);S.p[S.viewer].cards[i].k.push(S.viewer);if(S.peek.length>1)S.msg='احفظهم زين!';render()},
+  memo(){S.p[S.viewer].ok=true;S.msg='';nextPeek()},
+  draw,call,drop,swap,
+  two,
+  second,
+  pickup(){S.phase='take';S.msg=`بتاخذ ${label(S.disc[S.disc.length-1])}|اضغط كرتك اللي بتبدّله فيه`;render()},
+  takeit:takeCard,
+  tryburn(){S.phase='burn';S.msg=`إذا غلطت ينزاد عليك كرت ويروح دورك|اضغط الكرت اللي تظن إنه ${S.fresh}`;render()},
+  burn,
+  usej(){S.phase='jo';S.peek=[];S.sel=-1;S.msg='الخطوة 1 من 3|اضغط الكرت اللي بتعطيه';render()},
+  back(){const b=S.phase==='burn'||S.phase==='take';S.phase=b?'turn':'drawn';S.sel=-1;S.msg=b?'':S.drawn.r==='Q'?'معك Q|شوف كرت، أو ارمه، أو حطه مكان كرت من كروتك':'معك J|بدّل مع لاعب، أو ارمه، أو حطه مكان كرت من كروتك';render()},
+  grab(x){jack(S.sel,Math.floor(x/100),x%100)},
+  sel(i){S.sel=i;if(S.phase!=='jb'){S.phase='jt';S.from=-1;S.msg='الخطوة 2 من 3|اضغط اللاعب اللي بتبدّل معه';return render()}S.msg='الجوكر الأسود|اضغط اللاعب اللي بتعطيه';render()},
+  tgt(i){if(S.phase==='jt'){S.from=i;S.msg=`الخطوة 3 من 3|اضغط الكرت اللي بتاخذه من ${N(i)}`;return render()}
+    S.phase==='jr'?addTo(i):give(S.sel,i)}
+};
+M.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](+b.dataset.i)});
+M.addEventListener('input',e=>{if(/^n\d$/.test(e.target.id)){seats[+e.target.id[1]].n=e.target.value;save()}});
+$('bQuit').onclick=quit;
+const icon=()=>{$('bSnd').setAttribute('aria-pressed',!mute);$('bSnd').setAttribute('aria-label',mute?'شغّل الصوت':'اقفل الصوت');$('waves').setAttribute('d',mute?'M16 9l6 6M22 9l-6 6':'M16 8.5a5 5 0 010 7M19 5.5a9 9 0 010 13')};
+$('bSnd').onclick=()=>{mute=!mute;store.set('mst-mute',mute);icon();snd('mine')};icon();
+/* المتصفح ما يشغّل الصوت إلا بعد أول لمسة */
+addEventListener('pointerdown',()=>{if(AC&&AC.state!=='running')AC.resume()});
+$('bRules').onclick=()=>{$('rules').showModal();$('rules').scrollTop=0};
+$('bClose').onclick=()=>$('rules').close();
+$('sp').innerHTML=[[{r:'K',s:'s'},'ترميه وتسحب كرتين: تشوف الأول وتبدّله أو ترميه، وبعدها تسحب الثاني. إذا طلع واحد منهم J ما تقدر تستخدمه'],[{r:'Q',s:'h'},'تشوف كرت واحد من كروتك، أي كرت تختاره، حتى لو شفته من قبل'],[{r:'J',s:'s'},'تبدّل كرت من كروتك مع أي كرت عند أي لاعب، بدون ما تشوفه'],[{r:'JK',s:'R'},'تزيد أي لاعب كرت من التوزيعة'],[{r:'JK',s:'B'},'تعطي أي لاعب كرت من كروتك']].map(([c,x])=>`<div class="sp">${face(c,{up:true})}<div>${x}</div></div>`).join('');
+$('vals').innerHTML=[[{r:'10',s:'h'},0],[{r:'10',s:'s'},10],[{r:'A',s:'s'},1],[{r:'J',s:'c'},10],[{r:'Q',s:'d'},10],[{r:'K',s:'s'},10]].map(([c,n])=>`<div>${face(c,{up:true})}= ${n}</div>`).join('')+'<div>2 إلى 9 = رقمها</div>';
+
+/* يكمل اللعبة من مكانها إذا انقفلت الصفحة */
+S=store.get('mst-game4');
+render();
+if(S){if(S.phase==='bot')later(bot,SLOW.turn);if(S.phase==='pause')later(advance,SLOW.turn);if(S.phase==='show')later(settle,SLOW.turn)}
+}
+</script>
+<script>if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body>
+</html>
