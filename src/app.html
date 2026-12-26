@@ -114,6 +114,9 @@ button:disabled{opacity:.5;cursor:default}
 .feat{width:100%;padding:0;border-radius:28px;overflow:hidden;display:block;background:radial-gradient(120% 90% at 50% 0,#c21735,#5a0a1f);box-shadow:0 10px 24px #0005;text-align:start}.feat:active,.apps button:active,.modes button:active{scale:.97}.feat,.apps button,.modes button{transition:scale .12s}
 .feat .fan{margin:0;padding:22px 0 0;height:clamp(118px,21dvh,190px);overflow:hidden}.feat .fan .c{--w:clamp(70px,min(23vw,13dvh),112px)}
 .ft{display:flex;align-items:center;gap:12px;background:#2e030ee6;padding:12px 14px;position:relative}.ft .app{width:54px;flex:none}.ft>span:nth-child(2){flex:1}.ft b{display:block;font:400 25px/1.1 Lalezar,Tahoma,sans-serif}.ft small{display:block;text-wrap:balance;font-size:12.5px;font-weight:400;color:var(--soft);line-height:1.4}.ft i{font-style:normal;font-weight:700;background:var(--gold);color:#2b0610;border-radius:99px;padding:6px 18px}
+.quick{background:var(--deep);border-radius:20px;padding:8px 14px 8px 8px;display:flex;align-items:center;gap:12px;margin-bottom:12px}.quick label{font:400 21px/1 Lalezar,Tahoma,sans-serif;white-space:nowrap}.quick input{flex:1;border:0;border-radius:14px;background:var(--card);color:var(--black);min-height:48px;padding:0 10px}.quick #code{font:700 24px 'Readex Pro',Tahoma,sans-serif}.quick #code::placeholder{font-weight:400;font-size:14px}
+#who input{width:100%;font:600 18px 'Readex Pro',Tahoma,sans-serif;border:2px solid var(--deep);border-radius:12px;min-height:50px;padding:0 14px;background:#fff;color:var(--black)}#who .acts button{color:var(--ink)}#who .acts .go{color:#2b0610}
+.tab .note{margin:0 0 12px}
 .sec{font-size:25px;margin:20px 2px 10px}
 .apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 12px}.apps button{background:none;padding:0;border-radius:18px;display:grid;gap:7px;justify-items:center;align-content:start}.apps .app{width:min(100%,86px)}.apps b{font-size:13px;font-weight:600;white-space:nowrap}
 .gp{width:100%;max-width:440px;margin:auto;text-align:center;display:grid;justify-items:center;gap:8px}.gp>.app{width:clamp(112px,20dvh,168px)}.gp h2{font-size:clamp(46px,14vw,62px);margin-top:10px}.gp p{margin:0;color:var(--soft)}.chip{background:var(--deep);border-radius:99px;padding:4px 14px;font-size:14px}
@@ -235,6 +238,7 @@ dialog p{margin:8px 0}
 <button id="veil" hidden><b>ممنوع تصوير الشاشة</b><small>غطينا الكروت. اضغط هنا وارجع للعب</small></button>
 <div id="toast" role="status" hidden></div><div id="ears" hidden></div>
 <div id="net" role="status" hidden>انقطع الاتصال، نحاول نرجعك...</div>
+<dialog id="who"><form id="whoF"><h2>وش اسمك؟</h2><p>عشان يعرفونك ربعك في الغرفة. نسألك مرة وحدة بس.</p><input id="whoN" maxlength="14" autocomplete="off" aria-label="اسمك"><div class="acts"><button class="go">ادخل</button><button type="button" id="whoX">رجوع</button></div></form></dialog>
 <dialog id="sure"><h2>تطلع من الغرفة؟</h2><p>البوت بيكمّل اللعب عنك.</p><button class="go" id="bYes">اطلع</button> <button id="bNo" style="color:var(--ink)">أكمل اللعب</button></dialog>
 <dialog id="board"><h2>جدول التسجيل</h2><div id="bt" style="margin:14px 0"></div><button class="go" id="bC2">رجوع</button></dialog>
 <dialog id="film" aria-label="فيديو القوانين"><video id="vid" data-src="rules.mp4?v=2" poster="rules.jpg" playsinline controls preload="none"></video><button id="bV2" aria-label="اقفل الفيديو">✕</button></dialog>
