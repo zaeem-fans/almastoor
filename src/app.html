@@ -99,7 +99,7 @@ button:disabled{opacity:.5;cursor:default}
 .home h2.sm{font-size:clamp(40px,12vw,56px);margin:6px 0 12px}
 .games{display:grid;gap:10px}.games button{background:var(--deep);border-radius:22px;padding:10px 16px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;text-align:start;box-shadow:0 5px 0 #0004}.games button:active{translate:0 3px;box-shadow:0 2px 0 #0004}
 .games b{display:block;font:400 30px/1.15 Lalezar,Tahoma,sans-serif}.games small{font-size:14px;font-weight:400;color:var(--soft);line-height:1.4;display:block}
-.duo{display:flex}.duo .c{--w:clamp(38px,min(12vw,6.6dvh),52px);box-shadow:0 2px 0 #0006}.duo .c:first-child{rotate:6deg}.duo .c+.c{rotate:-8deg;margin-right:-14px}
+.duo{display:flex}.duo .c{--w:clamp(38px,min(12vw,6.6dvh),52px);box-shadow:0 2px 0 #0006}.duo .c:first-child{rotate:6deg;position:relative;z-index:1}.duo .c+.c{rotate:-8deg;margin-right:-14px}
 .kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.kinds button{padding:4px;min-height:46px}.kinds [aria-pressed=true]{background:var(--ink);color:var(--deep)}
 /* الشايب والكذاب */
 .fan2{position:relative;margin:0 auto;direction:ltr}.fan2>span{position:absolute}.fan2 .c{box-shadow:0 1px 0 #0004,0 0 0 1px #0002}.fan2 .c b{font-size:calc(var(--w)*.36);top:4%}.fan2 button.c.pick{outline:0}.fan2 button.c.pick:hover{transform:none}.fan2 .c.up,.fan2 button.c.up:hover{transform:translateY(-11px)!important;outline:3px solid var(--gold)!important;outline-offset:0}
