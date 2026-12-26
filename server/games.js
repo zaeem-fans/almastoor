@@ -6,8 +6,10 @@ export const KINDS = {
   k: { name: 'الكذاب', goal: 70, min: 3 },
   e: { name: 'الثمانية', goal: 25, min: 2 },
   t: { name: 'واحد وثلاثين', goal: 3, min: 2 },
-  h: { name: 'توقّع', goal: 999, min: 2 },
-  b: { name: 'الباصرة', goal: 101, min: 2 }
+  c: { name: 'الحكم', goal: 999, min: 2 },
+  n: { name: 'السبعات', goal: 15, min: 3 },
+  d: { name: 'الذاكرة', goal: 999, min: 2 },
+  q: { name: 'طق', goal: 999, min: 2 }
 };
 const order = c => RK.indexOf(c.r) * 4 + 'shcd'.indexOf(c.s);
 

@@ -39,7 +39,6 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;padding:4px max(16px
 .c b{position:absolute;top:5%;left:9%;font-size:calc(var(--w)*.34);line-height:1;font-weight:700}
 .c i{position:absolute;right:8%;bottom:4%;font:normal calc(var(--w)*.68)/1 "Segoe UI Symbol","Noto Sans Symbols2",Arial,sans-serif}
 .c svg{position:absolute;inset:16% 8% 6%;width:84%;height:78%}
-#ver{position:fixed;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:var(--soft);pointer-events:none}#ver[hidden]{display:none}
 .c.sec{touch-action:none}.hand>span{position:relative}.cd{position:absolute;left:8px;right:8px;bottom:5px;height:5px;border-radius:3px;background:var(--gold);box-shadow:0 0 0 2px var(--black);transform-origin:right;animation:cd 5s linear forwards;pointer-events:none}@keyframes cd{to{transform:scaleX(0)}}.c.sec:not(.held)>*{visibility:hidden}[data-a=peek],[data-a=look]{touch-action:none}
 #veil{border-radius:0;box-shadow:none;position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-content:center;gap:8px;text-align:center;padding:24px;width:100%;color:inherit}#veil[hidden]{display:none}#veil b{font:400 34px/1.2 Lalezar,Tahoma,sans-serif}#veil small{font-size:16px;color:var(--soft)}
 .c.back,.c.sec:not(.held){background:var(--black);border:calc(var(--w)*.055) solid var(--card)}
@@ -56,6 +55,7 @@ button.c.pick:hover{transform:translateY(-5px)}
 <div class="sadu"></div>
 <header><button id="bQuit" hidden>خروج</button><h1 id="ttl">المستور</h1><div><button id="bSnd"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path id="waves"/></svg></button><button id="bBoard" hidden>الجدول</button><button id="bRules">القوانين</button><button id="bInst" class="go" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M5 20h14"/></svg>ثبّت اللعبة</button></div></header>
 <main id="m"></main>
+<nav id="tabs" data-v="VERSION" aria-label="الأقسام" hidden><button data-t="games"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الألعاب</button><button data-t="join"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>ادخل غرفة</button><button data-t="me"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>حسابي</button></nav>
 </div>
 
 <style>
@@ -103,12 +103,35 @@ button:disabled{opacity:.5;cursor:default}
 .games{display:grid;gap:10px}.games button{background:var(--deep);border-radius:22px;padding:10px 16px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;text-align:start;box-shadow:0 5px 0 #0004}.games button:active{translate:0 3px;box-shadow:0 2px 0 #0004}
 .games b{display:block;font:400 30px/1.15 Lalezar,Tahoma,sans-serif}.games small{font-size:14px;font-weight:400;color:var(--soft);line-height:1.4;display:block}
 .duo{display:flex}.duo .c{--w:clamp(38px,min(12vw,6.6dvh),52px);box-shadow:0 2px 0 #0006}.duo .c:first-child{rotate:6deg;position:relative;z-index:1}.duo .c+.c{rotate:-8deg;margin-right:-14px}
-.kinds{display:flex;flex-wrap:wrap;gap:6px}.kinds button{flex:1 1 22%;font-size:14px;white-space:nowrap;padding:4px;min-height:46px}.kinds [aria-pressed=true]{background:var(--ink);color:var(--deep)}
-/* توقّع والباصرة */
-.floor{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;direction:ltr;width:58cqw;--f:min(16cqw,66px)}.floor.n1{--f:min(12.6cqw,54px)}.floor.n2{--f:min(10cqw,44px);gap:5px}.floor.n3{--f:min(8.4cqw,38px);gap:4px}.floor .c{--w:var(--f)}.own{border-radius:8px;border-bottom:5px solid var(--p);padding-bottom:3px}.own.win .c{outline:3px solid var(--gold);outline-offset:1px}
-.trump{display:grid;justify-items:center;gap:4px}.trump .c{--w:min(17cqw,74px)}.trump small{font-size:14px;color:var(--soft)}
+.gn{display:flex;align-items:center;justify-content:center;gap:10px}.gn .app{width:46px}.gn b{font:400 28px/1 Lalezar,Tahoma,sans-serif}
+/* شكل التطبيق */
+.s-home .sadu{height:0}.tabs header{min-height:64px;padding-top:12px}.tabs #ttl{display:block;font-size:36px}.tabs header div{align-items:center}
+.tabs main{padding-bottom:16px}
+#tabs{flex:none;display:grid;grid-template-columns:repeat(3,1fr);background:#3a0412;border-top:1px solid #ffffff1a;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}#tabs[hidden]{display:none}
+#tabs button{background:none;border-radius:14px;min-height:52px;padding:4px;display:grid;justify-items:center;gap:1px;font-size:12.5px;color:#d99aa0}#tabs [aria-current=page]{color:var(--gold)}#tabs [aria-current=page] svg{fill:#ffc02e33}
+.app{display:block;aspect-ratio:1;border-radius:23%;overflow:hidden;box-shadow:0 5px 12px #0006,inset 0 0 0 1px #fff3}.app svg{display:block;width:100%;height:100%}
+.tab{width:100%;max-width:480px;margin:0 auto}
+.feat{width:100%;padding:0;border-radius:28px;overflow:hidden;display:block;background:radial-gradient(120% 90% at 50% 0,#c21735,#5a0a1f);box-shadow:0 10px 24px #0005;text-align:start}.feat:active,.apps button:active,.modes button:active{scale:.97}.feat,.apps button,.modes button{transition:scale .12s}
+.feat .fan{margin:0;padding:22px 0 0;height:clamp(118px,21dvh,190px);overflow:hidden}.feat .fan .c{--w:clamp(70px,min(23vw,13dvh),112px)}
+.ft{display:flex;align-items:center;gap:12px;background:#2e030ee6;padding:12px 14px;position:relative}.ft .app{width:54px;flex:none}.ft>span:nth-child(2){flex:1}.ft b{display:block;font:400 25px/1.1 Lalezar,Tahoma,sans-serif}.ft small{display:block;text-wrap:balance;font-size:12.5px;font-weight:400;color:var(--soft);line-height:1.4}.ft i{font-style:normal;font-weight:700;background:var(--gold);color:#2b0610;border-radius:99px;padding:6px 18px}
+.sec{font-size:25px;margin:20px 2px 10px}
+.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 12px}.apps button{background:none;padding:0;border-radius:18px;display:grid;gap:7px;justify-items:center;align-content:start}.apps .app{width:min(100%,86px)}.apps b{font-size:13px;font-weight:600;white-space:nowrap}
+.gp{width:100%;max-width:440px;margin:auto;text-align:center;display:grid;justify-items:center;gap:8px}.gp>.app{width:clamp(112px,20dvh,168px)}.gp h2{font-size:clamp(46px,14vw,62px);margin-top:10px}.gp p{margin:0;color:var(--soft)}.chip{background:var(--deep);border-radius:99px;padding:4px 14px;font-size:14px}
+.modes{width:100%;display:grid;gap:12px;margin-top:18px}.modes button{border-radius:22px;padding:14px 18px;display:flex;align-items:center;gap:16px;text-align:start;box-shadow:0 6px 14px #0004}.modes svg{width:56px;height:56px;flex:none}.modes b{display:block;font:400 28px/1.1 Lalezar,Tahoma,sans-serif}.modes small{font-size:14px;font-weight:400;opacity:.8}
+.sub .ico .app{width:clamp(76px,12dvh,104px);margin:auto}.sub h2{font-size:clamp(34px,10.5vw,48px)}
+.lead{margin:0 2px 4px;color:var(--soft)}.box{background:var(--deep);border-radius:22px;padding:16px;display:grid;gap:8px}.box small{color:var(--soft)}.set .huge{font:400 46px/1.2 Lalezar,Tahoma,sans-serif!important;text-align:center;letter-spacing:.16em;min-height:78px}
+.rows{background:var(--deep);border-radius:22px;overflow:hidden;margin-top:8px}.rows>*{width:100%;background:none;border-radius:0;display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:8px 16px;font-weight:600}.rows>*+*{border-top:1px solid #ffffff14}.rows i{font-style:normal;color:var(--soft)}
+.sw{width:52px;height:31px;border-radius:99px;background:#6b4a52;position:relative}.sw:after{content:"";position:absolute;top:3px;right:3px;width:25px;height:25px;border-radius:50%;background:#fff;transition:translate .15s}.sw.on{background:#2ed47f}.sw.on:after{translate:-21px}
+/* الحكم والسبعات والذاكرة وطق */
+.floor{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;direction:ltr;width:58cqw;--f:min(16cqw,66px)}.floor.n1{--f:min(12.6cqw,54px)}.floor.n2{--f:min(10cqw,44px);gap:5px}.floor .c{--w:var(--f)}.own{border-radius:8px;border-bottom:5px solid var(--p);padding-bottom:3px}.own.win .c,.runs .win .c{outline:3px solid var(--gold);outline-offset:1px}
+.trump{display:grid;justify-items:center;background:var(--card);color:var(--black);border-radius:18px;padding:2px 20px 10px}.trump b{font:normal min(19cqw,80px)/1.15 "Segoe UI Symbol","Noto Sans Symbols2",Arial,sans-serif}.trump small{font-size:14px;font-weight:700}
 .op em.tg{font-size:12px;line-height:1.3;padding:2px 0;color:var(--ink);white-space:nowrap}.op em.tg b{font:400 22px/1.2 Lalezar,Tahoma;vertical-align:-2px}.crowd .op em.tg b{font-size:18px}.crowd .op em.tg{font-size:11px}.sum31 b.k{color:var(--black)!important}
-.bids{display:flex;gap:6px;width:100%;max-width:520px;margin:0 auto;direction:ltr}.acts .bids button{flex:1;min-width:0;padding:0;font-size:22px!important;font-weight:700;background:var(--card);color:var(--black)}
+.runs{display:grid;grid-template-columns:repeat(4,auto);gap:2.4cqw;direction:ltr;align-items:center;min-height:44cqw}.runs .c{--w:min(12.4cqw,56px)}.runs>div>span+span{display:block;margin-top:-8cqw;position:relative}.runs>div>span:first-child{display:block}.gap7{border:2px dashed #fff5;background:none!important;box-shadow:none;color:#fff8!important}
+.big2 .heap2,.big2 .c{--w:min(25cqw,112px)}.big2 .heap2{width:min(25cqw,112px);height:calc(min(25cqw,112px)*1.42)}
+.slap{width:min(100%,420px);height:92px;border-radius:26px;background:var(--red);font:400 46px/1 Lalezar,Tahoma,sans-serif;box-shadow:0 8px 0 #7d0a1c}.slap:active{translate:0 6px;box-shadow:0 2px 0 #7d0a1c}.slap:disabled{opacity:.55}
+.mem{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:8px;align-items:center}.ppl{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.ppl>div{position:relative;background:var(--deep);border-radius:12px;padding:5px 8px;display:flex;align-items:center;gap:7px;font-size:14px}.ppl .on{box-shadow:0 0 0 3px var(--p)}.ppl b{font:400 21px/1 Lalezar,Tahoma}.ppl .gone{opacity:.6}.ppl .mk{position:relative;translate:none;width:26px;height:26px}
+.grid6{display:grid;grid-template-columns:repeat(6,auto);gap:6px;justify-content:center;direction:ltr}.grid6 .c{--w:min(calc((min(100vw,560px) - 62px)/6),calc(((100dvh - 290px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/var(--r) - 6px)/1.42))}.grid6 .c.pick{outline:0}.grid6 .took{opacity:.42;box-shadow:0 0 0 3px var(--p)}.grid6 .flip{animation:flip .3s}.grid6 .up1{outline:3px solid var(--gold)}@keyframes flip{from{transform:scaleX(.1)}}
+.say2{display:grid;grid-template-columns:minmax(76px,auto) 1fr minmax(76px,auto);align-items:center;gap:8px;width:100%;max-width:480px;min-height:62px;text-align:center}.say2 small{display:block;color:var(--soft);font-size:13px}.say2 b{font-size:18px}.say2 .turn{margin:0}.say2>div{grid-column:2;grid-row:1}.say2 .turn{grid-column:1;grid-row:1}
 /* الثمانية وواحد وثلاثين */
 .acts button{white-space:nowrap}.acts button:nth-child(3),.acts:has(button:nth-child(3)) button{padding-inline:6px;font-size:15px}
 .two{display:flex;gap:4cqw;align-items:center;direction:ltr}.two .c{--w:min(19cqw,84px)}.two .heap2{width:min(19cqw,84px);height:calc(min(19cqw,84px)*1.42)}
@@ -241,7 +264,6 @@ dialog p{margin:8px 0}
 <button class="go" id="bClose">فهمت</button>
 </dialog>
 
-<small id="ver" data-v="VERSION"></small>
 <!--GAME-->
 </body>
 </html>

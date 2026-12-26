@@ -3,8 +3,8 @@ import { DurableObject } from "cloudflare:workers";
 import { Game } from "./engine.js";
 import { Shayeb, Kathab, KINDS } from "./games.js";
 import { Eight, Thirty } from "./more.js";
-import { Guess, Basra } from "./tricks.js";
-const PLAY = { m: Game, s: Shayeb, k: Kathab, e: Eight, t: Thirty, h: Guess, b: Basra };
+import { Hokm, Sevens, Memory, Slap } from "./party.js";
+const PLAY = { m: Game, s: Shayeb, k: Kathab, e: Eight, t: Thirty, c: Hokm, n: Sevens, d: Memory, q: Slap };
 const MAX = 10, KEEP = 30 * 60e3;
 
 export class Room extends DurableObject {
@@ -12,6 +12,7 @@ export class Room extends DurableObject {
     super(ctx, env); this.ws = new Map(); this.r = null; this.g = null; this.iv = 0; this.vid = 0;
     ctx.blockConcurrencyWhile(async () => {
       this.r = await ctx.storage.get("r") || null;
+      if (this.r && !PLAY[this.r.kind || "m"]) { this.r.kind = "m"; this.r.S = null; } // غرفة على لعبة انحذفت
       if (this.r) { this.r.ps.forEach(p => p.on = false); if (this.r.S) { this.game(); this.g.S = this.r.S; this.g.S.p.forEach((x, i) => { if (this.r.ps[i]) x.away = true; }); } }
     });
   }
@@ -93,7 +94,6 @@ export class Room extends DurableObject {
     }
     if (c.id === this.host()) {
       if (!r.S && m.a === "bots" && Number.isInteger(m.n)) { r.bots = Math.max(0, Math.min(MAX - r.ps.length, m.n)); return this.push(); }
-      if (!r.S && m.a === "kind" && PLAY[m.k]) { r.kind = m.k; return this.push(); }
       if (!r.S && m.a === "start" && r.ps.length + r.bots >= KINDS[r.kind || "m"].min) {
         const names = ["سالم", "حمدان", "راشد", "مبارك", "خليفة", "سيف", "عبيد", "مطر", "ناصر", "سعيد"].filter(n => !r.ps.some(p => p.n === n));
         this.game(); this.g.deal([...r.ps.map(p => ({ n: p.n, away: !p.on })), ...names.slice(0, r.bots).map(n => ({ n, b: true }))]); return this.clock();

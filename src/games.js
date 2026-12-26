@@ -10,7 +10,7 @@ function fan(list,a,sel,ok,big){
 function seatsHtml(from){
   const v=V.me,k=V.p.length;let o='';
   for(let q=1;q<k;q++){const i=(v+q)%k,x=V.p[i],l=100-POS[k-1][q-1][0],p=POS[k-1][q-1][1];
-    o+=`<div class="op few ${V.turn===i?'on':''} ${from===i?'tgt':''} ${x.away?'gone':''} ${x.cnt||HI(V.kind)?'':'free'}" data-s="${i}" style="--p:${COL[i]};left:${l}%;top:${p}%">${badge(i)}<strong>${pill(i)}</strong>${x.bid>=0?`<em class="tg"><b>${x.won}</b> من <b>${x.bid}</b></em>`:x.got!=null?`<em class="tg">أخذ <b>${x.got}</b></em>`:x.cnt?`<span class="c back"></span><b class="num">${x.cnt}</b>`:'<em>خلّص</em>'}</div>${mark(i,`left:${l}%;top:${p}%`)}`}
+    o+=`<div class="op few ${V.turn===i?'on':''} ${from===i?'tgt':''} ${x.away?'gone':''} ${x.cnt||HI(V.kind)?'':'free'}" data-s="${i}" style="--p:${COL[i]};left:${l}%;top:${p}%">${badge(i)}<strong>${pill(i)}</strong>${x.won!=null?`<em class="tg">أكلات <b>${x.won}</b></em>`:x.got!=null?`<em class="tg">كروته <b>${x.got}</b></em>`:x.cnt?`<span class="c back"></span><b class="num">${x.cnt}</b>`:'<em>خلّص</em>'}</div>${mark(i,`left:${l}%;top:${p}%`)}`}
   return o;
 }
 function frame({from,mid,ev,todo,hand,acts,over}){
