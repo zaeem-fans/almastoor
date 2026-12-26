@@ -3,7 +3,8 @@ import { DurableObject } from "cloudflare:workers";
 import { Game } from "./engine.js";
 import { Shayeb, Kathab, KINDS } from "./games.js";
 import { Eight, Thirty } from "./more.js";
-const PLAY = { m: Game, s: Shayeb, k: Kathab, e: Eight, t: Thirty };
+import { Guess, Basra } from "./tricks.js";
+const PLAY = { m: Game, s: Shayeb, k: Kathab, e: Eight, t: Thirty, h: Guess, b: Basra };
 const MAX = 10, KEEP = 30 * 60e3;
 
 export class Room extends DurableObject {

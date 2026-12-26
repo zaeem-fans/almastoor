@@ -123,7 +123,12 @@ button:disabled{opacity:.5;cursor:default}
 .games{display:grid;gap:10px}.games button{background:var(--deep);border-radius:22px;padding:10px 16px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;text-align:start;box-shadow:0 5px 0 #0004}.games button:active{translate:0 3px;box-shadow:0 2px 0 #0004}
 .games b{display:block;font:400 30px/1.15 Lalezar,Tahoma,sans-serif}.games small{font-size:14px;font-weight:400;color:var(--soft);line-height:1.4;display:block}
 .duo{display:flex}.duo .c{--w:clamp(38px,min(12vw,6.6dvh),52px);box-shadow:0 2px 0 #0006}.duo .c:first-child{rotate:6deg;position:relative;z-index:1}.duo .c+.c{rotate:-8deg;margin-right:-14px}
-.kinds{display:flex;flex-wrap:wrap;gap:6px}.kinds button{flex:1 1 30%;padding:4px;min-height:46px}.kinds [aria-pressed=true]{background:var(--ink);color:var(--deep)}
+.kinds{display:flex;flex-wrap:wrap;gap:6px}.kinds button{flex:1 1 22%;font-size:14px;white-space:nowrap;padding:4px;min-height:46px}.kinds [aria-pressed=true]{background:var(--ink);color:var(--deep)}
+/* توقّع والباصرة */
+.floor{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;direction:ltr;width:58cqw;--f:min(16cqw,66px)}.floor.n1{--f:min(12.6cqw,54px)}.floor.n2{--f:min(10cqw,44px);gap:5px}.floor.n3{--f:min(8.4cqw,38px);gap:4px}.floor .c{--w:var(--f)}.own{border-radius:8px;border-bottom:5px solid var(--p);padding-bottom:3px}.own.win .c{outline:3px solid var(--gold);outline-offset:1px}
+.trump{display:grid;justify-items:center;gap:4px}.trump .c{--w:min(17cqw,74px)}.trump small{font-size:14px;color:var(--soft)}
+.op em.tg{font-size:12px;line-height:1.3;padding:2px 0;color:var(--ink);white-space:nowrap}.op em.tg b{font:400 22px/1.2 Lalezar,Tahoma;vertical-align:-2px}.crowd .op em.tg b{font-size:18px}.crowd .op em.tg{font-size:11px}.sum31 b.k{color:var(--black)!important}
+.bids{display:flex;gap:6px;width:100%;max-width:520px;margin:0 auto;direction:ltr}.acts .bids button{flex:1;min-width:0;padding:0;font-size:22px!important;font-weight:700;background:var(--card);color:var(--black)}
 /* الثمانية وواحد وثلاثين */
 .acts button{white-space:nowrap}.acts button:nth-child(3),.acts:has(button:nth-child(3)) button{padding-inline:6px;font-size:15px}
 .two{display:flex;gap:4cqw;align-items:center;direction:ltr}.two .c{--w:min(19cqw,84px)}.two .heap2{width:min(19cqw,84px);height:calc(min(19cqw,84px)*1.42)}
@@ -131,7 +136,7 @@ button:disabled{opacity:.5;cursor:default}
 .ask8{display:flex;align-items:center;gap:8px;background:var(--card);color:var(--black);border-radius:12px;padding:0 14px}.ask8 b{font:normal 30px/1.25 "Segoe UI Symbol","Noto Sans Symbols2",Arial,sans-serif}.ask8 small{font-weight:600}.ask8.r b,.suits .r{color:var(--red)}
 .suits{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;direction:ltr;max-width:440px;margin:6px auto}.suits button{background:var(--card);color:var(--black);font:normal 52px/1 "Segoe UI Symbol","Noto Sans Symbols2",Arial,sans-serif;min-height:92px;padding:0}
 .sum31{display:inline-block;margin-top:4px;font-weight:600}.sum31 b{display:inline-block;background:var(--card);color:var(--black);border-radius:8px;padding:0 10px;margin-inline-start:4px;direction:ltr}.sum31.r b{color:var(--red)}
-.gs .hero{height:clamp(84px,14dvh,150px)}.home.gs h2.sm{font-size:40px;margin:clamp(18px,3.2dvh,28px) 0 6px}.gs .games{gap:9px}.gs .games button{padding:6px 14px;border-radius:18px}.gs .duo .c{--w:clamp(34px,4.9dvh,42px)}.gs .games b{font-size:26px}
+.gs .hero{height:clamp(84px,14dvh,150px)}.home.gs h2.sm{font-size:40px;margin:clamp(18px,3.2dvh,28px) 0 6px}.gs .games{gap:10px;grid-template-columns:1fr 1fr}.gs .games button{padding:8px 10px;border-radius:18px;gap:8px;align-content:center}.gs .games button:last-child:nth-child(odd){grid-column:1/-1}.gs .duo .c{--w:clamp(28px,4.4dvh,38px)}.gs .duo .c+.c{margin-right:-16px}.gs .games button>span:last-child{display:contents}.gs .games b{font-size:22px;white-space:nowrap}.gs .games small{grid-column:1/-1;font-size:12.5px;line-height:1.35}.gs{padding-bottom:26px}
 /* الشايب والكذاب */
 .fan2{position:relative;margin:0 auto;direction:ltr}.fan2>span{position:absolute}.fan2 .c{box-shadow:0 1px 0 #0004,0 0 0 1px #0002}.fan2 .c b{font-size:calc(var(--w)*.36);top:4%}.fan2 button.c.pick{outline:0}.fan2 button.c.pick:hover{transform:none}.fan2 .c.up,.fan2 button.c.up:hover{transform:translateY(-11px)!important;outline:3px solid var(--gold)!important;outline-offset:0}
 .none{margin:12px 0;font-weight:600}
@@ -256,7 +261,7 @@ dialog p{margin:8px 0}
 <button class="go" id="bClose">فهمت</button>
 </dialog>
 
-<small id="ver" data-v="23"></small>
+<small id="ver" data-v="24"></small>
 <script>
 {
 // محرك اللعبة: نفسه يشتغل في المتصفح (ضد البوتات) وعلى الخادم (غرف الأونلاين)
@@ -480,7 +485,9 @@ const KINDS = {
   s: { name: 'الشايب', goal: 3, min: 2 },
   k: { name: 'الكذاب', goal: 70, min: 3 },
   e: { name: 'الثمانية', goal: 25, min: 2 },
-  t: { name: 'واحد وثلاثين', goal: 3, min: 2 }
+  t: { name: 'واحد وثلاثين', goal: 3, min: 2 },
+  h: { name: 'توقّع', goal: 999, min: 2 },
+  b: { name: 'الباصرة', goal: 101, min: 2 }
 };
 const order = c => RK.indexOf(c.r) * 4 + 'shcd'.indexOf(c.s);
 
@@ -501,7 +508,7 @@ class Table {
   }
   score(sum) {
     const S = this.S; S.phase = 'end'; S.next = null; S.p.forEach((x, i) => { x.sum = x.raw = sum(x, i); x.tot += x.sum; });
-    S.hist.push({ s: S.p.map(x => x.sum), d: -1 }); S.over = S.p.some(x => x.tot >= this.goal); this.sync();
+    S.hist.push({ s: S.p.map(x => x.sum), d: -1 }); S.over = this.done ? this.done() : S.p.some(x => x.tot >= this.goal); this.sync();
   }
   common(seat) {
     const S = this.S, end = S.phase === 'end';
@@ -730,6 +737,105 @@ class Thirty extends Piles {
     return { ...c, ...this.piles(), caller: S.caller, hit: S.hit, sum31: hand31(h), got: me && S.phase === 'drawn' ? S.got : 0, shut: me ? S.shut : 0, can: me ? { turn: S.phase === 'turn', toss: S.phase === 'drawn', call: S.phase === 'turn' && this.canCall() } : {} };
   }
 }
+// توقّع والباصرة. نفس واجهة Table في games.js
+const pub = c => ({ id: c.id, r: c.r, s: c.s }), power = c => c.r === 'A' ? 14 : RK.indexOf(c.r) + 1;
+const eats = n => n === 1 ? 'أكلة' : n === 2 ? 'أكلتين' : n > 2 && n < 11 ? `${n} أكلات` : 'ولا أكلة';
+
+/* ---------- توقّع: كل واحد يقول كم أكلة بياخذ، واللي يصيبها بالضبط ياخذ 10 + توقعه. القيم 5 جولات ---------- */
+const ROUNDS = 5;
+class Guess extends Table {
+  get goal() { return KINDS.h.goal; }
+  done() { return this.S.round >= ROUNDS; }
+  deal(list, prev) {
+    const n = list.length, big = Math.min(7, Math.floor(51 / n)), size = big - ROUNDS + (prev ? prev.round + 1 : 1), d = shuf(pack());
+    this.start(list, prev, d.splice(0, n * size), { size, trump: d[0], trick: [], bidding: true, best: -1 });
+    const S = this.S; S.trump.id = ++S.ids; S.first = S.turn; S.p.forEach(x => { x.bid = -1; x.won = 0; }); S.ev = `الحكم ${SYM[S.trump.s]}، ومع كل واحد ${size} كروت`; this.begin();
+  }
+  begin() { const S = this.S; S.left = LIMIT; S.auto = this.isBot(S.turn); S.phase = S.auto ? 'bot' : 'turn'; this.sync(); if (S.auto) this.later('bot', 1100 + rnd(900)); }
+  ok(c) { const S = this.S, l = S.trick[0]?.c.s; return !l || c.s === l || !this.cur.cards.some(x => x.s === l); }
+  beats(a, b) { const t = this.S.trump.s; return a.s === b.s ? power(a) > power(b) : a.s === t; } // a يغلب b
+  bid(n, late) {
+    const S = this.S; this.cur.bid = n; S.ev = `${late ? 'خلص الوقت! ' : ''}${N(S.turn)} توقّع ${eats(n)}`; S.turn = (S.turn + 1) % S.p.length;
+    if (S.p.every(x => x.bid >= 0)) { S.bidding = false; S.turn = S.first; S.ev = `الكل توقّع، و${N(S.turn)} يبدأ`; } this.begin();
+  }
+  play(id, late) {
+    const S = this.S, l = this.cur.cards, c = l.splice(l.findIndex(x => x.id === id), 1)[0]; S.trick.push({ seat: S.turn, c }); S.src = S.turn;
+    if (S.best < 0 || this.beats(c, S.trick.find(t => t.seat === S.best).c)) S.best = S.turn;
+    S.ev = `${late ? 'خلص الوقت! ' : ''}${N(S.turn)} رمى ${tag(c)}`;
+    if (S.trick.length < S.p.length) { S.turn = (S.turn + 1) % S.p.length; return this.begin(); }
+    const w = S.p[S.best]; w.won++; S.ev = `${N(S.best)} أخذ الأكلة|توقّع ${w.bid} ومعه ${w.won}`; S.phase = 'pause'; this.later('collect', 2900); this.sync();
+  }
+  collect() { const S = this.S; S.src = null; S.turn = S.best; S.best = -1; S.trick = []; if (S.p.some(x => x.cards.length)) return this.begin(); this.score(x => x.bid === x.won ? 10 + x.bid : 0); }
+  act(seat, m) {
+    const S = this.S; if (S?.phase !== 'turn' || seat !== S.turn || S.auto || !m) return;
+    if (S.bidding) { if (m.a === 'bid' && Number.isInteger(m.n) && m.n >= 0 && m.n <= S.size) this.bid(m.n); return; }
+    if (m.a === 'play') { const c = this.cur.cards.find(x => x.id === m.id); if (c && this.ok(c)) this.play(c.id); }
+  }
+  tick() { const S = this.S; if (!S || !['turn', 'bot'].includes(S.phase)) return; S.left = Math.max(0, S.left - 1); if (!S.left && S.phase === 'turn' && !S.auto) S.bidding ? this.bid(Math.min(1, S.size), true) : this.play(this.cur.cards.filter(c => this.ok(c)).sort((a, b) => power(a) - power(b))[0].id, true); }
+  bot() {
+    const S = this.S, me = this.cur, n = S.p.length, t = S.trump.s;
+    if (S.bidding) { const e = me.cards.reduce((a, c) => a + (c.s === t ? Math.min(1, .3 + power(c) / 16) : power(c) === 14 ? .75 : power(c) === 13 ? .5 : power(c) === 12 && n < 5 ? .25 : 0), 0) * (n > 5 ? .8 : 1); return this.bid(Math.max(0, Math.min(S.size, Math.round(e + Math.random() * .5 - .25)))); }
+    const can = me.cards.filter(c => this.ok(c)).sort((a, b) => power(a) + (a.s === t ? 20 : 0) - power(b) - (b.s === t ? 20 : 0)), top = S.trick.find(x => x.seat === S.best)?.c;
+    const win = can.filter(c => !top || this.beats(c, top)), lose = can.filter(c => !win.includes(c)), last = S.trick.length === n - 1;
+    const c = me.won < me.bid ? (win.length ? (last ? win[0] : win.at(-1)) : can[0]) : lose.length ? lose.at(-1) : top ? (last ? can.at(-1) : can[0]) : can[0]; this.play(c.id);
+  }
+  view(seat) {
+    const S = this.S, v = this.common(seat), me = S.phase === 'turn' && seat === S.turn && !S.auto; v.p.forEach((x, i) => { x.bid = S.p[i].bid; x.won = S.p[i].won; });
+    return { ...v, size: S.size, trump: pub(S.trump), under: S.trick.map(t => ({ ...pub(t.c), seat: t.seat })), best: S.best, bidding: S.bidding, can: me ? S.bidding ? { bid: true } : { play: true, ids: this.cur.cards.filter(c => this.ok(c)).map(c => c.id) } : {} };
+  }
+}
+
+/* ---------- الباصرة: خذ من الأرض نفس الرقم أو اللي مجموعهم يساوي كرتك ---------- */
+const num = c => c.r === 'A' ? 1 : +c.r || 0, all7 = c => c.r === 'J' || (c.r === '7' && c.s === 'd');
+function catches(c, table) { // أكبر عدد كروت تنأخذ بهالكرت
+  if (all7(c)) return [...table]; const v = num(c); if (!v) return table.filter(x => x.r === c.r);
+  const same = table.filter(x => num(x) === v), rest = table.filter(x => num(x) && num(x) < v).slice(0, 14); let best = [], steps = 0;
+  const go = (left, got) => {
+    if (got.length > best.length) best = got; if (steps++ > 4000 || got.length + left.length <= best.length) return; const [a, ...r] = left; if (!a) return;
+    const pick = (i, sum, set) => { if (sum === v) return go(r.filter(x => !set.includes(x)), [...got, ...set]); for (let j = i; j < r.length; j++) if (sum + num(r[j]) <= v) pick(j + 1, sum + num(r[j]), [...set, r[j]]); };
+    pick(0, num(a), [a]); go(r, got);
+  };
+  go(rest, []); return [...same, ...best];
+}
+const extra = c => c.r === 'A' || c.r === 'J' ? 1 : c.r === '2' && c.s === 'c' ? 2 : c.r === '10' && c.s === 'd' ? 3 : 0;
+class Basra extends Table {
+  get goal() { return KINDS.b.goal; }
+  deal(list, prev) {
+    const n = list.length, d = shuf(Array.from({ length: n > 4 ? 2 : 1 }, pack).flat()), floor = []; while (floor.length < 4) floor.push(d.splice(d.findIndex(c => !all7(c)), 1)[0]);
+    d.length = Math.floor(d.length / (4 * n)) * 4 * n; this.start(list, prev, d.splice(0, 4 * n), { deck: d, take: [], lastCap: -1 });
+    const S = this.S; [...d, ...floor].forEach(c => { c.id = ++S.ids; }); S.pile = floor; S.p.forEach(x => { x.got = x.pts = x.bas = 0; }); S.ev = '4 كروت على الأرض'; this.begin();
+  }
+  begin() { const S = this.S; S.left = LIMIT; S.auto = this.isBot(S.turn); S.phase = S.auto ? 'bot' : 'turn'; this.sync(); if (S.auto) this.later('bot', 1500 + rnd(900)); }
+  play(id, late) {
+    const S = this.S, x = this.cur, c = x.cards.splice(x.cards.findIndex(y => y.id === id), 1)[0], t = catches(c, S.pile), bas = t.length > 0 && t.length === S.pile.length && !all7(c);
+    S.pile.push(c); S.src = S.turn; S.ev = `${late ? 'خلص الوقت! ' : ''}${N(S.turn)} رمى ${tag(c)}`;
+    if (t.length) { S.take = [...t, c].map(y => y.id); S.lastCap = S.turn; x.got += t.length + 1; x.pts += [...t, c].reduce((a, y) => a + extra(y), 0); if (bas) x.bas++; S.ev = bas ? `باصرة!|${N(S.turn)} كسب 10 نقاط` : `${S.ev} وأخذ ${t.length === 1 ? 'كرت' : t.length === 2 ? 'كرتين' : `${t.length} كروت`}`; }
+    S.phase = 'pause'; this.later('collect', bas ? 3200 : t.length ? 2400 : 1500); this.sync();
+  }
+  collect() {
+    const S = this.S; S.src = null; S.pile = S.pile.filter(c => !S.take.includes(c.id)); S.take = []; S.turn = (S.turn + 1) % S.p.length;
+    if (S.p.some(x => x.cards.length)) return this.begin();
+    if (S.deck.length) { S.p.forEach(x => { x.cards = S.deck.splice(0, 4); }); S.ev = S.deck.length ? 'توزّعت 4 كروت جديدة' : 'هذي آخر توزيعة'; return this.begin(); }
+    if (S.lastCap >= 0) { const x = S.p[S.lastCap]; x.got += S.pile.length; x.pts += S.pile.reduce((a, c) => a + extra(c), 0); } // الباقي على الأرض لآخر واحد أخذ
+    const m = Math.max(...S.p.map(x => x.got)), one = S.p.filter(x => x.got === m).length === 1; S.p.forEach(x => { x.most = one && x.got === m; });
+    this.score(x => x.pts + x.bas * 10 + (x.most ? 30 : 0));
+  }
+  act(seat, m) { const S = this.S; if (S?.phase === 'turn' && seat === S.turn && !S.auto && m?.a === 'play' && this.cur.cards.some(c => c.id === m.id)) this.play(m.id); }
+  tick() { const S = this.S; if (!S || !['turn', 'bot'].includes(S.phase)) return; S.left = Math.max(0, S.left - 1); if (!S.left && S.phase === 'turn' && !S.auto) this.play(this.pick(), true); }
+  pick() {
+    const S = this.S, sum = S.pile.reduce((a, c) => a + (num(c) || 20), 0);
+    return this.cur.cards.map(c => {
+      const t = catches(c, S.pile), k = t.length;
+      const w = k ? k * 2 + [...t, c].reduce((a, y) => a + extra(y) * 3, 0) + (k === S.pile.length && !all7(c) ? 25 : 0) - (all7(c) && k < 3 ? 12 : 0) : -extra(c) * 4 - (all7(c) ? 30 : 0) - (sum + (num(c) || 20) <= 10 ? 6 : 0) - num(c) / 10;
+      return [w + Math.random(), c.id];
+    }).sort((a, b) => b[0] - a[0])[0][1];
+  }
+  bot() { this.play(this.pick()); }
+  view(seat) {
+    const S = this.S, v = this.common(seat), me = S.phase === 'turn' && seat === S.turn && !S.auto; v.p.forEach((x, i) => { const y = S.p[i]; Object.assign(x, { got: y.got, bas: y.bas, pts: y.pts, most: !!y.most }); });
+    return { ...v, under: S.pile.map(pub), take: S.take, deckN: S.deck.length, can: me ? { play: true, hit: this.cur.cards.filter(c => catches(c, S.pile).length).map(c => c.id) } : {} };
+  }
+}
 const $=i=>document.getElementById(i), M=$('m');
 const esc=t=>String(t).replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';');
 const SU={h:'♥\uFE0E',d:'♦\uFE0E',s:'♠\uFE0E',c:'♣\uFE0E'};
@@ -747,7 +853,7 @@ const BOTS=['سالم','حمدان','راشد','مبارك','خليفة','سيف
 let seats=store.get('mst-seats')||[{n:'أنت',b:false},...BOTS.slice(0,3).map(n=>({n,b:true}))];
 seats.forEach((s,i)=>s.b=i>0);
 let kind=KINDS[store.get('mst-kind')]?store.get('mst-kind'):'m';
-const PLAY={m:Game,s:Shayeb,k:Kathab,e:Eight,t:Thirty}, KEYS={m:'mst-g6',s:'mst-s1',k:'mst-k1',e:'mst-e1',t:'mst-t1'};
+const PLAY={m:Game,s:Shayeb,k:Kathab,e:Eight,t:Thirty,h:Guess,b:Basra}, KEYS={m:'mst-g6',s:'mst-s1',k:'mst-k1',e:'mst-e1',t:'mst-t1',h:'mst-h1',b:'mst-b1'};
 let V=null, G=null, L=null, R=null, U={m:'',sel:-1,from:-1}, note='';
 // V: اللي أشوفه من اللعبة، G: لعبة محلية ضد البوتات، L: غرفة الانتظار، R: اتصال الغرفة
 const ONLINE=/(^|\.)pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
@@ -899,7 +1005,7 @@ function fan(list,a,sel,ok,big){
 function seatsHtml(from){
   const v=V.me,k=V.p.length;let o='';
   for(let q=1;q<k;q++){const i=(v+q)%k,x=V.p[i],l=100-POS[k-1][q-1][0],p=POS[k-1][q-1][1];
-    o+=`<div class="op few ${V.turn===i?'on':''} ${from===i?'tgt':''} ${x.away?'gone':''} ${x.cnt?'':'free'}" data-s="${i}" style="--p:${COL[i]};left:${l}%;top:${p}%">${badge(i)}<strong>${pill(i)}</strong>${x.cnt?`<span class="c back"></span><b class="num">${x.cnt}</b>`:'<em>خلّص</em>'}</div>${mark(i,`left:${l}%;top:${p}%`)}`}
+    o+=`<div class="op few ${V.turn===i?'on':''} ${from===i?'tgt':''} ${x.away?'gone':''} ${x.cnt||HI(V.kind)?'':'free'}" data-s="${i}" style="--p:${COL[i]};left:${l}%;top:${p}%">${badge(i)}<strong>${pill(i)}</strong>${x.bid>=0?`<em class="tg"><b>${x.won}</b> من <b>${x.bid}</b></em>`:x.got!=null?`<em class="tg">أخذ <b>${x.got}</b></em>`:x.cnt?`<span class="c back"></span><b class="num">${x.cnt}</b>`:'<em>خلّص</em>'}</div>${mark(i,`left:${l}%;top:${p}%`)}`}
   return o;
 }
 function frame({from,mid,ev,todo,hand,acts,over}){
@@ -1002,6 +1108,57 @@ t:`<h2>قوانين واحد وثلاثين</h2>
 <p><b>31:</b> أول ما يجيبها أحد تنتهي الجولة، والباقين كلهم تنحسب عليهم خسارة.</p>
 <p><b>نهاية القيم:</b> أول واحد يوصل 3 خسارات يخسر القيم.</p>
 <p><b>العدد:</b> من 2 إلى 10. <b>الوقت:</b> 20 ثانية لكل دور.</p>`});
+/* ---------- شاشات توقّع والباصرة ---------- */
+const eatN=n=>n===0?'ولا أكلة':n===1?'أكلة':n===2?'أكلتين':`${n} أكلات`;
+const floorRow=(l,f)=>`<div class="floor n${l.length>10?3:l.length>8?2:l.length>3?1:0}">${l.map(f).join('')}</div>`;
+function tableH(){
+  const can=V.can,me=V.p[V.me],t=V.trump,ok=can.play?can.ids:null;let [ev,todo]=V.ev.split('|'),acts='';
+  const mine=`<div class="sum31 ${'hd'.includes(t.s)?'r':''}">الحكم <b>${sName[t.s]}</b>${me.bid>=0?` توقعك <b class="k">${me.bid}</b> معك <b class="k">${me.won}</b>`:''}</div>`;
+  const h=fan(me.cards,can.play?'play':'',null,ok);
+  if(can.bid){ev=`الحكم ${sName[t.s]}. قدامك ${eatN(V.size)}`;todo='كم أكلة بتاخذ؟';acts=`<div class="bids">${Array.from({length:V.size+1},(_,i)=>`<button data-a="bid" data-i="${i}">${i}</button>`).join('')}</div>`}
+  else if(can.play){ev=V.ev.replace('|',' ');const l=V.under[0];todo=l&&V.can.ids.length<me.cards.length?`لازم ترمي ${sName[l.s]}`:'اضغط كرت ترميه'}
+  else if(V.phase==='bot'||V.phase==='turn'){ev=V.ev.replace('|',' ');todo=V.bidding?`§${V.turn}§ يفكر كم ياخذ`:`دور §${V.turn}§`}
+  if(!todo){todo=ev;ev=''}
+  const mid=V.under.length?floorRow(V.under,c=>`<span class="own ${c.seat===V.best?'win':''}" style="--p:${COL[c.seat]}">${face(c,{z:'d'})}</span>`):`<div class="trump"><small>الحكم</small>${face({...t,id:0})}</div>`;
+  return frame({from:-1,ev,todo,acts,mid,hand:{h:h.h+34,html:h.html+mine}});
+}
+function tableB(){
+  const can=V.can,me=V.p[V.me],h=fan(me.cards,can.play?'play':'',can.play?new Set(can.hit):null,null,true);let [ev,todo]=V.ev.split('|');
+  if(can.play){ev=V.ev.replace('|',' ');todo=can.hit.length?'اضغط كرت، والمرفوع ياخذ':'ما شي ينأخذ، ارمِ كرت'}
+  else if(V.phase==='bot'||V.phase==='turn'){ev=V.ev.replace('|',' ');todo=`دور §${V.turn}§`}
+  if(!todo){todo=ev;ev=''}
+  return frame({from:-1,ev,todo,acts:'',mid:V.under.length?floorRow(V.under,c=>`<span class="own ${V.take.includes(c.id)?'win':''}" style="--p:transparent">${face(c,{z:'d'})}</span>`):'<div class="empty">الأرض فاضية</div>',
+    hand:{h:h.h+34,html:`${h.html}<div class="sum31">أخذت <b class="k">${me.got}</b> كرت${me.bas?` باصرة <b class="k">${me.bas}</b>`:''}</div>`}});
+}
+// اللعبتين اللي يفوز فيها الأعلى
+function resultsH(){
+  const h=V.kind==='h',o=[...V.p].sort((a,b)=>b.sum-a.sum),mt=Math.max(...V.p.map(x=>x.tot)),best=V.p.filter(x=>x.tot===mt),nm=l=>l.map(x=>esc(x.n)).join(' و');
+  const good=h?V.p.filter(x=>x.bid===x.won):o.filter(x=>x.sum===o[0].sum);
+  return [V.over?(best.length>1?`تعادل: ${nm(best)}`:`${nm(best)} فاز بالقيم!`):h?(good.length?`${nm(good)} ${good.length>1?'صابوا':'صاب'} التوقع`:'ما أحد صاب التوقع'):good.length>1?`تعادل: ${nm(good)}`:`${nm(good)} فاز بالجولة ${V.round}`,
+    V.over?`أعلى مجموع: ${mt}`:h?`الجولة ${V.round} من 5. الأعلى في النهاية يفوز`:`أول واحد يوصل ${KINDS.b.goal} يفوز بالقيم`,
+    o.map(x=>`<div class="res ${good.includes(x)?'win':''}"><div><strong>${pill(V.p.indexOf(x))}</strong><b class="n">${x.sum}</b></div><p>${h?`توقّع ${eatN(x.bid)}، وأخذ ${eatN(x.won)}`:[`${x.got} كرت${x.most?' (الأكثر: 30)':''}`,x.bas?`باصرة × ${x.bas} (${x.bas*10})`:'',x.pts?`كروت النقاط: ${x.pts}`:''].filter(Boolean).join('، ')}</p></div>`).join('')];
+}
+const HI=k=>k==='h'||k==='b';
+Object.assign(RULES,{
+h:`<h2>قوانين توقّع</h2>
+<p><b>الهدف:</b> تقول قبل اللعب كم أكلة بتاخذ، وتصيب الرقم بالضبط.</p>
+<p><b>الحكم:</b> ينكشف كرت أول الجولة، وشكله هو الحكم. الحكم يغلب أي شكل ثاني.</p>
+<p><b>التوقع:</b> كل واحد يشوف كروته ويقول كم أكلة بياخذ، من صفر وطالع.</p>
+<p><b>اللعب:</b> كل واحد يرمي كرت. لازم ترمي نفس شكل أول كرت، وإذا ما عندك ارمِ اللي تبيه.</p>
+<p><b>من ياخذ الأكلة؟</b> أعلى كرت من شكل أول كرت، إلا إذا انرمى حكم فأعلى حكم ياخذها. الترتيب من الأعلى: A ثم K ثم Q ثم J ثم 10 ونازل. واللي ياخذها يبدأ اللي بعدها.</p>
+<p><b>النقاط:</b> إذا صبت التوقع تاخذ 10 زائد توقعك. مثلاً توقعت 2 وأخذت 2، لك 12. وإذا ما صبت، صفر.</p>
+<p><b>القيم:</b> 5 جولات، وكل جولة يزيد كرت. أعلى مجموع يفوز.</p>
+<p><b>العدد:</b> من 2 إلى 10. <b>الوقت:</b> 20 ثانية لكل دور.</p>`,
+b:`<h2>قوانين الباصرة</h2>
+<p><b>الهدف:</b> تاخذ أكثر كروت من الأرض وتجمع نقاط.</p>
+<p><b>دورك:</b> ارمِ كرت من كروتك. إذا كان ياخذ شي من الأرض تاخذه، وإذا لا يبقى على الأرض. الكروت المرفوعة عندك هي اللي تاخذ.</p>
+<p><b>وش ياخذ؟</b> نفس الرقم، أو كروت مجموعها يساوي كرتك. مثلاً 9 تاخذ 9، وتاخذ 4 و5. والـA بواحد. الـK والـQ ياخذون مثلهم بس.</p>
+<p><b>J و 7♦:</b> ياخذون كل اللي على الأرض.</p>
+<p><b>باصرة!</b> إذا أخذت كل اللي على الأرض بكرت عادي، لك 10 نقاط.</p>
+<p><b>التوزيع:</b> 4 كروت لكل لاعب، وإذا خلصت توزّع 4 ثانية لين تخلص الشدّة. اللي يبقى على الأرض لآخر واحد أخذ.</p>
+<p><b>النقاط:</b> الأكثر كروت 30 (إذا تعادلوا ما أحد ياخذها)، وكل A أو J نقطة، و2♣ نقطتين، و10♦ ثلاث.</p>
+<p><b>نهاية القيم:</b> إذا وصل أحد ${KINDS.b.goal}، والأعلى يفوز.</p>
+<p><b>العدد:</b> من 2 إلى 10، وإذا زدتوا عن 4 تنلعب بشدّتين. <b>الوقت:</b> 20 ثانية لكل دور.</p>`});
 /* ---------- الصوت ---------- */
 let mute=store.get('mst-mute')===true,AC=null;
 function snd(k){
@@ -1080,7 +1237,7 @@ function render(){
   $('bQuit').hidden=s==='home';$('ttl').hidden=s==='home';$('bBoard').hidden=s!=='game';
   if(!R)$('net').hidden=true;
   const f=document.activeElement?.id,tk=[...document.querySelectorAll('.talking')].map(e=>e.dataset.s);
-  M.innerHTML=s==='home'?home():s==='lobby'?(W?waiting():lobby()):s==='end'?results():V.kind==='s'?tableS():({k:tableK,e:tableE,t:tableT}[V.kind]||table)();
+  M.innerHTML=s==='home'?home():s==='lobby'?(W?waiting():lobby()):s==='end'?results():V.kind==='s'?tableS():({k:tableK,e:tableE,t:tableT,h:tableH,b:tableB}[V.kind]||table)();
   if(R){marks();tk.forEach(i=>document.querySelector(`#m [data-s="${i}"]`)?.classList.add('talking'))}
   if(f&&s==='home')$(f)?.focus();
   if(s!==scr){scr=s;M.scrollTop=0}
@@ -1096,7 +1253,7 @@ function home(){
   const n=seats.length-1,err=note?`<p class="note" role="alert">${esc(note)}</p>`:'',name=`<label for="n0">اسمك</label><input id="n0" maxlength="14" value="${esc(seats[0].n)}" autocomplete="off">`;
   if(busy&&['games','home'].includes(page))return '<div class="home wait"><h2>المستور</h2><p>نرجعك لغرفتك...</p></div>';
   if(page==='games')return `<div class="home gs"><div class="hero"><div class="disc"></div><div class="fan" aria-hidden="true">${[{r:'10',s:'h'},{r:'K',s:'s'},{r:'JK',s:'R'},{}].map(c=>face(c)).join('')}</div></div>
-    <h2 class="sm">وش تلعب؟</h2>${err}<div class="games">${[['m','احفظ كروتك، وخل مجموعك أقل واحد',[{r:'10',s:'h'},{}]],['s','تخلّص من الأزواج، ولا يبقى عندك الشايب',[{r:'K',s:'s'},{}]],['k','ارمِ مقلوب وقل رقمها، واكشف الكذاب',[{},{r:'JK',s:'B'}]],['e','ارمِ نفس الرقم أو الشكل، وخلّص كروتك',[{r:'8',s:'h'},{r:'8',s:'s'}]],['t','3 كروت، واجمع 31 من نفس الشكل',[{r:'A',s:'d'},{r:'K',s:'d'}]]].map(([k,t,c])=>`<button data-a="game" data-k="${k}"><span class="duo" aria-hidden="true">${c.map(x=>face(x)).join('')}</span><span><b>${KINDS[k].name}</b><small>${t}</small></span></button>`).join('')}</div></div>`;
+    <h2 class="sm">وش تلعب؟</h2>${err}<div class="games">${[['m','احفظ كروتك، وخل مجموعك أقل واحد',[{r:'10',s:'h'},{}]],['s','تخلّص من الأزواج، ولا يبقى عندك الشايب',[{r:'K',s:'s'},{}]],['k','ارمِ مقلوب وقل رقمها، واكشف الكذاب',[{},{r:'JK',s:'B'}]],['e','ارمِ نفس الرقم أو الشكل، وخلّص كروتك',[{r:'8',s:'h'},{r:'8',s:'s'}]],['t','3 كروت، واجمع 31 من نفس الشكل',[{r:'A',s:'d'},{r:'K',s:'d'}]],['b','خذ من الأرض نفس الرقم أو المجموع',[{r:'9',s:'s'},{r:'J',s:'h'}]],['h','قل كم أكلة بتاخذ، وصبها بالضبط',[{r:'A',s:'c'},{r:'Q',s:'h'}]]].map(([k,t,c])=>`<button data-a="game" data-k="${k}"><span class="duo" aria-hidden="true">${c.map(x=>face(x)).join('')}</span><span><b>${KINDS[k].name}</b><small>${t}</small></span></button>`).join('')}</div></div>`;
   if(page==='on')return `<div class="set sub"><div class="ico">${IC.on}</div><h2>${KINDS[kind].name} أونلاين</h2>${name}${err}
     <button class="go" data-a="create" ${busy?'disabled':''}>${busy?'لحظة...':'أنشئ غرفة'}</button>
     <p class="or">أو ادخل غرفة ربعك</p>
@@ -1217,15 +1374,15 @@ function table(){
 }
 function board(){
   if(!V.hist.length)return '<p>ما خلصت ولا جولة لين الحين.</p>';
-  const GOAL=KINDS[V.kind].goal,min=Math.min(...V.p.map(x=>x.tot)),cls=x=>x.tot>=GOAL?'out':x.tot===min?'top':'';
+  const GOAL=KINDS[V.kind].goal,min=Math.min(...V.p.map(x=>x.tot)),top=HI(V.kind)?Math.max(...V.p.map(x=>x.tot)):min,cls=x=>!HI(V.kind)&&x.tot>=GOAL?'out':x.tot===top?'top':'';
   if(V.p.length>6)return `<div class="wide"><table class="score long"><thead><tr><th>اللاعب</th><th>المجموع</th>${V.hist.map((h,k)=>`<th>ج${k+1}</th>`).join('')}</tr></thead><tbody>${V.p.map((x,i)=>`<tr><td>${pill(i)}</td><td class="sum ${cls(x)}">${x.tot}</td>${V.hist.map(h=>`<td>${h.s[i]??'–'}${h.d===i?'<small>×2</small>':''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   return `<table class="score"><thead><tr><th>الجولة</th>${V.p.map((x,i)=>`<th>${pill(i)}</th>`).join('')}</tr></thead>
   <tbody>${V.hist.map((h,k)=>`<tr><td>${k+1}</td>${h.s.map((x,i)=>`<td>${x??'–'}${h.d===i?'<small>×2</small>':''}</td>`).join('')}</tr>`).join('')}</tbody>
-  <tfoot><tr><td>المجموع</td>${V.p.map(x=>`<td class="${x.tot>=GOAL?'out':x.tot===min?'top':''}">${x.tot}</td>`).join('')}</tr></tfoot></table>`;
+  <tfoot><tr><td>المجموع</td>${V.p.map(x=>`<td class="${cls(x)}">${x.tot}</td>`).join('')}</tr></tfoot></table>`;
 }
 function results(){
   const GOAL=KINDS[V.kind].goal,old=V.kind==='s',ix=x=>V.p.indexOf(x),o=[...V.p].sort((a,b)=>a.sum-b.sum),names=(l,w)=>l.length>1?'تعادل: '+l.map(x=>esc(x.n)).join(' و'):esc(l[0].n)+w;
-  const w=o.filter(x=>x.sum===o[0].sum),mt=Math.min(...V.p.map(x=>x.tot)),out=V.p.filter(x=>x.tot>=GOAL),boss=G||R?.info?.host,T=V.kind==='t'?resultsT():null;
+  const w=o.filter(x=>x.sum===o[0].sum),mt=Math.min(...V.p.map(x=>x.tot)),out=V.p.filter(x=>x.tot>=GOAL),boss=G||R?.info?.host,T=V.kind==='t'?resultsT():HI(V.kind)?resultsH():null;
   return `<h2 class="fin-t">${T?T[0]:old?esc(V.p.find(x=>x.sum).n)+(V.over?' خسر القيم!':' طلع عنده الشايب!'):V.over?names(V.p.filter(x=>x.tot===mt),' فاز بالقيم!'):names(w,` فاز بالجولة ${V.round}`)}</h2>
   <p class="fin-s">${T?T[1]:old?(V.over?'طلع عنده الشايب 3 مرات':'أول واحد يطلع عنده الشايب 3 مرات يخسر القيم'):V.over?`انتهى القيم، لأن ${out.map(x=>pill(ix(x))).join(' و')} وصل ${GOAL}`:`القيم ينتهي إذا وصل أي لاعب ${GOAL}`}</p>
   ${R?.info?.wait?.length?`<p class="fin-s">يدخل معكم الجولة الجاية: ${R.info.wait.map(esc).join(' و')}</p>`:''}
@@ -1273,7 +1430,7 @@ const A={
   count(n){while(seats.length>n+1)seats.pop();while(seats.length<n+1)seats.push({n:BOTS.find(b=>!seats.some(s=>s.n===b))||'بوت',b:true});saveSeats();render()},
   start(){note='';local();V=null;G.deal(seats.map((s,i)=>({n:s.n.replace(/[§|]/g,'').trim()||(i?`بوت ${i}`:'أنت'),b:s.b})))},
   game(){},kind(){},
-  pull(i){act({a:'pull',i})},pickc(id){pickd.has(id)?pickd.delete(id):pickd.size<4?pickd.add(id):toast('أكثر شي 4 كروت');render()},ask(){ui('rank')},throwc(){act({a:'throw',ids:[...pickd]})},rank(){},suit(){},put(id){const c=V.p[V.me].cards.find(x=>x.id===id);c.r==='8'&&V.p[V.me].cards.length>1?ui('suit',{sel:id}):act({a:'put',id})},skip(){act({a:'skip'})},toss(id){act({a:'toss',id})},pass(){act({a:'pass'})},doubt(){act({a:'doubt'})},trust(){act({a:'trust'})},
+  pull(i){act({a:'pull',i})},pickc(id){pickd.has(id)?pickd.delete(id):pickd.size<4?pickd.add(id):toast('أكثر شي 4 كروت');render()},ask(){ui('rank')},throwc(){act({a:'throw',ids:[...pickd]})},rank(){},suit(){},put(id){const c=V.p[V.me].cards.find(x=>x.id===id);c.r==='8'&&V.p[V.me].cards.length>1?ui('suit',{sel:id}):act({a:'put',id})},skip(){act({a:'skip'})},play(id){act({a:'play',id})},bid(n){act({a:'bid',n})},toss(id){act({a:'toss',id})},pass(){act({a:'pass'})},doubt(){act({a:'doubt'})},trust(){act({a:'trust'})},
   page(i){page=i===1?'on':'bots';if(seats.length<KINDS[kind].min)A.count(3);note='';render();M.scrollTop=0},
   video(){$('film').showModal();const v=$('vid');if(!v.src)v.src=v.dataset.src;v.currentTime=0;v.play().catch(()=>{})},
   create(){if(named())create()},

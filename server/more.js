@@ -1,7 +1,7 @@
 // الثمانية وواحد وثلاثين. نفس واجهة Table في games.js
 import { LIMIT, SLOW, N, rnd, shuf, pack } from "./engine.js";
 import { KINDS, Table } from "./games.js";
-const SYM = { h: '♥\uFE0E', d: '♦\uFE0E', s: '♠\uFE0E', c: '♣\uFE0E' }, tag = c => `\u2066${c.r}${SYM[c.s]}\u2069`; // عزل الاتجاه: الرقم ثم الشكل
+export const SYM = { h: '♥\uFE0E', d: '♦\uFE0E', s: '♠\uFE0E', c: '♣\uFE0E' }, tag = c => `\u2066${c.r}${SYM[c.s]}\u2069`; // عزل الاتجاه: الرقم ثم الشكل
 
 /* كومة سحب وميدان مكشوف: مشتركة بين اللعبتين */
 class Piles extends Table {

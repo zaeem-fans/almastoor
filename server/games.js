@@ -5,7 +5,9 @@ export const KINDS = {
   s: { name: 'الشايب', goal: 3, min: 2 },
   k: { name: 'الكذاب', goal: 70, min: 3 },
   e: { name: 'الثمانية', goal: 25, min: 2 },
-  t: { name: 'واحد وثلاثين', goal: 3, min: 2 }
+  t: { name: 'واحد وثلاثين', goal: 3, min: 2 },
+  h: { name: 'توقّع', goal: 999, min: 2 },
+  b: { name: 'الباصرة', goal: 101, min: 2 }
 };
 const order = c => RK.indexOf(c.r) * 4 + 'shcd'.indexOf(c.s);
 
@@ -26,7 +28,7 @@ export class Table {
   }
   score(sum) {
     const S = this.S; S.phase = 'end'; S.next = null; S.p.forEach((x, i) => { x.sum = x.raw = sum(x, i); x.tot += x.sum; });
-    S.hist.push({ s: S.p.map(x => x.sum), d: -1 }); S.over = S.p.some(x => x.tot >= this.goal); this.sync();
+    S.hist.push({ s: S.p.map(x => x.sum), d: -1 }); S.over = this.done ? this.done() : S.p.some(x => x.tot >= this.goal); this.sync();
   }
   common(seat) {
     const S = this.S, end = S.phase === 'end';

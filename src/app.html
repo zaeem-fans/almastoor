@@ -103,7 +103,12 @@ button:disabled{opacity:.5;cursor:default}
 .games{display:grid;gap:10px}.games button{background:var(--deep);border-radius:22px;padding:10px 16px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;text-align:start;box-shadow:0 5px 0 #0004}.games button:active{translate:0 3px;box-shadow:0 2px 0 #0004}
 .games b{display:block;font:400 30px/1.15 Lalezar,Tahoma,sans-serif}.games small{font-size:14px;font-weight:400;color:var(--soft);line-height:1.4;display:block}
 .duo{display:flex}.duo .c{--w:clamp(38px,min(12vw,6.6dvh),52px);box-shadow:0 2px 0 #0006}.duo .c:first-child{rotate:6deg;position:relative;z-index:1}.duo .c+.c{rotate:-8deg;margin-right:-14px}
-.kinds{display:flex;flex-wrap:wrap;gap:6px}.kinds button{flex:1 1 30%;padding:4px;min-height:46px}.kinds [aria-pressed=true]{background:var(--ink);color:var(--deep)}
+.kinds{display:flex;flex-wrap:wrap;gap:6px}.kinds button{flex:1 1 22%;font-size:14px;white-space:nowrap;padding:4px;min-height:46px}.kinds [aria-pressed=true]{background:var(--ink);color:var(--deep)}
+/* توقّع والباصرة */
+.floor{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;direction:ltr;width:58cqw;--f:min(16cqw,66px)}.floor.n1{--f:min(12.6cqw,54px)}.floor.n2{--f:min(10cqw,44px);gap:5px}.floor.n3{--f:min(8.4cqw,38px);gap:4px}.floor .c{--w:var(--f)}.own{border-radius:8px;border-bottom:5px solid var(--p);padding-bottom:3px}.own.win .c{outline:3px solid var(--gold);outline-offset:1px}
+.trump{display:grid;justify-items:center;gap:4px}.trump .c{--w:min(17cqw,74px)}.trump small{font-size:14px;color:var(--soft)}
+.op em.tg{font-size:12px;line-height:1.3;padding:2px 0;color:var(--ink);white-space:nowrap}.op em.tg b{font:400 22px/1.2 Lalezar,Tahoma;vertical-align:-2px}.crowd .op em.tg b{font-size:18px}.crowd .op em.tg{font-size:11px}.sum31 b.k{color:var(--black)!important}
+.bids{display:flex;gap:6px;width:100%;max-width:520px;margin:0 auto;direction:ltr}.acts .bids button{flex:1;min-width:0;padding:0;font-size:22px!important;font-weight:700;background:var(--card);color:var(--black)}
 /* الثمانية وواحد وثلاثين */
 .acts button{white-space:nowrap}.acts button:nth-child(3),.acts:has(button:nth-child(3)) button{padding-inline:6px;font-size:15px}
 .two{display:flex;gap:4cqw;align-items:center;direction:ltr}.two .c{--w:min(19cqw,84px)}.two .heap2{width:min(19cqw,84px);height:calc(min(19cqw,84px)*1.42)}
@@ -111,7 +116,7 @@ button:disabled{opacity:.5;cursor:default}
 .ask8{display:flex;align-items:center;gap:8px;background:var(--card);color:var(--black);border-radius:12px;padding:0 14px}.ask8 b{font:normal 30px/1.25 "Segoe UI Symbol","Noto Sans Symbols2",Arial,sans-serif}.ask8 small{font-weight:600}.ask8.r b,.suits .r{color:var(--red)}
 .suits{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;direction:ltr;max-width:440px;margin:6px auto}.suits button{background:var(--card);color:var(--black);font:normal 52px/1 "Segoe UI Symbol","Noto Sans Symbols2",Arial,sans-serif;min-height:92px;padding:0}
 .sum31{display:inline-block;margin-top:4px;font-weight:600}.sum31 b{display:inline-block;background:var(--card);color:var(--black);border-radius:8px;padding:0 10px;margin-inline-start:4px;direction:ltr}.sum31.r b{color:var(--red)}
-.gs .hero{height:clamp(84px,14dvh,150px)}.home.gs h2.sm{font-size:40px;margin:clamp(18px,3.2dvh,28px) 0 6px}.gs .games{gap:9px}.gs .games button{padding:6px 14px;border-radius:18px}.gs .duo .c{--w:clamp(34px,4.9dvh,42px)}.gs .games b{font-size:26px}
+.gs .hero{height:clamp(84px,14dvh,150px)}.home.gs h2.sm{font-size:40px;margin:clamp(18px,3.2dvh,28px) 0 6px}.gs .games{gap:10px;grid-template-columns:1fr 1fr}.gs .games button{padding:8px 10px;border-radius:18px;gap:8px;align-content:center}.gs .games button:last-child:nth-child(odd){grid-column:1/-1}.gs .duo .c{--w:clamp(28px,4.4dvh,38px)}.gs .duo .c+.c{margin-right:-16px}.gs .games button>span:last-child{display:contents}.gs .games b{font-size:22px;white-space:nowrap}.gs .games small{grid-column:1/-1;font-size:12.5px;line-height:1.35}.gs{padding-bottom:26px}
 /* الشايب والكذاب */
 .fan2{position:relative;margin:0 auto;direction:ltr}.fan2>span{position:absolute}.fan2 .c{box-shadow:0 1px 0 #0004,0 0 0 1px #0002}.fan2 .c b{font-size:calc(var(--w)*.36);top:4%}.fan2 button.c.pick{outline:0}.fan2 button.c.pick:hover{transform:none}.fan2 .c.up,.fan2 button.c.up:hover{transform:translateY(-11px)!important;outline:3px solid var(--gold)!important;outline-offset:0}
 .none{margin:12px 0;font-weight:600}
