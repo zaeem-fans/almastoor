@@ -123,7 +123,15 @@ button:disabled{opacity:.5;cursor:default}
 .games{display:grid;gap:10px}.games button{background:var(--deep);border-radius:22px;padding:10px 16px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;text-align:start;box-shadow:0 5px 0 #0004}.games button:active{translate:0 3px;box-shadow:0 2px 0 #0004}
 .games b{display:block;font:400 30px/1.15 Lalezar,Tahoma,sans-serif}.games small{font-size:14px;font-weight:400;color:var(--soft);line-height:1.4;display:block}
 .duo{display:flex}.duo .c{--w:clamp(38px,min(12vw,6.6dvh),52px);box-shadow:0 2px 0 #0006}.duo .c:first-child{rotate:6deg;position:relative;z-index:1}.duo .c+.c{rotate:-8deg;margin-right:-14px}
-.kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.kinds button{padding:4px;min-height:46px}.kinds [aria-pressed=true]{background:var(--ink);color:var(--deep)}
+.kinds{display:flex;flex-wrap:wrap;gap:6px}.kinds button{flex:1 1 30%;padding:4px;min-height:46px}.kinds [aria-pressed=true]{background:var(--ink);color:var(--deep)}
+/* الثمانية وواحد وثلاثين */
+.acts button{white-space:nowrap}.acts button:nth-child(3),.acts:has(button:nth-child(3)) button{padding-inline:6px;font-size:15px}
+.two{display:flex;gap:4cqw;align-items:center;direction:ltr}.two .c{--w:min(19cqw,84px)}.two .heap2{width:min(19cqw,84px);height:calc(min(19cqw,84px)*1.42)}
+.fan2 .c.dim{filter:brightness(.55)}
+.ask8{display:flex;align-items:center;gap:8px;background:var(--card);color:var(--black);border-radius:12px;padding:0 14px}.ask8 b{font:normal 30px/1.25 "Segoe UI Symbol","Noto Sans Symbols2",Arial,sans-serif}.ask8 small{font-weight:600}.ask8.r b,.suits .r{color:var(--red)}
+.suits{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;direction:ltr;max-width:440px;margin:6px auto}.suits button{background:var(--card);color:var(--black);font:normal 52px/1 "Segoe UI Symbol","Noto Sans Symbols2",Arial,sans-serif;min-height:92px;padding:0}
+.sum31{display:inline-block;margin-top:4px;font-weight:600}.sum31 b{display:inline-block;background:var(--card);color:var(--black);border-radius:8px;padding:0 10px;margin-inline-start:4px;direction:ltr}.sum31.r b{color:var(--red)}
+.gs .hero{height:clamp(84px,14dvh,150px)}.home.gs h2.sm{font-size:40px;margin:clamp(18px,3.2dvh,28px) 0 6px}.gs .games{gap:9px}.gs .games button{padding:6px 14px;border-radius:18px}.gs .duo .c{--w:clamp(34px,4.9dvh,42px)}.gs .games b{font-size:26px}
 /* الشايب والكذاب */
 .fan2{position:relative;margin:0 auto;direction:ltr}.fan2>span{position:absolute}.fan2 .c{box-shadow:0 1px 0 #0004,0 0 0 1px #0002}.fan2 .c b{font-size:calc(var(--w)*.36);top:4%}.fan2 button.c.pick{outline:0}.fan2 button.c.pick:hover{transform:none}.fan2 .c.up,.fan2 button.c.up:hover{transform:translateY(-11px)!important;outline:3px solid var(--gold)!important;outline-offset:0}
 .none{margin:12px 0;font-weight:600}
@@ -161,7 +169,7 @@ button:disabled{opacity:.5;cursor:default}
 .big .op,.big.crowd .op{width:var(--sw)}.big .op .cs,.big.crowd .op .cs{--w2:min(var(--cw),calc((var(--cw)*2 + 3px - (var(--k) - 1)*3px)/var(--k)))}.big .mk{translate:calc(-50% + var(--sw)/2) 6px}
 .big .op .no{font-size:calc(var(--w)*.56);line-height:1.2;width:auto;height:auto}.big .op .c.back{box-shadow:inset 0 0 0 calc(var(--w)*.07) var(--red)}
 /* كل كرتين جنب بعض وتحتهم كرتين. الكرت الزايد يفتح عمود جديد */
-.no{font:700 15px/22px 'Readex Pro',Tahoma,sans-serif;font-style:normal;text-align:center;pointer-events:none;position:absolute;left:50%;top:50%;translate:-50% -50%;width:22px;height:22px;border-radius:50%;background:var(--card,#fffdf6);color:#17131a}.c:not(.back):not(.gap):not(.sec) .no,.c.held .no{left:4px;top:auto;bottom:4px;translate:none;width:auto;height:auto;background:none;font-size:13px;line-height:1.2;opacity:.6}.c.sec .no{visibility:visible!important}.c.gap{position:relative;background:none;box-shadow:none;border:2px dashed #fff5}.c.gap .no{background:none;color:#fff9}.hand .c.back .no,.hand .c.sec:not(.held) .no{width:calc(var(--w)*.44);height:calc(var(--w)*.44);line-height:calc(var(--w)*.44);font-size:calc(var(--w)*.3)}.op .no{padding:0;font-size:12px;line-height:14px;width:14px;height:14px;background:none;color:#fff}.op .c.back::before{display:none}.op .c:not(.back):not(.gap) .no{display:none}.op .cs>span{display:block;line-height:0}
+.no{font:700 15px/22px 'Readex Pro',Tahoma,sans-serif;font-style:normal;text-align:center;pointer-events:none;position:absolute;left:50%;top:50%;translate:-50% -50%;width:22px;height:22px;border-radius:50%;background:var(--card,#fffdf6);color:#17131a}.c:not(.back):not(.gap):not(.sec) .no,.c.held .no{left:4px;top:auto;bottom:4px;translate:none;width:auto;height:auto;background:none;font-size:13px;line-height:1.2;opacity:.6}.c.sec .no{visibility:visible!important}.c.gap{position:relative;background:none;box-shadow:none;border:2px dashed #fff5}.c.gap .no{background:none;color:#fff9}.hand .c.back .no,.hand .c.sec:not(.held) .no{width:calc(var(--w)*.44);height:calc(var(--w)*.44);line-height:calc(var(--w)*.44);font-size:calc(var(--w)*.3)}.op .no{padding:0;font-size:12px;line-height:14px;width:14px;height:14px;background:none;color:#fff}.big .op .c.back::before{display:none}.op .c:not(.back):not(.gap) .no{display:none}.op .cs>span{display:block;line-height:0}
 .op .cs{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;justify-content:center;gap:3px;margin-top:3px;--w2:min(5.3cqw,calc((20cqw - (var(--k) - 1)*3px)/var(--k)))}
 .heap{position:relative}.heap>span:not(.c){position:absolute;inset:0}
 .op .c{--w:var(--w2);box-shadow:none}.op .c.back{border-width:2px}
@@ -248,7 +256,7 @@ dialog p{margin:8px 0}
 <button class="go" id="bClose">فهمت</button>
 </dialog>
 
-<small id="ver" data-v="22"></small>
+<small id="ver" data-v="23"></small>
 <script>
 {
 // محرك اللعبة: نفسه يشتغل في المتصفح (ضد البوتات) وعلى الخادم (غرف الأونلاين)
@@ -470,7 +478,9 @@ class Game {
 const KINDS = {
   m: { name: 'المستور', goal: 70, min: 2 },
   s: { name: 'الشايب', goal: 3, min: 2 },
-  k: { name: 'الكذاب', goal: 70, min: 3 }
+  k: { name: 'الكذاب', goal: 70, min: 3 },
+  e: { name: 'الثمانية', goal: 25, min: 2 },
+  t: { name: 'واحد وثلاثين', goal: 3, min: 2 }
 };
 const order = c => RK.indexOf(c.r) * 4 + 'shcd'.indexOf(c.s);
 
@@ -604,6 +614,122 @@ class Kathab extends Table {
     };
   }
 }
+// الثمانية وواحد وثلاثين. نفس واجهة Table في games.js
+const SYM = { h: '♥\uFE0E', d: '♦\uFE0E', s: '♠\uFE0E', c: '♣\uFE0E' }, tag = c => `\u2066${c.r}${SYM[c.s]}\u2069`; // عزل الاتجاه: الرقم ثم الشكل
+
+/* كومة سحب وميدان مكشوف: مشتركة بين اللعبتين */
+class Piles extends Table {
+  open(list, prev, packs, each, more) {
+    const d = shuf(Array.from({ length: packs }, pack).flat()); this.start(list, prev, d.splice(0, list.length * each), { deck: d, ...more });
+    d.forEach(c => { c.id = ++this.S.ids; });
+  }
+  take1() { // إذا خلصت الكومة ينخلط الميدان ويبقى آخر كرت
+    const S = this.S; if (!S.deck.length && S.pile.length > 1) { const top = S.pile.pop(); S.pile.forEach(c => { c.id = ++S.ids; }); S.deck = shuf(S.pile); S.pile = [top]; }
+    return S.deck.pop();
+  }
+  get top() { return this.S.pile.at(-1); }
+  piles() { const S = this.S; return { top: this.top ? { id: this.top.id, r: this.top.r, s: this.top.s } : null, under: S.pile.slice(-6, -1).map(c => ({ id: c.id, r: c.r, s: c.s })), deckN: S.deck.length }; }
+}
+
+/* ---------- الثمانية: ارمِ نفس الرقم أو نفس الشكل. 2 يسحّب، J يخطي، Q يعكس، 8 تغيّر الشكل ---------- */
+class Eight extends Piles {
+  get goal() { return KINDS.e.goal; }
+  deal(list, prev) {
+    const n = list.length; this.open(list, prev, n > 5 ? 2 : 1, n > 6 ? 5 : 7, { dir: 1, drew: false, stuck: 0, to: 0, won: -1, suit: null });
+    const S = this.S; S.pile = [S.deck.splice(S.deck.findIndex(c => !['8', '2', 'J', 'Q'].includes(c.r)), 1)[0]]; S.suit = this.top.s; S.ev = `أول كرت ${tag(this.top)}`; this.begin();
+  }
+  ok(c) { return c.r === '8' || c.r === this.top.r || c.s === this.S.suit; }
+  step(i, k = 1) { const n = this.S.p.length; return (i + this.S.dir * k + n * 2) % n; }
+  begin() { const S = this.S; S.drew = false; S.left = LIMIT; S.auto = this.isBot(S.turn); S.phase = S.auto ? 'bot' : 'turn'; this.sync(); if (S.auto) this.later('bot', 1500 + rnd(1000)); }
+  go(to, ms) { const S = this.S; S.to = to; S.phase = 'pause'; this.later('advance', ms); this.sync(); }
+  advance() { this.S.turn = this.S.to; this.begin(); }
+  put(id, suit) {
+    const S = this.S, me = S.turn, x = this.cur, i = x.cards.findIndex(c => c.id === id), c = x.cards.splice(i, 1)[0], n = S.p.length;
+    S.pile.push(c); S.src = me; S.stuck = 0; S.suit = c.r === '8' ? suit : c.s;
+    if (!x.cards.length) { S.won = me; return this.score(y => y.cards.length); }
+    const last = x.cards.length === 1 ? `|${N(me)} باقي له كرت واحد!` : ''; let ev = `${N(me)} رمى ${tag(c)}`, to = this.step(me);
+    if (c.r === '8') ev += ` وطلب ${SYM[suit]}`;
+    if (c.r === 'J') { ev += `، وتخطى ${N(to)}`; to = this.step(me, 2); }
+    if (c.r === 'Q') { S.dir *= -1; to = n === 2 ? me : this.step(me); ev += n === 2 ? ' ويلعب مرة ثانية' : ' وانعكس الدور'; }
+    if (c.r === '2') { const v = to; let k = 0; for (; k < 2; k++) { const d = this.take1(); if (!d) break; S.p[v].cards.push(d); } ev += `، و${N(v)} يسحب كرتين ويروح دوره`; to = this.step(me, 2); }
+    S.ev = ev + last; this.go(to, 'J2Q8'.includes(c.r) || last ? 3000 : 1700);
+  }
+  draw(late) {
+    const S = this.S, c = this.take1(); S.src = null; S.drew = true;
+    if (!c) { S.stuck++; if (S.stuck >= S.p.length) { const m = Math.min(...S.p.map(y => y.cards.length)); S.won = S.p.findIndex(y => y.cards.length === m); return this.score(y => y.cards.length); } S.ev = `خلصت الكروت، و${N(S.turn)} باس`; return this.go(this.step(S.turn), 1700); }
+    this.cur.cards.push(c); S.stuck = 0;
+    if (late || !this.ok(c)) { S.ev = `${late ? 'خلص الوقت! ' : ''}${N(S.turn)} سحب كرت وباس`; return this.go(this.step(S.turn), 1900); }
+    S.ev = `${N(S.turn)} سحب كرت`; if (S.auto) this.later('bot', 1300); this.sync();
+  }
+  skip() { const S = this.S; S.src = null; S.ev = `${N(S.turn)} سحب كرت وباس`; this.go(this.step(S.turn), 1700); }
+  act(seat, m) {
+    const S = this.S; if (S?.phase !== 'turn' || seat !== S.turn || S.auto || !m) return;
+    if (m.a === 'draw' && !S.drew) return this.draw();
+    if (m.a === 'skip' && S.drew) return this.skip();
+    if (m.a === 'put') { const c = this.cur.cards.find(x => x.id === m.id); if (c && this.ok(c) && (c.r !== '8' || this.cur.cards.length === 1 || SYM[m.s])) this.put(c.id, SYM[m.s] ? m.s : c.s); }
+  }
+  tick() { const S = this.S; if (!S || !['turn', 'bot'].includes(S.phase)) return; S.left = Math.max(0, S.left - 1); if (!S.left && S.phase === 'turn' && !S.auto) S.drew ? this.skip() : this.draw(true); }
+  bot() {
+    const S = this.S, h = this.cur.cards, cnt = s => h.filter(c => c.s === s && c.r !== '8').length, can = h.filter(c => this.ok(c)), near = S.p[this.step(S.turn)].cards.length <= 2;
+    if (!can.length) return S.drew ? this.skip() : this.draw();
+    const w = c => (c.r === '8' ? -9 : cnt(c.s)) + (near && ['2', 'J', 'Q'].includes(c.r) ? 8 : 0) + Math.random(), c = can.sort((a, b) => w(b) - w(a))[0];
+    this.put(c.id, [...'hdsc'].sort((a, b) => cnt(b) - cnt(a))[0]);
+  }
+  view(seat) {
+    const S = this.S, me = S.phase === 'turn' && seat === S.turn && !S.auto;
+    return { ...this.common(seat), ...this.piles(), suit: S.suit, dir: S.dir, won: S.won, can: me ? { play: true, draw: !S.drew, skip: S.drew, ids: S.p[seat].cards.filter(c => this.ok(c)).map(c => c.id) } : {} };
+  }
+}
+
+/* ---------- واحد وثلاثين: 3 كروت، تجمع أعلى مجموع من نفس الشكل ---------- */
+const worth = c => c.r === 'A' ? 11 : 'JQK'.includes(c.r) ? 10 : +c.r;
+const hand31 = l => { // [المجموع، الشكل]. ثلاث متشابهات = 30
+  const b = [...'hdsc'].map(s => [l.filter(c => c.s === s).reduce((a, c) => a + worth(c), 0), s]).sort((x, y) => y[0] - x[0])[0];
+  return l.length === 3 && l.every(c => c.r === l[0].r) && b[0] < 30 ? [30, ''] : b;
+};
+class Thirty extends Piles {
+  get goal() { return KINDS.t.goal; }
+  deal(list, prev) {
+    this.open(list, prev, 1, 3, { caller: -1, count: 0, got: 0, shut: 0, hit: -1 }); const S = this.S; S.pile = [S.deck.pop()]; S.ev = `أول كرت في الميدان ${tag(this.top)}`; this.begin();
+  }
+  begin() {
+    const S = this.S; S.hit = S.p.findIndex(x => hand31(x.cards)[0] === 31); if (S.hit >= 0 || S.caller === S.turn || S.count >= S.p.length * 25) return this.finish();
+    S.got = S.shut = 0; S.left = LIMIT; S.auto = this.isBot(S.turn); S.phase = S.auto ? 'bot' : 'turn'; this.sync(); if (S.auto) this.later('bot', 1500 + rnd(900));
+  }
+  canCall() { const S = this.S; return S.caller < 0 && S.count >= S.p.length; }
+  grab(open) {
+    const S = this.S, c = open ? S.pile.pop() : this.take1(); this.cur.cards.push(c); S.got = c.id; S.shut = open ? c.id : 0; S.src = null;
+    S.ev = open ? `${N(S.turn)} أخذ ${tag(c)} من الميدان` : `${N(S.turn)} سحب من الكومة`; S.phase = S.auto ? 'bot' : 'drawn'; if (S.auto) this.later('bot', 1600); this.sync();
+  }
+  toss(id, late) { const S = this.S, l = this.cur.cards, c = l.splice(l.findIndex(x => x.id === id), 1)[0]; S.pile.push(c); S.src = S.turn; S.ev = `${late ? 'خلص الوقت! ' : ''}${N(S.turn)} رمى ${tag(c)}`; this.pass(1700); }
+  call() { const S = this.S; S.caller = S.turn; S.src = null; S.ev = `${N(S.turn)} أنهى الجولة!|لكل واحد من الباقين دور أخير`; this.pass(3000); }
+  pass(ms) { this.S.phase = 'pause'; this.later('advance', ms); this.sync(); }
+  advance() { const S = this.S; S.count++; S.turn = (S.turn + 1) % S.p.length; this.begin(); }
+  finish() { // مع أحد 31: الباقين كلهم يخسرون. غير كذا أقل واحد، واللي أنهى وطلع الأقل تنحسب عليه ثنتين
+    const S = this.S; S.p.forEach(x => { x.val = hand31(x.cards)[0]; }); const v = S.p.map(x => x.val), lo = Math.min(...v), hi = Math.max(...v);
+    this.score((x, i) => hi === 31 ? +(x.val < 31) : x.val > lo || lo === hi ? 0 : i === S.caller ? 2 : 1);
+  }
+  worst() { const S = this.S, l = this.cur.cards; return l.filter(c => c.id !== S.shut).map(c => [hand31(l.filter(x => x !== c))[0] - worth(c) / 100, c.id]).sort((a, b) => b[0] - a[0])[0]; }
+  act(seat, m) {
+    const S = this.S; if (seat !== S?.turn || S.auto || !m) return;
+    if (S.phase === 'turn') { if (m.a === 'draw') this.grab(false); else if (m.a === 'pickup') this.grab(true); else if (m.a === 'call' && this.canCall()) this.call(); }
+    else if (S.phase === 'drawn' && m.a === 'toss' && m.id !== S.shut && this.cur.cards.some(c => c.id === m.id)) this.toss(m.id);
+  }
+  tick() {
+    const S = this.S; if (!S || !['turn', 'drawn', 'bot'].includes(S.phase)) return; S.left = Math.max(0, S.left - 1); if (S.left || S.auto || S.phase === 'bot') return;
+    if (S.phase === 'turn') { S.auto = true; this.grab(false); S.auto = false; this.stop(); S.next = null; return this.toss(S.got, true); } this.toss(this.worst()[1], true);
+  }
+  bot() {
+    const S = this.S, l = this.cur.cards; if (l.length === 4) return this.toss(this.worst()[1]);
+    const now = hand31(l)[0], wt = Math.max(...l.map(c => hand31([...l.filter(x => x !== c), this.top])[0]));
+    if (this.canCall() && now >= 27 - Math.min(5, Math.floor(S.count / S.p.length / 2)) && Math.random() < .8) return this.call();
+    this.grab(wt >= now + 4 || wt === 31 || (S.caller >= 0 && wt > now));
+  }
+  view(seat) {
+    const S = this.S, c = this.common(seat), me = seat === S.turn && !S.auto, h = S.p[seat].cards; if (S.phase === 'end') c.p.forEach((x, i) => { x.val = S.p[i].val; });
+    return { ...c, ...this.piles(), caller: S.caller, hit: S.hit, sum31: hand31(h), got: me && S.phase === 'drawn' ? S.got : 0, shut: me ? S.shut : 0, can: me ? { turn: S.phase === 'turn', toss: S.phase === 'drawn', call: S.phase === 'turn' && this.canCall() } : {} };
+  }
+}
 const $=i=>document.getElementById(i), M=$('m');
 const esc=t=>String(t).replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';');
 const SU={h:'♥\uFE0E',d:'♦\uFE0E',s:'♠\uFE0E',c:'♣\uFE0E'};
@@ -621,7 +747,7 @@ const BOTS=['سالم','حمدان','راشد','مبارك','خليفة','سيف
 let seats=store.get('mst-seats')||[{n:'أنت',b:false},...BOTS.slice(0,3).map(n=>({n,b:true}))];
 seats.forEach((s,i)=>s.b=i>0);
 let kind=KINDS[store.get('mst-kind')]?store.get('mst-kind'):'m';
-const PLAY={m:Game,s:Shayeb,k:Kathab}, KEYS={m:'mst-g6',s:'mst-s1',k:'mst-k1'};
+const PLAY={m:Game,s:Shayeb,k:Kathab,e:Eight,t:Thirty}, KEYS={m:'mst-g6',s:'mst-s1',k:'mst-k1',e:'mst-e1',t:'mst-t1'};
 let V=null, G=null, L=null, R=null, U={m:'',sel:-1,from:-1}, note='';
 // V: اللي أشوفه من اللعبة، G: لعبة محلية ضد البوتات، L: غرفة الانتظار، R: اتصال الغرفة
 const ONLINE=/(^|\.)pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
@@ -765,10 +891,10 @@ addEventListener('pointerdown',()=>VC.pc.forEach(o=>{if(o.el.srcObject&&o.el.pau
 const RANKS=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 const nWord=n=>n===1?'كرت':n===2?'كرتين':`${n} كروت`;
 // كروتي: صفوف متراكبة، أول حرف من كل كرت يظل باين
-function fan(list,a,sel){
+function fan(list,a,sel,ok,big){
   const n=list.length;if(!n)return {html:'<p class="none">خلصت كروتك!</p>',h:60};
-  const W=Math.min(innerWidth,900)-32,w=Math.min(58,Math.max(46,innerHeight*.068)),h=w*1.42,rows=n<=7?1:n<=18?2:n<=33?3:Math.ceil(n/13),per=Math.ceil(n/rows),step=Math.min(w+6,(W-w)/Math.max(1,per-1)),dy=rows>3?w*.62:rows>1?w*.86:0;
-  return {h:h+dy*(rows-1)+16,html:`<div class="fan2" style="height:${h+dy*(rows-1)+12}px;width:${step*(per-1)+w}px">${list.map((c,i)=>{const r=Math.floor(i/per),k=i%per;return `<span style="left:${k*step}px;top:${12+r*dy}px;z-index:${r*20+k}">${face(c,{z:'h'+V.me,a,i:c.id,cls:sel?.has(c.id)?'up':''}).replace('class="c','style="--w:'+w+'px" class="c')}</span>`}).join('')}</div>`};
+  const W=Math.min(innerWidth,900)-32,w=big?Math.min(84,Math.max(56,innerHeight*.1)):Math.min(58,Math.max(46,innerHeight*.068)),h=w*1.42,rows=n<=7?1:n<=18?2:n<=33?3:Math.ceil(n/13),per=Math.ceil(n/rows),step=Math.min(w+6,(W-w)/Math.max(1,per-1)),dy=rows>3?w*.62:rows>1?w*.86:0;
+  return {h:h+dy*(rows-1)+16,html:`<div class="fan2" style="height:${h+dy*(rows-1)+12}px;width:${step*(per-1)+w}px">${list.map((c,i)=>{const r=Math.floor(i/per),k=i%per;return `<span style="left:${k*step}px;top:${12+r*dy}px;z-index:${r*20+k}">${face(c,{z:'h'+V.me,a:ok&&!ok.includes(c.id)?'':a,i:c.id,cls:(sel?.has(c.id)?'up ':'')+(ok&&!ok.includes(c.id)?'dim':'')}).replace('class="c','style="--w:'+w+'px" class="c')}</span>`}).join('')}</div>`};
 }
 function seatsHtml(from){
   const v=V.me,k=V.p.length;let o='';
@@ -776,9 +902,9 @@ function seatsHtml(from){
     o+=`<div class="op few ${V.turn===i?'on':''} ${from===i?'tgt':''} ${x.away?'gone':''} ${x.cnt?'':'free'}" data-s="${i}" style="--p:${COL[i]};left:${l}%;top:${p}%">${badge(i)}<strong>${pill(i)}</strong>${x.cnt?`<span class="c back"></span><b class="num">${x.cnt}</b>`:'<em>خلّص</em>'}</div>${mark(i,`left:${l}%;top:${p}%`)}`}
   return o;
 }
-function frame({from,mid,ev,todo,hand,acts}){
-  M.style.setProperty('--rest',`${228+hand.h+(acts?0:-40)}px`);
-  return `<div class="ring ${V.p.length>6?'crowd':''}"><div class="felt"></div><div class="mid2">${mid}</div>${seatsHtml(from)}
+function frame({from,mid,ev,todo,hand,acts,over}){
+  M.style.setProperty('--rest',`${228+hand.h}px`);
+  return `<div class="ring ${V.p.length>6?'crowd':''}"><div class="felt"></div>${over||''}<div class="mid2">${mid}</div>${seatsHtml(from)}
   <div class="say" aria-live="polite">${ev?`<small>${rich(ev)}</small>`:''}<b>${rich(todo)}</b></div></div>
   <section class="me"><div class="mine"><div data-s="${V.me}">${badge(V.me)}${pill(V.me)}</div>${micBtn()}</div>${hand.html}<div class="acts">${acts||''}</div></section>`;
 }
@@ -826,6 +952,56 @@ k:`<h2>قوانين الكذاب</h2>
 <p><b>العدد:</b> من 3 إلى 10 لاعبين، وإذا زدتوا عن 6 تنلعب بشدّتين.</p>
 <p><b>الوقت:</b> 20 ثانية لكل دور.</p>`};
 
+/* ---------- شاشات الثمانية وواحد وثلاثين ---------- */
+const sName={h:'♥\uFE0E',d:'♦\uFE0E',s:'♠\uFE0E',c:'♣\uFE0E'};
+const mid3=(deck,top,extra)=>`<div class="two">${deck?`<button class="c back stack pick" id="deck" data-a="draw" aria-label="اسحب كرت"></button>`:'<span class="c back stack" id="deck"></span>'}${heap(V.top?[...V.under,V.top]:V.under)}</div>${extra||''}`;
+function tableE(){
+  const can=V.can,me=V.p[V.me].cards;let [ev,todo]=V.ev.split('|'),acts='',hand=fan(me,can.play?'put':'',null,can.play?can.ids:null);
+  if(can.play&&U.m==='suit'){ev='رميت 8';todo='وش الشكل اللي تبيه؟';hand={h:110,html:`<div class="suits">${[...'hdsc'].map(s=>`<button class="${'hd'.includes(s)?'r':''}" data-a="suit" data-s="${s}" aria-label="${{h:'قلب أحمر',d:'معين أحمر',s:'سبيت أسود',c:'ورقة سوداء'}[s]}">${sName[s]}</button>`).join('')}</div>`};acts='<button data-a="back">رجوع</button>'}
+  else if(can.play){ev=V.ev.replace('|',' ');const s=`${V.top.r==='8'?'':'\u2066'+V.top.r+'\u2069 أو '}${sName[V.suit]}`;
+    todo=can.skip?'ارمه، أو باس':can.ids.length?`ارمِ ${s}`:'ما عندك شي، اسحب كرت';acts=can.draw?`<button class="${can.ids.length?'':'go'}" data-a="draw">اسحب كرت</button>`:'<button data-a="skip">باس</button>'}
+  else if(V.phase==='bot'||V.phase==='turn'){ev=V.ev.replace('|',' ');todo=`دور §${V.turn}§`}
+  if(!todo){todo=ev;ev=''}
+  return frame({from:-1,ev,todo,hand,acts,over:[[19.5,67,58],[80.5,67,-58]].map(([l,p,r])=>`<svg class="way" viewBox="0 0 24 24" style="left:${l}%;top:${p}%;rotate:${r+(V.dir<0?180:0)}deg" aria-hidden="true"><path d="M8 5l8 7-8 7"/></svg>`).join(''),mid:mid3(can.draw,1,V.top?.r==='8'?`<div class="ask8 ${'hd'.includes(V.suit)?'r':''}"><small>المطلوب</small><b>${sName[V.suit]}</b></div>`:'')});
+}
+function tableT(){
+  const can=V.can,me=V.p[V.me].cards,[v,s]=V.sum31;let [ev,todo]=V.ev.split('|'),acts='';
+  if(can.turn){ev=V.ev.replace('|',' ');todo=`اسحب، أو خذ \u2066${V.top.r}${sName[V.top.s]}\u2069`;acts=`<button class="go" data-a="draw">اسحب</button><button data-a="pickup">خذ \u2066${V.top.r}${sName[V.top.s]}\u2069</button>${can.call?'<button data-a="call">إنهاء الجولة</button>':''}`}
+  else if(can.toss){ev='معك 4 كروت';todo='اضغط كرت ترميه'}
+  else if(V.phase==='bot'||V.phase==='turn'||V.phase==='drawn'){ev=V.ev.replace('|',' ');todo=`دور §${V.turn}§`}
+  if(!todo){todo=ev;ev=''}
+  const h=fan(me,can.toss?'toss':'',can.toss?new Set([V.got]):null,can.toss?me.filter(c=>c.id!==V.shut).map(c=>c.id):null,true);
+  return frame({from:-1,ev,todo,acts,mid:mid3(can.turn),hand:{h:h.h+34,html:`${h.html}<div class="sum31 ${'hd'.includes(s)&&s?'r':''}">مجموعك <b>${v}${s?' '+sName[s]:''}</b></div>`}});
+}
+function resultsT(boss){
+  const o=[...V.p].sort((a,b)=>b.val-a.val),bad=V.p.filter(x=>x.sum),out=V.p.filter(x=>x.tot>=KINDS.t.goal),nm=l=>l.map(x=>esc(x.n)).join(' و');
+  return [V.over?`${nm(out)} ${out.length>1?'خسروا':'خسر'} القيم!`:V.hit>=0?`${nm(V.p.filter(x=>x.val===31))} جاب 31!`:bad.length?`${nm(bad)} ${bad.length>1?'خسروا':'خسر'} الجولة`:'تعادل، ما أحد خسر',
+    V.over?'وصل 3 خسارات':V.hit>=0?'الباقين كلهم انحسبت عليهم خسارة':V.p[V.caller]?.sum===2?'أنهى الجولة وهو الأقل، فانحسبت عليه خسارتين':'أول واحد يوصل 3 خسارات يخسر القيم',
+    o.map(x=>`<div class="res ${x.sum?'bad':x===o[0]?'win':''}"><div><strong>${pill(V.p.indexOf(x))}${V.p[V.caller]===x?' (أنهى الجولة)':''}</strong><b class="n">${x.val}</b></div><p>${x.cards.map(c=>face({...c,id:0})).join('')}</p></div>`).join('')];
+}
+Object.assign(RULES,{
+e:`<h2>قوانين الثمانية</h2>
+<p><b>الهدف:</b> أول واحد تخلص كروته يفوز بالجولة.</p>
+<p><b>دورك:</b> ارمِ كرت نفس رقم الكرت اللي في الميدان أو نفس شكله (♥ ♦ ♠ ♣).</p>
+<p><b>ما عندك؟</b> اسحب كرت واحد. إذا ينفع تقدر ترميه، وإذا ما ينفع يروح دورك.</p>
+<h2 style="font-size:26px;margin-top:18px">الكروت الخاصة</h2>
+<p><b>8:</b> ينرمي على أي كرت، وتختار الشكل اللي تبيه.</p>
+<p><b>2:</b> اللي بعدك يسحب كرتين ويروح دوره.</p>
+<p><b>J:</b> يتخطى اللي بعدك.</p>
+<p><b>Q:</b> يعكس اتجاه الدور. إذا كنتوا اثنين تلعب مرة ثانية.</p>
+<p><b>النقاط:</b> كل كرت يبقى عندك بنقطة. إذا وصل لاعب ${KINDS.e.goal} ينتهي القيم، واللي مجموعه أقل واحد يفوز.</p>
+<p><b>العدد:</b> من 2 إلى 10. لكل لاعب 7 كروت، و5 إذا زدتوا عن 6.</p>
+<p><b>الوقت:</b> 20 ثانية، وإذا خلصت ينسحب لك كرت ويروح دورك.</p>`,
+t:`<h2>قوانين واحد وثلاثين</h2>
+<p><b>الهدف:</b> معك 3 كروت، اجمع أعلى مجموع من نفس الشكل، وأعلى شي 31.</p>
+<p><b>قيمة الكروت:</b> A = 11، و K و Q و J = 10، والباقي بأرقامها. بس الكروت اللي من نفس الشكل تنجمع.</p>
+<p><b>ثلاث متشابهات</b> (مثل 7 7 7) تنحسب 30.</p>
+<p><b>دورك:</b> اسحب من الكومة أو خذ الكرت المكشوف، وبعدها ارمِ كرت. الكرت اللي تاخذه من الميدان ما ترميه في نفس الدور.</p>
+<p><b>إنهاء الجولة:</b> بعد ما يلعب كل واحد دور، تقدر تنهي الجولة بدل ما تسحب. لكل واحد من الباقين دور أخير، وبعدها تنكشف الكروت.</p>
+<p><b>الخسارة:</b> أقل مجموع تنحسب عليه خسارة. وإذا كان هو اللي أنهى الجولة، تنحسب عليه خسارتين.</p>
+<p><b>31:</b> أول ما يجيبها أحد تنتهي الجولة، والباقين كلهم تنحسب عليهم خسارة.</p>
+<p><b>نهاية القيم:</b> أول واحد يوصل 3 خسارات يخسر القيم.</p>
+<p><b>العدد:</b> من 2 إلى 10. <b>الوقت:</b> 20 ثانية لكل دور.</p>`});
 /* ---------- الصوت ---------- */
 let mute=store.get('mst-mute')===true,AC=null;
 function snd(k){
@@ -904,7 +1080,7 @@ function render(){
   $('bQuit').hidden=s==='home';$('ttl').hidden=s==='home';$('bBoard').hidden=s!=='game';
   if(!R)$('net').hidden=true;
   const f=document.activeElement?.id,tk=[...document.querySelectorAll('.talking')].map(e=>e.dataset.s);
-  M.innerHTML=s==='home'?home():s==='lobby'?(W?waiting():lobby()):s==='end'?results():V.kind==='s'?tableS():V.kind==='k'?tableK():table();
+  M.innerHTML=s==='home'?home():s==='lobby'?(W?waiting():lobby()):s==='end'?results():V.kind==='s'?tableS():({k:tableK,e:tableE,t:tableT}[V.kind]||table)();
   if(R){marks();tk.forEach(i=>document.querySelector(`#m [data-s="${i}"]`)?.classList.add('talking'))}
   if(f&&s==='home')$(f)?.focus();
   if(s!==scr){scr=s;M.scrollTop=0}
@@ -919,8 +1095,8 @@ let page='games'; // games / home / on / bots
 function home(){
   const n=seats.length-1,err=note?`<p class="note" role="alert">${esc(note)}</p>`:'',name=`<label for="n0">اسمك</label><input id="n0" maxlength="14" value="${esc(seats[0].n)}" autocomplete="off">`;
   if(busy&&['games','home'].includes(page))return '<div class="home wait"><h2>المستور</h2><p>نرجعك لغرفتك...</p></div>';
-  if(page==='games')return `<div class="home"><div class="hero"><div class="disc"></div><div class="fan" aria-hidden="true">${[{r:'10',s:'h'},{r:'K',s:'s'},{r:'JK',s:'R'},{}].map(c=>face(c)).join('')}</div></div>
-    <h2 class="sm">وش تلعب؟</h2>${err}<div class="games">${[['m','احفظ كروتك، وخل مجموعك أقل واحد',[{r:'10',s:'h'},{}]],['s','تخلّص من الأزواج، ولا يبقى عندك الشايب',[{r:'K',s:'s'},{}]],['k','ارمِ مقلوب وقل رقمها، واكشف الكذاب',[{},{r:'JK',s:'B'}]]].map(([k,t,c])=>`<button data-a="game" data-k="${k}"><span class="duo" aria-hidden="true">${c.map(x=>face(x)).join('')}</span><span><b>${KINDS[k].name}</b><small>${t}</small></span></button>`).join('')}</div></div>`;
+  if(page==='games')return `<div class="home gs"><div class="hero"><div class="disc"></div><div class="fan" aria-hidden="true">${[{r:'10',s:'h'},{r:'K',s:'s'},{r:'JK',s:'R'},{}].map(c=>face(c)).join('')}</div></div>
+    <h2 class="sm">وش تلعب؟</h2>${err}<div class="games">${[['m','احفظ كروتك، وخل مجموعك أقل واحد',[{r:'10',s:'h'},{}]],['s','تخلّص من الأزواج، ولا يبقى عندك الشايب',[{r:'K',s:'s'},{}]],['k','ارمِ مقلوب وقل رقمها، واكشف الكذاب',[{},{r:'JK',s:'B'}]],['e','ارمِ نفس الرقم أو الشكل، وخلّص كروتك',[{r:'8',s:'h'},{r:'8',s:'s'}]],['t','3 كروت، واجمع 31 من نفس الشكل',[{r:'A',s:'d'},{r:'K',s:'d'}]]].map(([k,t,c])=>`<button data-a="game" data-k="${k}"><span class="duo" aria-hidden="true">${c.map(x=>face(x)).join('')}</span><span><b>${KINDS[k].name}</b><small>${t}</small></span></button>`).join('')}</div></div>`;
   if(page==='on')return `<div class="set sub"><div class="ico">${IC.on}</div><h2>${KINDS[kind].name} أونلاين</h2>${name}${err}
     <button class="go" data-a="create" ${busy?'disabled':''}>${busy?'لحظة...':'أنشئ غرفة'}</button>
     <p class="or">أو ادخل غرفة ربعك</p>
@@ -1049,13 +1225,13 @@ function board(){
 }
 function results(){
   const GOAL=KINDS[V.kind].goal,old=V.kind==='s',ix=x=>V.p.indexOf(x),o=[...V.p].sort((a,b)=>a.sum-b.sum),names=(l,w)=>l.length>1?'تعادل: '+l.map(x=>esc(x.n)).join(' و'):esc(l[0].n)+w;
-  const w=o.filter(x=>x.sum===o[0].sum),mt=Math.min(...V.p.map(x=>x.tot)),out=V.p.filter(x=>x.tot>=GOAL),boss=G||R?.info?.host;
-  return `<h2 class="fin-t">${old?esc(V.p.find(x=>x.sum).n)+(V.over?' خسر القيم!':' طلع عنده الشايب!'):V.over?names(V.p.filter(x=>x.tot===mt),' فاز بالقيم!'):names(w,` فاز بالجولة ${V.round}`)}</h2>
-  <p class="fin-s">${old?(V.over?'طلع عنده الشايب 3 مرات':'أول واحد يطلع عنده الشايب 3 مرات يخسر القيم'):V.over?`انتهى القيم، لأن ${out.map(x=>pill(ix(x))).join(' و')} وصل ${GOAL}`:`القيم ينتهي إذا وصل أي لاعب ${GOAL}`}</p>
+  const w=o.filter(x=>x.sum===o[0].sum),mt=Math.min(...V.p.map(x=>x.tot)),out=V.p.filter(x=>x.tot>=GOAL),boss=G||R?.info?.host,T=V.kind==='t'?resultsT():null;
+  return `<h2 class="fin-t">${T?T[0]:old?esc(V.p.find(x=>x.sum).n)+(V.over?' خسر القيم!':' طلع عنده الشايب!'):V.over?names(V.p.filter(x=>x.tot===mt),' فاز بالقيم!'):names(w,` فاز بالجولة ${V.round}`)}</h2>
+  <p class="fin-s">${T?T[1]:old?(V.over?'طلع عنده الشايب 3 مرات':'أول واحد يطلع عنده الشايب 3 مرات يخسر القيم'):V.over?`انتهى القيم، لأن ${out.map(x=>pill(ix(x))).join(' و')} وصل ${GOAL}`:`القيم ينتهي إذا وصل أي لاعب ${GOAL}`}</p>
   ${R?.info?.wait?.length?`<p class="fin-s">يدخل معكم الجولة الجاية: ${R.info.wait.map(esc).join(' و')}</p>`:''}
   <div class="paper">${board()}</div>${micBtn('wide-b')}
   <div class="acts" style="margin:0 0 20px">${boss?`<button class="go" data-a="next">${V.over?'قيم جديد':'الجولة التالية'}</button><button data-a="${G?'quit':'lobby'}">تغيير اللاعبين</button>`:`<p>ننتظر ${esc(R?.info?.hostName||'صاحب الغرفة')} يبدأ ${V.over?'قيم جديد':'الجولة التالية'}...</p>`}</div>
-  ${(old?o.filter(x=>x.sum):o).map(x=>`<div class="res ${old?'bad':w.includes(x)?'win':''}"><div><strong>${pill(ix(x))}${V.p[V.caller]===x?' (أنهى الجولة)':''}</strong><b class="n">${old?'':x.sum}</b></div><p>${x.cards.map(c=>face({...c,id:0})).join('')||'بدون كروت'}</p>${V.dbl&&V.p[V.caller]===x?`<span class="dbl">أنهى الجولة وفيه أقل منه، فتضاعف: ${x.raw} × 2 = ${x.sum}</span>`:''}</div>`).join('')}`;
+  ${T?T[2]:(old?o.filter(x=>x.sum):o).map(x=>`<div class="res ${old?'bad':w.includes(x)?'win':''}"><div><strong>${pill(ix(x))}${V.p[V.caller]===x?' (أنهى الجولة)':''}</strong><b class="n">${old?'':x.sum}</b></div><p>${x.cards.map(c=>face({...c,id:0})).join('')||'بدون كروت'}</p>${V.dbl&&V.p[V.caller]===x?`<span class="dbl">أنهى الجولة وفيه أقل منه، فتضاعف: ${x.raw} × 2 = ${x.sum}</span>`:''}</div>`).join('')}`;
 }
 
 /* ---------- الأحداث ---------- */
@@ -1097,7 +1273,7 @@ const A={
   count(n){while(seats.length>n+1)seats.pop();while(seats.length<n+1)seats.push({n:BOTS.find(b=>!seats.some(s=>s.n===b))||'بوت',b:true});saveSeats();render()},
   start(){note='';local();V=null;G.deal(seats.map((s,i)=>({n:s.n.replace(/[§|]/g,'').trim()||(i?`بوت ${i}`:'أنت'),b:s.b})))},
   game(){},kind(){},
-  pull(i){act({a:'pull',i})},pickc(id){pickd.has(id)?pickd.delete(id):pickd.size<4?pickd.add(id):toast('أكثر شي 4 كروت');render()},ask(){ui('rank')},throwc(){act({a:'throw',ids:[...pickd]})},rank(){},pass(){act({a:'pass'})},doubt(){act({a:'doubt'})},trust(){act({a:'trust'})},
+  pull(i){act({a:'pull',i})},pickc(id){pickd.has(id)?pickd.delete(id):pickd.size<4?pickd.add(id):toast('أكثر شي 4 كروت');render()},ask(){ui('rank')},throwc(){act({a:'throw',ids:[...pickd]})},rank(){},suit(){},put(id){const c=V.p[V.me].cards.find(x=>x.id===id);c.r==='8'&&V.p[V.me].cards.length>1?ui('suit',{sel:id}):act({a:'put',id})},skip(){act({a:'skip'})},toss(id){act({a:'toss',id})},pass(){act({a:'pass'})},doubt(){act({a:'doubt'})},trust(){act({a:'trust'})},
   page(i){page=i===1?'on':'bots';if(seats.length<KINDS[kind].min)A.count(3);note='';render();M.scrollTop=0},
   video(){$('film').showModal();const v=$('vid');if(!v.src)v.src=v.dataset.src;v.currentTime=0;v.play().catch(()=>{})},
   create(){if(named())create()},
@@ -1115,7 +1291,7 @@ const A={
   next(){G?G.next():R.send({a:'next'})},quit,
   peek(i){act({a:'peek',i})},draw(){act({a:'draw'})},second(){act({a:'second'})},drop(){act({a:'drop'})},call(){act({a:'call'})},two(){act({a:'two'})},
   swap(i){act({a:'swap',i})},burn(i){act({a:'burn',i})},takeit(i){act({a:'pickup',i})},look(i){act({a:'look',i})},
-  tryburn(){ui('burn')},enough(){act({a:'enough'})},pickup(){ui('take')},queen(){ui('q')},usej(){ui('jo')},back(){ui('')},
+  tryburn(){ui('burn')},enough(){act({a:'enough'})},pickup(){V.kind==='t'?act({a:'pickup'}):ui('take')},queen(){ui('q')},usej(){ui('jo')},back(){ui('')},
   sel(i){U.m==='jo'?ui('jt',{sel:i}):ui('',{sel:i})},
   tgt(i){if(U.m==='jt')return ui('jt',{sel:U.sel,from:i});act(V.drawn.s==='R'?{a:'red',j:i}:{a:'black',i:U.sel,j:i})},
   grab(h){act({a:'jack',i:U.sel,j:U.from,h})}
@@ -1123,6 +1299,7 @@ const A={
 M.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||(Date.now()-heldAt<350&&b.closest('.hand')))return;const k=b.dataset.k;
   if(b.dataset.a==='game'){setKind(k);page='home';note='';M.scrollTop=0;return render()}
   if(b.dataset.a==='kind')return R?.send({a:'kind',k});
+  if(b.dataset.a==='suit')return act({a:'put',id:U.sel,s:b.dataset.s});
   if(b.dataset.a==='rank')return act({a:'throw',ids:[...pickd],r:b.dataset.r});
   A[b.dataset.a](+b.dataset.i)});
 M.addEventListener('input',e=>{if(/^n\d$/.test(e.target.id)){seats[+e.target.id[1]].n=e.target.value;saveSeats()}if(e.target.id==='code')wantCode=e.target.value});

@@ -4,6 +4,7 @@
 
 - `server/engine.js`: قوانين اللعبة، نفسها للمتصفح وللخادم.
 - `server/games.js` و `src/games.js`: لعبة الشايب ولعبة الكذاب (القوانين والشاشات).
+- `server/more.js` و `src/more.js`: لعبة الثمانية وواحد وثلاثين.
 - `server/index.js`: خادم الغرف (Cloudflare Worker + Durable Object). يرسل لكل لاعب الكروت اللي يحق له يشوفها بس.
 - `src/voice.js`: المحادثة الصوتية، اتصال مباشر (WebRTC) بين اللاعبين، والخادم يوصل التعارف بس.
 - `src/app.html` و `src/client.js`: الشكل والواجهة. بعد أي تعديل: `python3 src/build.py` يبني `index.html`.

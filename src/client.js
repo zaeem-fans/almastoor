@@ -15,7 +15,7 @@ const BOTS=['سالم','حمدان','راشد','مبارك','خليفة','سيف
 let seats=store.get('mst-seats')||[{n:'أنت',b:false},...BOTS.slice(0,3).map(n=>({n,b:true}))];
 seats.forEach((s,i)=>s.b=i>0);
 let kind=KINDS[store.get('mst-kind')]?store.get('mst-kind'):'m';
-const PLAY={m:Game,s:Shayeb,k:Kathab}, KEYS={m:'mst-g6',s:'mst-s1',k:'mst-k1'};
+const PLAY={m:Game,s:Shayeb,k:Kathab,e:Eight,t:Thirty}, KEYS={m:'mst-g6',s:'mst-s1',k:'mst-k1',e:'mst-e1',t:'mst-t1'};
 let V=null, G=null, L=null, R=null, U={m:'',sel:-1,from:-1}, note='';
 // V: اللي أشوفه من اللعبة، G: لعبة محلية ضد البوتات، L: غرفة الانتظار، R: اتصال الغرفة
 const ONLINE=/(^|\.)pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
@@ -67,6 +67,7 @@ addEventListener('online',()=>R?.wake());
 
 //VOICE
 //GAMES
+//MORE
 /* ---------- الصوت ---------- */
 let mute=store.get('mst-mute')===true,AC=null;
 function snd(k){
@@ -145,7 +146,7 @@ function render(){
   $('bQuit').hidden=s==='home';$('ttl').hidden=s==='home';$('bBoard').hidden=s!=='game';
   if(!R)$('net').hidden=true;
   const f=document.activeElement?.id,tk=[...document.querySelectorAll('.talking')].map(e=>e.dataset.s);
-  M.innerHTML=s==='home'?home():s==='lobby'?(W?waiting():lobby()):s==='end'?results():V.kind==='s'?tableS():V.kind==='k'?tableK():table();
+  M.innerHTML=s==='home'?home():s==='lobby'?(W?waiting():lobby()):s==='end'?results():V.kind==='s'?tableS():({k:tableK,e:tableE,t:tableT}[V.kind]||table)();
   if(R){marks();tk.forEach(i=>document.querySelector(`#m [data-s="${i}"]`)?.classList.add('talking'))}
   if(f&&s==='home')$(f)?.focus();
   if(s!==scr){scr=s;M.scrollTop=0}
@@ -160,8 +161,8 @@ let page='games'; // games / home / on / bots
 function home(){
   const n=seats.length-1,err=note?`<p class="note" role="alert">${esc(note)}</p>`:'',name=`<label for="n0">اسمك</label><input id="n0" maxlength="14" value="${esc(seats[0].n)}" autocomplete="off">`;
   if(busy&&['games','home'].includes(page))return '<div class="home wait"><h2>المستور</h2><p>نرجعك لغرفتك...</p></div>';
-  if(page==='games')return `<div class="home"><div class="hero"><div class="disc"></div><div class="fan" aria-hidden="true">${[{r:'10',s:'h'},{r:'K',s:'s'},{r:'JK',s:'R'},{}].map(c=>face(c)).join('')}</div></div>
-    <h2 class="sm">وش تلعب؟</h2>${err}<div class="games">${[['m','احفظ كروتك، وخل مجموعك أقل واحد',[{r:'10',s:'h'},{}]],['s','تخلّص من الأزواج، ولا يبقى عندك الشايب',[{r:'K',s:'s'},{}]],['k','ارمِ مقلوب وقل رقمها، واكشف الكذاب',[{},{r:'JK',s:'B'}]]].map(([k,t,c])=>`<button data-a="game" data-k="${k}"><span class="duo" aria-hidden="true">${c.map(x=>face(x)).join('')}</span><span><b>${KINDS[k].name}</b><small>${t}</small></span></button>`).join('')}</div></div>`;
+  if(page==='games')return `<div class="home gs"><div class="hero"><div class="disc"></div><div class="fan" aria-hidden="true">${[{r:'10',s:'h'},{r:'K',s:'s'},{r:'JK',s:'R'},{}].map(c=>face(c)).join('')}</div></div>
+    <h2 class="sm">وش تلعب؟</h2>${err}<div class="games">${[['m','احفظ كروتك، وخل مجموعك أقل واحد',[{r:'10',s:'h'},{}]],['s','تخلّص من الأزواج، ولا يبقى عندك الشايب',[{r:'K',s:'s'},{}]],['k','ارمِ مقلوب وقل رقمها، واكشف الكذاب',[{},{r:'JK',s:'B'}]],['e','ارمِ نفس الرقم أو الشكل، وخلّص كروتك',[{r:'8',s:'h'},{r:'8',s:'s'}]],['t','3 كروت، واجمع 31 من نفس الشكل',[{r:'A',s:'d'},{r:'K',s:'d'}]]].map(([k,t,c])=>`<button data-a="game" data-k="${k}"><span class="duo" aria-hidden="true">${c.map(x=>face(x)).join('')}</span><span><b>${KINDS[k].name}</b><small>${t}</small></span></button>`).join('')}</div></div>`;
   if(page==='on')return `<div class="set sub"><div class="ico">${IC.on}</div><h2>${KINDS[kind].name} أونلاين</h2>${name}${err}
     <button class="go" data-a="create" ${busy?'disabled':''}>${busy?'لحظة...':'أنشئ غرفة'}</button>
     <p class="or">أو ادخل غرفة ربعك</p>
@@ -290,13 +291,13 @@ function board(){
 }
 function results(){
   const GOAL=KINDS[V.kind].goal,old=V.kind==='s',ix=x=>V.p.indexOf(x),o=[...V.p].sort((a,b)=>a.sum-b.sum),names=(l,w)=>l.length>1?'تعادل: '+l.map(x=>esc(x.n)).join(' و'):esc(l[0].n)+w;
-  const w=o.filter(x=>x.sum===o[0].sum),mt=Math.min(...V.p.map(x=>x.tot)),out=V.p.filter(x=>x.tot>=GOAL),boss=G||R?.info?.host;
-  return `<h2 class="fin-t">${old?esc(V.p.find(x=>x.sum).n)+(V.over?' خسر القيم!':' طلع عنده الشايب!'):V.over?names(V.p.filter(x=>x.tot===mt),' فاز بالقيم!'):names(w,` فاز بالجولة ${V.round}`)}</h2>
-  <p class="fin-s">${old?(V.over?'طلع عنده الشايب 3 مرات':'أول واحد يطلع عنده الشايب 3 مرات يخسر القيم'):V.over?`انتهى القيم، لأن ${out.map(x=>pill(ix(x))).join(' و')} وصل ${GOAL}`:`القيم ينتهي إذا وصل أي لاعب ${GOAL}`}</p>
+  const w=o.filter(x=>x.sum===o[0].sum),mt=Math.min(...V.p.map(x=>x.tot)),out=V.p.filter(x=>x.tot>=GOAL),boss=G||R?.info?.host,T=V.kind==='t'?resultsT():null;
+  return `<h2 class="fin-t">${T?T[0]:old?esc(V.p.find(x=>x.sum).n)+(V.over?' خسر القيم!':' طلع عنده الشايب!'):V.over?names(V.p.filter(x=>x.tot===mt),' فاز بالقيم!'):names(w,` فاز بالجولة ${V.round}`)}</h2>
+  <p class="fin-s">${T?T[1]:old?(V.over?'طلع عنده الشايب 3 مرات':'أول واحد يطلع عنده الشايب 3 مرات يخسر القيم'):V.over?`انتهى القيم، لأن ${out.map(x=>pill(ix(x))).join(' و')} وصل ${GOAL}`:`القيم ينتهي إذا وصل أي لاعب ${GOAL}`}</p>
   ${R?.info?.wait?.length?`<p class="fin-s">يدخل معكم الجولة الجاية: ${R.info.wait.map(esc).join(' و')}</p>`:''}
   <div class="paper">${board()}</div>${micBtn('wide-b')}
   <div class="acts" style="margin:0 0 20px">${boss?`<button class="go" data-a="next">${V.over?'قيم جديد':'الجولة التالية'}</button><button data-a="${G?'quit':'lobby'}">تغيير اللاعبين</button>`:`<p>ننتظر ${esc(R?.info?.hostName||'صاحب الغرفة')} يبدأ ${V.over?'قيم جديد':'الجولة التالية'}...</p>`}</div>
-  ${(old?o.filter(x=>x.sum):o).map(x=>`<div class="res ${old?'bad':w.includes(x)?'win':''}"><div><strong>${pill(ix(x))}${V.p[V.caller]===x?' (أنهى الجولة)':''}</strong><b class="n">${old?'':x.sum}</b></div><p>${x.cards.map(c=>face({...c,id:0})).join('')||'بدون كروت'}</p>${V.dbl&&V.p[V.caller]===x?`<span class="dbl">أنهى الجولة وفيه أقل منه، فتضاعف: ${x.raw} × 2 = ${x.sum}</span>`:''}</div>`).join('')}`;
+  ${T?T[2]:(old?o.filter(x=>x.sum):o).map(x=>`<div class="res ${old?'bad':w.includes(x)?'win':''}"><div><strong>${pill(ix(x))}${V.p[V.caller]===x?' (أنهى الجولة)':''}</strong><b class="n">${old?'':x.sum}</b></div><p>${x.cards.map(c=>face({...c,id:0})).join('')||'بدون كروت'}</p>${V.dbl&&V.p[V.caller]===x?`<span class="dbl">أنهى الجولة وفيه أقل منه، فتضاعف: ${x.raw} × 2 = ${x.sum}</span>`:''}</div>`).join('')}`;
 }
 
 /* ---------- الأحداث ---------- */
@@ -338,7 +339,7 @@ const A={
   count(n){while(seats.length>n+1)seats.pop();while(seats.length<n+1)seats.push({n:BOTS.find(b=>!seats.some(s=>s.n===b))||'بوت',b:true});saveSeats();render()},
   start(){note='';local();V=null;G.deal(seats.map((s,i)=>({n:s.n.replace(/[§|]/g,'').trim()||(i?`بوت ${i}`:'أنت'),b:s.b})))},
   game(){},kind(){},
-  pull(i){act({a:'pull',i})},pickc(id){pickd.has(id)?pickd.delete(id):pickd.size<4?pickd.add(id):toast('أكثر شي 4 كروت');render()},ask(){ui('rank')},throwc(){act({a:'throw',ids:[...pickd]})},rank(){},pass(){act({a:'pass'})},doubt(){act({a:'doubt'})},trust(){act({a:'trust'})},
+  pull(i){act({a:'pull',i})},pickc(id){pickd.has(id)?pickd.delete(id):pickd.size<4?pickd.add(id):toast('أكثر شي 4 كروت');render()},ask(){ui('rank')},throwc(){act({a:'throw',ids:[...pickd]})},rank(){},suit(){},put(id){const c=V.p[V.me].cards.find(x=>x.id===id);c.r==='8'&&V.p[V.me].cards.length>1?ui('suit',{sel:id}):act({a:'put',id})},skip(){act({a:'skip'})},toss(id){act({a:'toss',id})},pass(){act({a:'pass'})},doubt(){act({a:'doubt'})},trust(){act({a:'trust'})},
   page(i){page=i===1?'on':'bots';if(seats.length<KINDS[kind].min)A.count(3);note='';render();M.scrollTop=0},
   video(){$('film').showModal();const v=$('vid');if(!v.src)v.src=v.dataset.src;v.currentTime=0;v.play().catch(()=>{})},
   create(){if(named())create()},
@@ -356,7 +357,7 @@ const A={
   next(){G?G.next():R.send({a:'next'})},quit,
   peek(i){act({a:'peek',i})},draw(){act({a:'draw'})},second(){act({a:'second'})},drop(){act({a:'drop'})},call(){act({a:'call'})},two(){act({a:'two'})},
   swap(i){act({a:'swap',i})},burn(i){act({a:'burn',i})},takeit(i){act({a:'pickup',i})},look(i){act({a:'look',i})},
-  tryburn(){ui('burn')},enough(){act({a:'enough'})},pickup(){ui('take')},queen(){ui('q')},usej(){ui('jo')},back(){ui('')},
+  tryburn(){ui('burn')},enough(){act({a:'enough'})},pickup(){V.kind==='t'?act({a:'pickup'}):ui('take')},queen(){ui('q')},usej(){ui('jo')},back(){ui('')},
   sel(i){U.m==='jo'?ui('jt',{sel:i}):ui('',{sel:i})},
   tgt(i){if(U.m==='jt')return ui('jt',{sel:U.sel,from:i});act(V.drawn.s==='R'?{a:'red',j:i}:{a:'black',i:U.sel,j:i})},
   grab(h){act({a:'jack',i:U.sel,j:U.from,h})}
@@ -364,6 +365,7 @@ const A={
 M.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||(Date.now()-heldAt<350&&b.closest('.hand')))return;const k=b.dataset.k;
   if(b.dataset.a==='game'){setKind(k);page='home';note='';M.scrollTop=0;return render()}
   if(b.dataset.a==='kind')return R?.send({a:'kind',k});
+  if(b.dataset.a==='suit')return act({a:'put',id:U.sel,s:b.dataset.s});
   if(b.dataset.a==='rank')return act({a:'throw',ids:[...pickd],r:b.dataset.r});
   A[b.dataset.a](+b.dataset.i)});
 M.addEventListener('input',e=>{if(/^n\d$/.test(e.target.id)){seats[+e.target.id[1]].n=e.target.value;saveSeats()}if(e.target.id==='code')wantCode=e.target.value});

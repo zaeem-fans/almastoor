@@ -2,10 +2,10 @@
 const RANKS=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 const nWord=n=>n===1?'كرت':n===2?'كرتين':`${n} كروت`;
 // كروتي: صفوف متراكبة، أول حرف من كل كرت يظل باين
-function fan(list,a,sel){
+function fan(list,a,sel,ok,big){
   const n=list.length;if(!n)return {html:'<p class="none">خلصت كروتك!</p>',h:60};
-  const W=Math.min(innerWidth,900)-32,w=Math.min(58,Math.max(46,innerHeight*.068)),h=w*1.42,rows=n<=7?1:n<=18?2:n<=33?3:Math.ceil(n/13),per=Math.ceil(n/rows),step=Math.min(w+6,(W-w)/Math.max(1,per-1)),dy=rows>3?w*.62:rows>1?w*.86:0;
-  return {h:h+dy*(rows-1)+16,html:`<div class="fan2" style="height:${h+dy*(rows-1)+12}px;width:${step*(per-1)+w}px">${list.map((c,i)=>{const r=Math.floor(i/per),k=i%per;return `<span style="left:${k*step}px;top:${12+r*dy}px;z-index:${r*20+k}">${face(c,{z:'h'+V.me,a,i:c.id,cls:sel?.has(c.id)?'up':''}).replace('class="c','style="--w:'+w+'px" class="c')}</span>`}).join('')}</div>`};
+  const W=Math.min(innerWidth,900)-32,w=big?Math.min(84,Math.max(56,innerHeight*.1)):Math.min(58,Math.max(46,innerHeight*.068)),h=w*1.42,rows=n<=7?1:n<=18?2:n<=33?3:Math.ceil(n/13),per=Math.ceil(n/rows),step=Math.min(w+6,(W-w)/Math.max(1,per-1)),dy=rows>3?w*.62:rows>1?w*.86:0;
+  return {h:h+dy*(rows-1)+16,html:`<div class="fan2" style="height:${h+dy*(rows-1)+12}px;width:${step*(per-1)+w}px">${list.map((c,i)=>{const r=Math.floor(i/per),k=i%per;return `<span style="left:${k*step}px;top:${12+r*dy}px;z-index:${r*20+k}">${face(c,{z:'h'+V.me,a:ok&&!ok.includes(c.id)?'':a,i:c.id,cls:(sel?.has(c.id)?'up ':'')+(ok&&!ok.includes(c.id)?'dim':'')}).replace('class="c','style="--w:'+w+'px" class="c')}</span>`}).join('')}</div>`};
 }
 function seatsHtml(from){
   const v=V.me,k=V.p.length;let o='';
@@ -13,9 +13,9 @@ function seatsHtml(from){
     o+=`<div class="op few ${V.turn===i?'on':''} ${from===i?'tgt':''} ${x.away?'gone':''} ${x.cnt?'':'free'}" data-s="${i}" style="--p:${COL[i]};left:${l}%;top:${p}%">${badge(i)}<strong>${pill(i)}</strong>${x.cnt?`<span class="c back"></span><b class="num">${x.cnt}</b>`:'<em>خلّص</em>'}</div>${mark(i,`left:${l}%;top:${p}%`)}`}
   return o;
 }
-function frame({from,mid,ev,todo,hand,acts}){
-  M.style.setProperty('--rest',`${228+hand.h+(acts?0:-40)}px`);
-  return `<div class="ring ${V.p.length>6?'crowd':''}"><div class="felt"></div><div class="mid2">${mid}</div>${seatsHtml(from)}
+function frame({from,mid,ev,todo,hand,acts,over}){
+  M.style.setProperty('--rest',`${228+hand.h}px`);
+  return `<div class="ring ${V.p.length>6?'crowd':''}"><div class="felt"></div>${over||''}<div class="mid2">${mid}</div>${seatsHtml(from)}
   <div class="say" aria-live="polite">${ev?`<small>${rich(ev)}</small>`:''}<b>${rich(todo)}</b></div></div>
   <section class="me"><div class="mine"><div data-s="${V.me}">${badge(V.me)}${pill(V.me)}</div>${micBtn()}</div>${hand.html}<div class="acts">${acts||''}</div></section>`;
 }

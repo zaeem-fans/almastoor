@@ -3,11 +3,13 @@ import { LIMIT, SLOW, RK, N, rnd, shuf, pack, label } from "./engine.js";
 export const KINDS = {
   m: { name: 'المستور', goal: 70, min: 2 },
   s: { name: 'الشايب', goal: 3, min: 2 },
-  k: { name: 'الكذاب', goal: 70, min: 3 }
+  k: { name: 'الكذاب', goal: 70, min: 3 },
+  e: { name: 'الثمانية', goal: 25, min: 2 },
+  t: { name: 'واحد وثلاثين', goal: 3, min: 2 }
 };
 const order = c => RK.indexOf(c.r) * 4 + 'shcd'.indexOf(c.s);
 
-class Table {
+export class Table {
   constructor({ sync, online }) { this.sync = sync; this.online = online; this.S = null; this.T = 0; }
   get cur() { return this.S.p[this.S.turn]; }
   stop() { clearTimeout(this.T); }
