@@ -18,6 +18,7 @@ export class Game {
   stop() { clearTimeout(this.T); }
   resume() { const n = this.S?.next; if (n) this.later(n.f, n.ms); }
   later(f, ms) { this.stop(); this.S.next = { f, ms }; this.T = setTimeout(() => { this.S.next = null; this[f](); }, ms); }
+  add(j, c) { const l = this.S.p[j].cards; c.n = Math.max(4, ...l.map(x => x.n || 0)) + 1; l.push(c); } // المكان الفاضي يبقى فاضي، والكرت الزايد رقمه 5 وطالع
   newId() { return ++this.S.ids; } // المعرّف ما يدل على الكرت
 
   /* ---------- بداية الجولة ---------- */
@@ -26,7 +27,7 @@ export class Game {
     const packs = list.length > 6 ? 2 : 1, d = []; // أكثر من 6 لاعبين: شدّتين
     for (let q = 0; q < packs; q++) d.push(...pack());
     shuf(d);
-    const p = list.map(x => ({ n: x.n, b: !!x.b, away: !!x.away, tot: x.tot || 0, cards: d.splice(0, 4), ok: false, peek: [] }));
+    const p = list.map(x => ({ n: x.n, b: !!x.b, away: !!x.away, tot: x.tot || 0, cards: d.splice(0, 4).map((c, i) => (c.n = i + 1, c)), ok: false, peek: [] }));
     for (let q = 0; q < packs; q++) d.push({ r: 'JK', s: 'R', k: [] }, { r: 'JK', s: 'B', k: [] });
     shuf(d);
     const round = prev ? prev.round + 1 : 1;
@@ -49,7 +50,7 @@ export class Game {
   begin() {
     const S = this.S;
     if (S.caller === S.turn) return this.reveal();
-    Object.assign(S, { drawn: null, looked: 0, kk: false, more: false, again: false, left: LIMIT, auto: this.isBot(S.turn) });
+    Object.assign(S, { b2: null, drawn: null, looked: 0, kk: false, more: false, again: false, left: LIMIT, auto: this.isBot(S.turn) });
     S.phase = S.auto ? 'bot' : 'turn'; this.sync();
     if (S.auto) this.later('bot', SLOW.turn);
   }
@@ -77,19 +78,29 @@ export class Game {
   all() { return this.S.p.map((_, i) => i); }
 
   /* ---------- الحركات ---------- */
-  swap(i) { const S = this.S, c = S.drawn, o = this.cur.cards[i]; c.k = [S.turn]; this.cur.cards[i] = c; this.toss(o); S.pick = o.id; S.ev = `${N(S.turn)} بدّل كرت، وطلع من يده ${label(o)}`; this.end(); }
+  swap(i) { const S = this.S, c = S.drawn, o = this.cur.cards[i]; c.k = [S.turn]; c.n = o.n; this.cur.cards[i] = c; this.toss(o); S.pick = o.id; S.ev = `${N(S.turn)} بدّل كرت رقم ${o.n}، وطلع ${label(o)}`; this.end(); }
   drop(late) { const S = this.S, c = S.drawn; this.toss(c); S.ev = late ? `خلص وقت ${N(S.turn)}!|انرمى ${label(c)}` : `${N(S.turn)} رمى ${label(c)}`; this.end(); }
-  pickup(i) { const S = this.S, c = S.disc.pop(), o = this.cur.cards[i]; c.k = this.all(); this.cur.cards[i] = c; this.toss(o); S.pick = o.id; S.ev = `${N(S.turn)} أخذ ${label(c)} من الميدان، وطلع من يده ${label(o)}`; this.end(); }
+  pickup(i) { const S = this.S, c = S.disc.pop(), o = this.cur.cards[i]; c.k = this.all(); c.n = o.n; this.cur.cards[i] = c; this.toss(o); S.pick = o.id; S.ev = `${N(S.turn)} أخذ ${label(c)} من الميدان، وطلع من يده ${label(o)}`; this.end(); }
   burn(i) {
-    const S = this.S, c = this.cur.cards[i], was = S.fresh; S.pick = 0;
-    if (c.r === was) { S.fresh = null; this.cur.cards.splice(i, 1); S.disc.push(c); S.ev = `${N(S.turn)} حرق ${label(c)}! باقي عنده ${this.cur.cards.length}`; return this.end(); }
+    const S = this.S, p = this.cur, c = p.cards[i], two = S.phase === 'burn2' || !!S.b2, was = two ? S.b2 : S.fresh; S.pick = 0; S.b2 = null;
+    if (c.r === was) { 
+      S.fresh = null; p.cards.splice(i, 1); S.disc.push(c); S.ev = `${N(S.turn)} حرق ${two ? 'الثاني' : 'كرت رقم ' + c.n}: ${label(c)}!|باقي عنده ${p.cards.length}`;
+      if (two || !p.cards.length) return this.end();
+      if (S.auto) { // البوت يحرق الثاني إذا يعرف إن عنده نفس الرقم
+        if (!p.cards.some(x => x.k.includes(S.turn) && x.r === was && val(x) > 0)) return this.end();
+        S.b2 = was; this.later('burnMore', SLOW.act); return this.sync();
+      }
+      S.b2 = was; S.phase = 'burn2'; S.left = LIMIT; return this.sync();
+    }
     // غلط: الرقم يظل في الميدان، واللي بعده يقدر يحرقه
-    c.k = this.all(); S.show = c.id; S.phase = 'show'; S.ev = `${N(S.turn)} رمى بالغلط!|هذا ${label(c)} مو ${was}`; this.later('penalty', SLOW.show); this.sync();
+    S.fresh = was; c.k = this.all(); S.show = c.id; S.phase = 'show'; S.ev = `${N(S.turn)} رمى بالغلط!|هذا ${label(c)} مو ${was}`; this.later('penalty', SLOW.show); this.sync();
   }
-  penalty() { const S = this.S, c = this.take(true); S.show = 0; c.k = []; this.cur.cards.push(c); S.ev = `انزاد على ${N(S.turn)} كرت|وانتقل الدور للي بعده`; this.end(); }
-  jack(i, j, h) { const S = this.S, A = this.cur.cards, B = S.p[j].cards; [A[i], B[h]] = [B[h], A[i]]; this.toss(S.drawn); S.ev = `${N(S.turn)} بدّل كرته مع كرت من ${N(j)}`; this.end(); }
-  red(j) { const S = this.S, c = this.take(true); c.k = []; S.p[j].cards.push(c); this.toss(S.drawn); S.ev = `جوكر أحمر! ${N(S.turn)} زاد ${N(j)} كرت من التوزيعة`; this.end(); }
-  black(i, j) { const S = this.S, c = this.cur.cards.splice(i, 1)[0]; S.p[j].cards.push(c); this.toss(S.drawn); S.ev = `جوكر أسود! ${N(S.turn)} عطى ${N(j)} كرت من كروته`; this.end(); }
+  burnMore() { const S = this.S; const i = this.cur.cards.findIndex(x => x.k.includes(S.turn) && x.r === S.b2); i < 0 ? this.enough() : this.burn(i); }
+  enough() { this.S.b2 = null; this.end(); }
+  penalty() { const S = this.S, c = this.take(true); S.show = 0; c.k = []; this.add(S.turn, c); S.ev = `انزاد على ${N(S.turn)} كرت|وانتقل الدور للي بعده`; this.end(); }
+  jack(i, j, h) { const S = this.S, A = this.cur.cards, B = S.p[j].cards; [A[i], B[h]] = [B[h], A[i]]; [A[i].n, B[h].n] = [B[h].n, A[i].n]; this.toss(S.drawn); S.ev = `${N(S.turn)} بدّل كرته ${A[i].n} مع كرت ${B[h].n} عند ${N(j)}`; this.end(); }
+  red(j) { const S = this.S, c = this.take(true); c.k = []; this.add(j, c); this.toss(S.drawn); S.ev = `جوكر أحمر! ${N(S.turn)} زاد ${N(j)} كرت من التوزيعة`; this.end(); }
+  black(i, j) { const S = this.S, c = this.cur.cards.splice(i, 1)[0]; this.add(j, c); this.toss(S.drawn); S.ev = `جوكر أسود! ${N(S.turn)} عطى ${N(j)} كرت من كروته`; this.end(); }
   two() { const S = this.S; S.kk = S.more = true; this.toss(S.drawn); S.drawn = this.take(); S.ev = `${N(S.turn)} طلع له K، وبيسحب كرتين`; this.sync(); }
   second() { const S = this.S; S.left = LIMIT; S.drawn = this.take(); S.phase = 'drawn'; this.sync(); }
   // يعلن الإنهاء ويكمل دوره عادي، والجولة تنتهي عند اللاعب اللي قبله
@@ -124,7 +135,8 @@ export class Game {
       else if (m.a === 'pickup' && this.canPick() && own(m.i)) this.pickup(m.i);
       else if (m.a === 'burn' && this.canBurn() && own(m.i)) this.burn(m.i);
       else if (m.a === 'call' && this.canCall()) this.call();
-    } else if (S.phase === 'second') { if (m.a === 'second') this.second(); }
+    } else if (S.phase === 'burn2') { if (m.a === 'burn' && own(m.i)) this.burn(m.i); else if (m.a === 'enough') this.enough(); }
+    else if (S.phase === 'second') { if (m.a === 'second') this.second(); }
     else if (S.phase === 'drawn') {
       const c = S.drawn;
       if (joker(c)) {
@@ -140,11 +152,12 @@ export class Game {
   }
   tick() { // كل ثانية
     const S = this.S; if (!S) return;
-    const mine = !S.auto && ['turn', 'drawn', 'second'].includes(S.phase), mem = this.online && S.phase === 'peek';
+    const mine = !S.auto && ['turn', 'drawn', 'second', 'burn2'].includes(S.phase), mem = this.online && S.phase === 'peek';
     if (!mine && !mem && S.phase !== 'bot') return;
     S.left = Math.max(0, S.left - 1); if (S.left) return;
     if (mem) { S.p.forEach(x => { x.ok = true; x.peek = []; }); return this.begin(); }
     if (!mine) return;
+    if (S.phase === 'burn2') return this.enough();
     S.more = S.again = false;
     if (!S.drawn) { S.fresh = null; S.pick = 0; S.drawn = this.take(); }
     this.drop(true);
@@ -186,16 +199,17 @@ export class Game {
 
   /* ---------- اللي يشوفه لاعب واحد: كروت غيره بدون قيمها ---------- */
   view(seat) {
+    this.S.p.forEach(x => x.cards.forEach((c, h) => { c.n ??= h + 1; })); // قيم انحفظ قبل الترقيم
     const S = this.S, end = S.phase === 'end', mine = S.turn === seat && !S.auto, up = c => ({ id: c.id, r: c.r, s: c.s });
     return {
       me: seat, phase: S.phase, round: S.round, hist: S.hist, turn: S.turn, caller: S.caller, left: S.left, auto: S.auto, ev: S.ev, kk: S.kk, more: S.more, over: !!S.over, dbl: !!S.dbl,
       p: S.p.map((x, i) => ({
         n: x.n, b: x.b, away: x.away, ok: x.ok, tot: x.tot, ...(end ? { sum: x.sum, raw: x.raw } : {}),
-        cards: x.cards.map((c, h) => ({ ...(end || c.id === S.show || (i === seat && x.peek.includes(h)) ? up(c) : { id: c.id }), pub: S.p.every((_, j) => c.k.includes(j)), seen: i === seat && c.k.includes(seat) }))
+        cards: x.cards.map((c, h) => ({ ...(end || c.id === S.show || (i === seat && x.peek.includes(h)) ? up(c) : { id: c.id }), n: c.n, pub: S.p.every((_, j) => c.k.includes(j)), seen: i === seat && c.k.includes(seat) }))
       })),
       top: S.disc.length ? up(S.disc.at(-1)) : null, under: S.disc.slice(-5, -1).map(up), show: S.show, peek: S.p[seat].peek,
       drawn: S.drawn ? (mine ? up(S.drawn) : { id: S.drawn.id }) : null,
-      can: mine ? { pick: S.phase === 'turn' && this.canPick(), burn: S.phase === 'turn' && this.canBurn() ? S.fresh : null, call: S.phase === 'turn' && this.canCall(), k: this.canK(), look: this.canLook(), jack: this.canJack() } : {}
+      can: mine ? { pick: S.phase === 'turn' && this.canPick(), burn: S.phase === 'turn' && this.canBurn() ? S.fresh : S.phase === 'burn2' ? S.b2 : null, call: S.phase === 'turn' && this.canCall(), k: this.canK(), look: this.canLook(), jack: this.canJack() } : {}
     };
   }
 }

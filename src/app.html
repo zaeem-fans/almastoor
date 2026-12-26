@@ -134,6 +134,7 @@ button:disabled{opacity:.5;cursor:default}
 .crowd .op{width:max(17.5%,56px)}.crowd .op .cs{--w2:min(4.7cqw,calc((16cqw - (var(--k) - 1)*3px)/var(--k)))}.crowd .op .pl{padding:0 4px}.crowd .turn{padding-inline:6px}
 @container (max-width:240px){.say small{display:none!important}}
 /* كل كرتين جنب بعض وتحتهم كرتين. الكرت الزايد يفتح عمود جديد */
+.no{font:700 15px/22px 'Readex Pro',Tahoma,sans-serif;font-style:normal;text-align:center;pointer-events:none;position:absolute;left:50%;top:50%;translate:-50% -50%;width:22px;height:22px;border-radius:50%;background:var(--card,#fffdf6);color:#17131a}.c:not(.back):not(.gap):not(.sec) .no,.c.held .no{left:4px;top:auto;bottom:4px;translate:none;width:auto;height:auto;background:none;font-size:13px;line-height:1.2;opacity:.6}.c.sec .no{visibility:visible!important}.c.gap{position:relative;background:none;box-shadow:none;border:2px dashed #fff5}.c.gap .no{background:none;color:#fff9}.op .no{padding:0;font-size:12px;line-height:14px;width:14px;height:14px;background:none;color:#fff}.op .c.back::before{display:none}.op .c:not(.back):not(.gap) .no{display:none}.op .cs>span{display:block;line-height:0}
 .op .cs{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;justify-content:center;gap:3px;margin-top:3px;--w2:min(5.3cqw,calc((20cqw - (var(--k) - 1)*3px)/var(--k)))}
 .heap{position:relative}.heap>span:not(.c){position:absolute;inset:0}
 .op .c{--w:var(--w2);box-shadow:none}.op .c.back{border-width:2px}
@@ -201,6 +202,7 @@ dialog p{margin:8px 0}
 <p><b>الهدف:</b> يكون مجموع كروتك أقل واحد.</p>
 <p><b>الدور:</b> يمشي بشكل دائري، ويبدأ من اللي على يمينك. الكرت اللي تسحبه ما يشوفه غيرك إلا إذا رميته.</p>
 <p><b>دورك:</b> اسحب كرت، وبعدها بدّله بواحد من كروتك أو ارمه. تسحب مرة وحدة (إلا إذا طلع لك K)، وينتقل الدور للي بعدك.</p>
+<p><b>أرقام الكروت:</b> كروت كل لاعب مرقمة من 1 إلى 4 وما تتحرك من مكانها. إذا انزاد عليك كرت ياخذ رقم 5 وطالع.</p>
 <p><b>أخذ الكرت:</b> إذا اللي قبلك بدّل كرت، تقدر تاخذ الكرت اللي طلع من يده بدل ما تسحب، وتبدّله بواحد من كروتك. الكرت المحروق ما ينأخذ.</p>
 <p><b>ممنوع التصوير:</b> ممنوع تصوير الشاشة وقت اللعب. كروتك ما تنكشف لك إلا وإصبعك ضاغط عليها، وكل كرت له 5 ثواني من أول ضغطة وبعدها يتغطى. وإذا طلعت من اللعبة تتغطى الشاشة.</p>
 <p><b>أونلاين:</b> أنشئ غرفة وأرسل رقمها لربعك، من 2 إلى 10 لاعبين. إذا انقطع أحد يلعب البوت عنه لين يرجع. واللي يدخل متأخر ياخذ مكان بوت على طول، وإذا ما في بوت يدخل الجولة الجاية بمتوسط مجموعكم.</p>
@@ -211,7 +213,7 @@ dialog p{margin:8px 0}
 <h2 style="font-size:26px;margin-top:18px">الكروت الخاصة</h2>
 <div id="sp"></div>
 <h2 style="font-size:26px;margin-top:18px">الحرق</h2>
-<p>اللي قبلك رمى 7 وعندك 7؟ احرقه وينقص كروتك، وينتقل الدور للي بعدك بدون ما تسحب. عادي تجرّب كرت ما شفته، بس إذا غلطت ينكشف للكل وينزاد عليك كرت ويروح دورك، واللي بعدك يقدر يحرق نفس الرقم.</p>
+<p>اللي قبلك رمى 7 وعندك 7؟ احرقه وينقص كروتك، ومكانه يبقى فاضي. وإذا عندك 7 ثاني تقدر تحرقه بعده في نفس الدور. وبعدها ينتقل الدور للي بعدك بدون ما تسحب. عادي تجرّب كرت ما شفته، بس إذا غلطت ينكشف للكل وينزاد عليك كرت ويروح دورك، واللي بعدك يقدر يحرق نفس الرقم.</p>
 <p><b>النقاط:</b> الصفراء على كرت شفته، والبيضاء على كرت انكشف للكل.</p>
 <h2 style="font-size:26px;margin-top:18px">قيمة الكروت</h2>
 <div class="vals" id="vals"></div>
