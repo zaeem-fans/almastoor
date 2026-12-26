@@ -59,7 +59,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;padding:4px max(16px
 .c b{position:absolute;top:5%;left:9%;font-size:calc(var(--w)*.34);line-height:1;font-weight:700}
 .c i{position:absolute;right:8%;bottom:4%;font:normal calc(var(--w)*.68)/1 "Segoe UI Symbol","Noto Sans Symbols2",Arial,sans-serif}
 .c svg{position:absolute;inset:16% 8% 6%;width:84%;height:78%}
-.c.sec{touch-action:none}.c.sec:not(.held)>*{visibility:hidden}[data-a=peek],[data-a=look]{touch-action:none}
+.c.sec{touch-action:none}.hand>span{position:relative}.cd{position:absolute;left:8px;right:8px;bottom:5px;height:5px;border-radius:3px;background:var(--gold);box-shadow:0 0 0 2px var(--black);transform-origin:right;animation:cd 5s linear forwards;pointer-events:none}@keyframes cd{to{transform:scaleX(0)}}.c.sec:not(.held)>*{visibility:hidden}[data-a=peek],[data-a=look]{touch-action:none}
 #veil{border-radius:0;box-shadow:none;position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-content:center;gap:8px;text-align:center;padding:24px;width:100%;color:inherit}#veil[hidden]{display:none}#veil b{font:400 34px/1.2 Lalezar,Tahoma,sans-serif}#veil small{font-size:16px;color:var(--soft)}
 .c.back,.c.sec:not(.held){background:var(--black);border:calc(var(--w)*.055) solid var(--card)}
 .c.back::before,.c.sec:not(.held)::before{content:"";position:absolute;inset:0;border-radius:4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 38 20 20 38 2 20z' fill='%23fff6ea'/%3E%3Cpath d='M20 9 31 20 20 31 9 20z' fill='%23d3122f'/%3E%3Cpath d='M20 15l5 5-5 5-5-5z' fill='%23ffc02e'/%3E%3C/svg%3E") center/50% auto}
@@ -222,7 +222,7 @@ dialog p{margin:8px 0}
 <p><b>الدور:</b> يمشي بشكل دائري، ويبدأ من اللي على يمينك. الكرت اللي تسحبه ما يشوفه غيرك إلا إذا رميته.</p>
 <p><b>دورك:</b> اسحب كرت، وبعدها بدّله بواحد من كروتك أو ارمه. تسحب مرة وحدة (إلا إذا طلع لك K)، وينتقل الدور للي بعدك.</p>
 <p><b>أخذ الكرت:</b> إذا اللي قبلك بدّل كرت، تقدر تاخذ الكرت اللي طلع من يده بدل ما تسحب، وتبدّله بواحد من كروتك. الكرت المحروق ما ينأخذ.</p>
-<p><b>ممنوع التصوير:</b> ممنوع تصوير الشاشة وقت اللعب. كروتك ما تنكشف لك إلا وإصبعك ضاغط عليها، وإذا طلعت من اللعبة تتغطى الشاشة.</p>
+<p><b>ممنوع التصوير:</b> ممنوع تصوير الشاشة وقت اللعب. كروتك ما تنكشف لك إلا وإصبعك ضاغط عليها، وكل كرت له 5 ثواني من أول ضغطة وبعدها يتغطى. وإذا طلعت من اللعبة تتغطى الشاشة.</p>
 <p><b>أونلاين:</b> أنشئ غرفة وأرسل رقمها لربعك، من 2 إلى 10 لاعبين. إذا انقطع أحد يلعب البوت عنه لين يرجع.</p>
 <p><b>المايك:</b> في الأونلاين، اضغط «المايك» جنب اسمك وتكلم، والكل في الغرفة يسمعك. اللي يتكلم ينور إطاره بالأخضر. وإذا تبي تكتم أحد عندك، اضغط علامة المايك اللي عنده.</p>
 <p><b>الوقت:</b> لكل لاعب 20 ثانية في دوره. إذا خلص وقتك ينرمي الكرت المسحوب وينتقل الدور.</p>
@@ -823,7 +823,7 @@ function snd(k){
 
 /* ---------- تحديث الطاولة: الصوت والحركة من الفرق بين الحالتين ---------- */
 function update(v){
-  const o=V;V=v;
+  const o=V;V=v;if(!v.peek?.length)seen5.clear();
   if(!o||o.phase!==v.phase||o.turn!==v.turn||o.drawn?.id!==v.drawn?.id)U={m:'',sel:-1,from:-1};
   const old=new Map();document.querySelectorAll('[data-c]').forEach(e=>old.set(e.dataset.c,[e.dataset.z,e.getBoundingClientRect()]));
   const deck=(v.src!=null?document.querySelector(`[data-s="${v.src}"]`):$('deck'))?.getBoundingClientRect();
@@ -936,14 +936,14 @@ function table(){
   for(let q=1;q<k;q++){const i=(v+q)%k,x=V.p[i],hit=tgt&&(ph!=='jt'||x.cards.length),t=hit?'button':'div',l=100-POS[k-1][q-1][0],p=POS[k-1][q-1][1];
     ops+=`<${t} class="op ${V.turn===i&&V.phase!=='peek'?'on':''} ${hit||(ph==='jt'&&U.from===i)?'tgt':''} ${x.away?'gone':''}" style="--p:${COL[i]};left:${l}%;top:${p}%" data-s="${i}" ${hit?`data-a="tgt" data-i="${i}"`:''}>${badge(i)}<strong>${pill(i)}</strong><span class="cs" style="--k:${Math.max(2,Math.ceil(x.cards.length/2))}">${x.cards.map(c=>face(c,{z:'h'+i,cls:c.pub?'pub':''})).join('')}</span></${t}>${mark(i,`left:${l}%;top:${p}%`)}`}
   const pick=ph==='jt'&&U.from>=0,a={peek:me.cards.filter(c=>c.r).length<2?'peek':'',drawn:'swap',jb:'sel',jo:'sel',burn:'burn',q:'look',take:'takeit'}[ph],list=pick?V.p[U.from].cards:me.cards,k2=Math.max(2,Math.ceil(list.length/2));
-  const hand=list.map((c,i)=>{const sec=!pick&&c.r&&c.id!==V.show,shut=sec&&d&&seenQ===d.id;if(shut)c={id:c.id,seen:true};const hide=sec&&!shut;
-    return `<span>${face(pick?{...c,id:0}:c,{z:'h'+v,i,a:hide?'see':pick?'grab':a,cls:(hide?`seen sec ${H?.i===i?'held':''} `:c.r?'':c.pub?'pub ':c.seen?'seen ':'')+(!pick&&U.sel===i?'sel':''),al:pick?`كرت ${i+1} عند ${esc(V.p[U.from].n)}`:`كرتك رقم ${i+1}`})}</span>`}).join('');
+  const hand=list.map((c,i)=>{const sec=!pick&&c.r&&c.id!==V.show,left=sec?peekLeft(c.id):0,shut=sec&&!left;if(shut)c={id:c.id,seen:true};const hide=sec&&!shut;
+    return `<span>${face(pick?{...c,id:0}:c,{z:'h'+v,i,a:hide?'see':pick?'grab':shut&&ph==='peek'?'':a,cls:(hide?`seen sec ${H?.i===i?'held':''} `:c.r?'':c.pub?'pub ':c.seen?'seen ':'')+(!pick&&U.sel===i?'sel':''),al:pick?`كرت ${i+1} عند ${esc(V.p[U.from].n)}`:`كرتك رقم ${i+1}`})}${hide?`<s class="cd" style="animation-delay:${left-SEE}ms"></s>`:''}</span>`}).join('');
   const shown=V.show&&V.p.flatMap(x=>x.cards).find(c=>c.id===V.show);
   const now=shown?face({...shown,id:0}):d?face(d,{z:'n'}):'';
   const kk=V.kk?(V.more?'الأول:':'الثاني:'):'سحبت';
   let [ev,todo]=V.ev.includes('|')?V.ev.split('|'):['',V.ev];
   const flat=V.ev.replace('|',' ');
-  if(ph==='peek'){ev='إذا شلت إصبعك يتغطى الكرت';todo=a?'اضغط مطوّل على كرتين':'احفظهم زين!'}
+  if(ph==='peek'){ev='تشوف كل كرت 5 ثواني بس';todo=!a?'احفظهم زين!':V.peek.length?'باقي كرت واحد':'اضغط مطوّل على كرتين'}
   if(ph==='wait'){ev='';todo='ننتظر الباقين يحفظون كروتهم'}
   if(ph==='turn'){ev=flat;todo=can.pick?`اسحب كرت، أو خذ ${V.top.r}`:'اسحب كرت'}
   if(ph==='second'){ev=flat;todo='اسحب الكرت الثاني'}
@@ -962,11 +962,11 @@ function table(){
     else if(can.look){ev='طلع لك Q';todo='تقدر تشوف كرت واحد من كروتك'}
     else if(can.jack){ev='طلع لك J';todo='تقدر تبدّل كرتك مع كرت أي لاعب'}
     else if(d.r==='J'){ev=V.kk?'J بعد K ما ينستخدم':'طلع لك J، بس ما في كروت تبدّل معها';todo=put}
-    else if(V.peek.length){ev=seenQ===d.id?'حفظته؟':'إذا شلت إصبعك يتغطى';todo=seenQ===d.id?'ارمِ الـQ أو بدّله':'اضغط عليه مطوّل'}
+    else if(V.peek.length){const sh=!peekLeft(me.cards[V.peek[0]]?.id);ev=sh?'خلص الوقت':'تشوفه 5 ثواني بس';todo=sh?'ارمِ الـQ أو بدّله':'اضغط عليه مطوّل'}
     else{ev=`${kk} ${label(d)}، قيمته ${val(d)}`;todo=put}
   }
   const go=(x,t,c='')=>`<button class="${c}" data-a="${x}">${t}</button>`;
-  const acts=ph==='peek'&&!a?go('memo','حفظتهم','go'):ph==='turn'?go('draw','اسحب','go')+(can.pick?go('pickup','خذ '+V.top.r):'')+(can.burn?go('tryburn','احرق '+can.burn):'')
+  const acts=ph==='turn'?go('draw','اسحب','go')+(can.pick?go('pickup','خذ '+V.top.r):'')+(can.burn?go('tryburn','احرق '+can.burn):'')
     :ph==='second'?go('second','اسحب الثاني','go'):['burn','jo','jt','q','take'].includes(ph)?go('back','رجوع')
     :ph==='drawn'?(can.k?go('two','اسحب كرتين','go'):'')+(can.look?go('queen','شوف كرت','go'):'')+(can.jack?go('usej','بدّل مع لاعب','go'):'')+go('drop','ارمه'):'';
   return `<div class="ring ${k>6?'crowd':''}"><div class="felt"></div>${[[19.5,67,58],[80.5,67,-58]].map(([l,p,r])=>`<svg class="way" viewBox="0 0 24 24" style="left:${l}%;top:${p}%;rotate:${r}deg" aria-hidden="true"><path d="M8 5l8 7-8 7"/></svg>`).join('')}
@@ -1001,16 +1001,27 @@ const quit=()=>{if(R)return R.leave();G?.stop();G=V=L=null;store.set(KEYS[kind],
 const named=()=>{const n=seats[0].n.trim();if(n&&n!=='أنت')return true;note='اكتب اسمك أول، عشان يعرفونك ربعك';render();$('n0').focus();$('n0').select();return false};
 const ui=(m,x={})=>{U={m,sel:-1,from:-1,...x};render()};
 /* ---------- الكروت السرية: ما تنكشف إلا والإصبع عليها، وتتغطى الشاشة إذا طلعت من اللعبة ---------- */
-let H=null,seenQ=0,heldAt=0;
-const unhold=()=>{if(!H)return;const h=H;H=null;heldAt=Date.now();
-  document.querySelectorAll('.held').forEach(e=>e.classList.remove('held'));
-  if(V?.drawn&&V.peek?.includes(h.i)&&heldAt-h.t>=400){seenQ=V.drawn.id;render()}};
-const hold=(b,id)=>{const a=b.dataset.a,i=+b.dataset.i;H={i,t:Date.now(),id};
+let H=null,heldAt=0,finger=null; // finger: الإصبع اللي بدأ الضغط، عشان رفعته ما تنحسب ضغطة على الكرت
+const SEE=5000,seen5=new Map(); // كل كرت ينشاف 5 ثواني من أول ضغطة، وبعدها يتغطى خلاص
+function peekLeft(id){
+  if(!seen5.has(id)){seen5.set(id,Date.now()+SEE);setTimeout(peekEnd,SEE+30)}
+  return Math.max(0,seen5.get(id)-Date.now());
+}
+function peekEnd(){
+  if(!V?.peek?.length)return;
+  const c=V.p[V.me].cards,done=V.peek.map(i=>!peekLeft(c[i].id));
+  if(!done.some(Boolean))return;
+  if(H&&done[V.peek.indexOf(H.i)])unhold();
+  V.phase==='peek'&&V.peek.length===2&&done.every(Boolean)?act({a:'memo'}):render();
+}
+const unhold=()=>{if(!H)return;H=null;heldAt=Date.now();
+  document.querySelectorAll('.held').forEach(e=>e.classList.remove('held'))};
+const hold=(b,id)=>{const a=b.dataset.a,i=+b.dataset.i;H={i,id};
   if(a==='see')b.classList.add('held');else A[a](i)};
 M.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-a=see],[data-a=peek],[data-a=look]');if(!b||H||e.button)return;
   try{M.setPointerCapture(e.pointerId)}catch{}
-  ['touchend','touchcancel'].forEach(t=>b.addEventListener(t,unhold));hold(b,e.pointerId)});
-['pointerup','pointercancel'].forEach(t=>addEventListener(t,e=>{if(H&&H.id===e.pointerId)unhold()}));
+  ['touchend','touchcancel'].forEach(t=>b.addEventListener(t,()=>{heldAt=Date.now();unhold()}));finger=e.pointerId;hold(b,e.pointerId)});
+['pointerup','pointercancel'].forEach(t=>addEventListener(t,e=>{if(finger===e.pointerId){finger=null;heldAt=Date.now()}if(H&&H.id===e.pointerId)unhold()}));
 M.addEventListener('keydown',e=>{const b=e.target.closest('[data-a=see]');if(b&&!H&&(e.key==='Enter'||e.key===' ')){e.preventDefault();hold(b,-1)}});
 addEventListener('keyup',()=>{if(H?.id===-1)unhold()});
 M.addEventListener('contextmenu',e=>{if(V)e.preventDefault()});
@@ -1033,7 +1044,7 @@ const A={
   bots(n){R.send({a:'bots',n})},begin(){R.send({a:'start'})},lobby(){R.send({a:'lobby'})},
   mic(){micToggle()},hush,
   next(){G?G.next():R.send({a:'next'})},quit,
-  peek(i){act({a:'peek',i})},memo(){act({a:'memo'})},draw(){act({a:'draw'})},second(){act({a:'second'})},drop(){act({a:'drop'})},call(){act({a:'call'})},two(){act({a:'two'})},
+  peek(i){act({a:'peek',i})},draw(){act({a:'draw'})},second(){act({a:'second'})},drop(){act({a:'drop'})},call(){act({a:'call'})},two(){act({a:'two'})},
   swap(i){act({a:'swap',i})},burn(i){act({a:'burn',i})},takeit(i){act({a:'pickup',i})},look(i){act({a:'look',i})},
   tryburn(){ui('burn')},pickup(){ui('take')},queen(){ui('q')},usej(){ui('jo')},back(){ui('')},
   sel(i){U.m==='jo'?ui('jt',{sel:i}):ui('',{sel:i})},
