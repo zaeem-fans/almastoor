@@ -127,6 +127,18 @@ const live_=()=>['turn','drawn','second','burn2','bot','claim'].includes(V.phase
 const pill=i=>`<span class="pl" style="--p:${COL[i]}">${esc(V.p[i].n)}</span>`;
 const rich=t=>esc(t).replace(/§(\d)§/g,(_,i)=>V.p[i]?pill(+i):'');
 let scr='';
+/* التحديث: كل ما ترجع للعبة يتأكد من النسخة، ويحدّث بروحه إذا ما كنت وسط جولة */
+const VER=$('ver').dataset.v;let fresh_=false,asked=0;
+$('ver').textContent='نسخة '+VER;
+async function renew(){
+  if(!ONLINE||document.hidden||Date.now()-asked<15000)return;asked=Date.now();
+  try{
+    const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim(),k='mst-re'+v;
+    if(!/^\d+$/.test(v)||+v<=+VER||sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);
+    fresh_=true;render();
+  }catch{}
+}
+addEventListener('visibilitychange',renew);addEventListener('pageshow',renew);setInterval(renew,60000);
 function render(){
   M.style.removeProperty('--rest');
   const s=V?(V.phase==='end'?'end':'game'):L||W?'lobby':'home';document.body.className='s-'+s;if(s!=='home')page=R?'on':'bots';$('ttl').textContent=KINDS[kind].name;
@@ -137,6 +149,7 @@ function render(){
   if(R){marks();tk.forEach(i=>document.querySelector(`#m [data-s="${i}"]`)?.classList.add('talking'))}
   if(f&&s==='home')$(f)?.focus();
   if(s!==scr){scr=s;M.scrollTop=0}
+  $('ver').hidden=!(s==='home'&&page==='games');if(fresh_&&(s==='home'||s==='end')&&!busy)location.reload();
   $('bInst').hidden=!(s==='home'&&page==='games'&&ONLINE&&!APP);$('bRules').hidden=s==='home'&&page==='games';
   $('bQuit').textContent=s==='home'?'رجوع':'خروج';if(s==='home'){$('bQuit').hidden=page==='games';$('ttl').hidden=true}
 }
