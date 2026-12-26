@@ -94,7 +94,26 @@ button:disabled{opacity:.5;cursor:default}
 .mk:before{content:"";position:absolute;inset:-7px}.mk svg{width:17px;height:17px}.mk.off{background:#6b5a60}.mk.bad{background:var(--red)}.crowd .mk{width:26px;height:26px}
 .lob .mk{position:relative;translate:none;flex:none}
 .op.talking,.lob li.talking{box-shadow:0 0 0 4px #2ed47f!important}.mine>.talking .pl{box-shadow:0 0 0 4px #2ed47f}
-#toast{position:fixed;inset:auto 16px calc(16px + env(safe-area-inset-bottom));z-index:10;background:var(--card);color:var(--black);font-weight:600;text-align:center;border-radius:14px;padding:11px 14px;box-shadow:0 5px 0 #0005}
+#toast{position:fixed;inset:calc(88px + env(safe-area-inset-top)) 16px auto;z-index:10;background:var(--card);color:var(--black);font-weight:600;text-align:center;border-radius:14px;padding:11px 14px;box-shadow:0 5px 0 #0005}
+/* اختيار اللعبة */
+.home h2.sm{font-size:clamp(40px,12vw,56px);margin:6px 0 12px}
+.games{display:grid;gap:10px}.games button{background:var(--deep);border-radius:22px;padding:10px 16px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;text-align:start;box-shadow:0 5px 0 #0004}.games button:active{translate:0 3px;box-shadow:0 2px 0 #0004}
+.games b{display:block;font:400 30px/1.15 Lalezar,Tahoma,sans-serif}.games small{font-size:14px;font-weight:400;color:var(--soft);line-height:1.4;display:block}
+.duo{display:flex}.duo .c{--w:clamp(38px,min(12vw,6.6dvh),52px);box-shadow:0 2px 0 #0006}.duo .c:first-child{rotate:6deg}.duo .c+.c{rotate:-8deg;margin-inline-start:-14px}
+.kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.kinds button{padding:4px;min-height:46px}.kinds [aria-pressed=true]{background:var(--ink);color:var(--deep)}
+/* الشايب والكذاب */
+.fan2{position:relative;margin:0 auto;direction:ltr}.fan2>span{position:absolute}.fan2 .c{box-shadow:0 1px 0 #0004,0 0 0 1px #0002}.fan2 .c b{font-size:calc(var(--w)*.36);top:4%}.fan2 button.c.pick{outline:0}.fan2 button.c.pick:hover{transform:none}.fan2 .c.up,.fan2 button.c.up:hover{transform:translateY(-11px)!important;outline:3px solid var(--gold)!important;outline-offset:0}
+.none{margin:12px 0;font-weight:600}
+.op.few .c{--w:min(7.4cqw,30px);display:inline-block;vertical-align:middle;margin:3px 0}.op .num{font:400 min(8cqw,30px)/1 Lalezar,Tahoma;vertical-align:middle;margin-inline-start:5px}.op.free{opacity:.6}.op em{font-style:normal;font-size:13px;color:var(--soft);display:block;padding:5px 0}
+.mid2{position:absolute;left:50%;top:49%;translate:-50% -50%;width:58%;display:grid;justify-items:center;gap:8px}
+.heap2{position:relative;width:min(17cqw,76px);height:calc(min(17cqw,76px)*1.42)}.heap2>span{position:absolute;inset:0}.heap2 .c,.open .c{--w:min(17cqw,76px)}
+.draw{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;direction:ltr}.draw .c{--w:min(14cqw,60px,calc(54cqw/var(--k) - 5px))}
+.open{display:flex;justify-content:center;gap:6px;direction:ltr}.open .c{--w:min(12.4cqw,58px)}.open.lie .c{outline:4px solid var(--red)}.open.ok .c{outline:4px solid #2ed47f}
+.claim{display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--deep);border-radius:12px;padding:3px 14px;position:relative;white-space:nowrap}.claim b{font:400 clamp(24px,8cqw,34px)/1.2 Lalezar,Tahoma;direction:ltr}.claim small{font-size:13px;font-weight:600}
+.empty{border:2px dashed #ffffff55;border-radius:14px;padding:min(5cqw,20px) 12px;color:var(--soft);font-size:13px;white-space:nowrap}
+.ranks{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;direction:ltr}.ranks button{background:var(--card);color:var(--black);padding:0;min-height:50px;font-size:21px;font-weight:700}
+.acts .liar{background:var(--red);color:#fff;font:400 26px/1 Lalezar,Tahoma}
+.res.bad{outline:3px solid var(--red)}
 /* غرفة الانتظار */
 .lob{width:100%;max-width:440px;margin:auto;text-align:center;display:grid;gap:12px}
 .lob p{margin:0;color:var(--soft)}.code{font:400 clamp(76px,25vw,120px)/.9 Lalezar,Tahoma,sans-serif;letter-spacing:.05em;color:var(--gold);direction:ltr}
@@ -173,7 +192,7 @@ dialog p{margin:8px 0}
 <dialog id="board"><h2>جدول التسجيل</h2><div id="bt" style="margin:14px 0"></div><button class="go" id="bC2">رجوع</button></dialog>
 <dialog id="film" aria-label="فيديو القوانين"><video id="vid" data-src="rules.mp4" poster="rules.jpg" playsinline controls preload="none"></video><button id="bV2" aria-label="اقفل الفيديو">✕</button></dialog>
 <dialog id="inst"><h2>ثبّت اللعبة</h2><ol id="how"></ol><button class="go" id="bI2">تمام</button></dialog>
-<dialog id="rules">
+<dialog id="rules"><div id="rx"></div><div id="rm">
 <h2>كيف تلعب</h2>
 <button class="go" id="bVid" style="width:100%;margin:12px 0 4px">شوف الفيديو</button>
 <p><b>الهدف:</b> يكون مجموع كروتك أقل واحد.</p>
@@ -192,6 +211,7 @@ dialog p{margin:8px 0}
 <p><b>النقاط:</b> الصفراء على كرت شفته، والبيضاء على كرت انكشف للكل.</p>
 <h2 style="font-size:26px;margin-top:18px">قيمة الكروت</h2>
 <div class="vals" id="vals"></div>
+</div>
 <button class="go" id="bClose">فهمت</button>
 </dialog>
 

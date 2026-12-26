@@ -1,6 +1,8 @@
 // غرف المستور: كل غرفة Durable Object يدير اللعب، ويرسل لكل لاعب اللي يحق له يشوفه بس
 import { DurableObject } from "cloudflare:workers";
 import { Game } from "./engine.js";
+import { Shayeb, Kathab, KINDS } from "./games.js";
+const PLAY = { m: Game, s: Shayeb, k: Kathab };
 const MAX = 10, KEEP = 30 * 60e3;
 
 export class Room extends DurableObject {
@@ -11,7 +13,7 @@ export class Room extends DurableObject {
       if (this.r) { this.r.ps.forEach(p => p.on = false); if (this.r.S) { this.game(); this.g.S = this.r.S; this.g.S.p.forEach((x, i) => { if (this.r.ps[i]) x.away = true; }); } }
     });
   }
-  game() { this.g = new Game({ online: true, sync: () => { this.r.S = this.g.S; this.push(); } }); }
+  game() { this.g = new (PLAY[this.r.kind] || Game)({ online: true, sync: () => { this.r.S = this.g.S; this.push(); } }); }
   async fetch() {
     const [client, ws] = Object.values(new WebSocketPair()); ws.accept();
     const bye = () => { const id = this.ws.get(ws)?.id; if (!this.ws.delete(ws) || !id) return; this.off(id); };
@@ -27,7 +29,7 @@ export class Room extends DurableObject {
     const seat = c => r.ps.findIndex(p => p.id === c.id && !p.left), vo = [...this.ws.values()].map(c => ({ v: c.v, s: seat(c), mic: !!c.mic })).filter(x => x.v && x.s >= 0);
     for (const [ws, c] of this.ws) {
       const i = seat(c); if (i < 0) continue;
-      const base = { you: c.v, vo, code: r.code, host: c.id === h, hostName: r.ps.find(p => p.id === h)?.n };
+      const base = { kind: r.kind || "m", you: c.v, vo, code: r.code, host: c.id === h, hostName: r.ps.find(p => p.id === h)?.n };
       this.send(ws, r.S ? { t: "g", ...base, v: this.g.view(i) } : { t: "l", ...base, me: i, bots: r.bots, ps: r.ps.map(p => ({ n: p.n, on: p.on, host: p.id === h })) });
     }
   }
@@ -66,7 +68,8 @@ export class Room extends DurableObject {
     }
     if (c.id === this.host()) {
       if (!r.S && m.a === "bots" && Number.isInteger(m.n)) { r.bots = Math.max(0, Math.min(MAX - r.ps.length, m.n)); return this.push(); }
-      if (!r.S && m.a === "start" && r.ps.length + r.bots >= 2) {
+      if (!r.S && m.a === "kind" && PLAY[m.k]) { r.kind = m.k; return this.push(); }
+      if (!r.S && m.a === "start" && r.ps.length + r.bots >= KINDS[r.kind || "m"].min) {
         const names = ["سالم", "حمدان", "راشد", "مبارك", "خليفة", "سيف", "عبيد", "مطر", "ناصر", "سعيد"].filter(n => !r.ps.some(p => p.n === n));
         this.game(); this.g.deal([...r.ps.map(p => ({ n: p.n, away: !p.on })), ...names.slice(0, r.bots).map(n => ({ n, b: true }))]); return this.clock();
       }
@@ -80,7 +83,7 @@ export class Room extends DurableObject {
     const id = typeof m.k === "string" && /^[\w-]{16,64}$/.test(m.k) ? m.k : null, no = (e) => { this.send(ws, { t: "no", e }); this.ws.delete(ws); try { ws.close(4003); } catch {} };
     if (!id) return no("bad");
     let r = this.r;
-    if (!r) { if (!m.mk) return no("none"); r = this.r = { code: String(m.code || "").replace(/\D/g, "").slice(0, 5), ps: [], bots: 0, host: id, S: null }; }
+    if (!r) { if (!m.mk) return no("none"); r = this.r = { code: String(m.code || "").replace(/\D/g, "").slice(0, 5), ps: [], bots: 0, host: id, S: null, kind: PLAY[m.kind] ? m.kind : "m" }; }
     else if (m.mk && !r.ps.some(p => p.id === id)) return no("taken");
     let i = r.ps.findIndex(p => p.id === id);
     if (i < 0) {

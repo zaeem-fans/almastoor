@@ -1,15 +1,15 @@
 // محرك اللعبة: نفسه يشتغل في المتصفح (ضد البوتات) وعلى الخادم (غرف الأونلاين)
 export const LIMIT = 20, GOAL = 70;
 export const SLOW = { turn: 2400, draw: 3600, act: 4400, show: 4600 };
-const RK = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+export const RK = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
 export const red = c => c.s === 'h' || c.s === 'd' || c.s === 'R';
 export const joker = c => c.r === 'JK';
 export const val = c => c.r === 'A' ? 1 : c.r === '10' ? (red(c) ? 0 : 10) : 'JQK'.includes(c.r) ? 10 : +c.r;
 export const label = c => joker(c) ? (red(c) ? 'الجوكر الأحمر' : 'الجوكر الأسود') : `${c.r} ${red(c) ? 'أحمر' : 'أسود'}`;
-const rnd = n => Math.floor(Math.random() * n);
-const shuf = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const pack = () => [...'hdsc'].flatMap(s => RK.map(r => ({ r, s, k: [] })));
-const N = i => `§${i}§`;
+export const rnd = n => Math.floor(Math.random() * n);
+export const shuf = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+export const pack = () => [...'hdsc'].flatMap(s => RK.map(r => ({ r, s, k: [] })));
+export const N = i => `§${i}§`;
 
 export class Game {
   // sync: ينادى بعد كل تغيير. online: وقت محدد لحفظ الكروت

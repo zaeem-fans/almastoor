@@ -2,7 +2,7 @@
 import os,json,sys
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 rd=lambda f:open(f,encoding='utf8').read()
-t=rd('src/app.html').replace('<!--GAME-->','<script>\n{\n'+rd('server/engine.js').replace('export ','')+rd('src/client.js').replace('//VOICE\n',rd('src/voice.js'))+'}\n</script>')
+t=rd('src/app.html').replace('<!--GAME-->','<script>\n{\n'+rd('server/engine.js').replace('export ','')+rd('server/games.js').replace('export ','').replace('import { LIMIT, SLOW, RK, N, rnd, shuf, pack, label } from "./engine.js";\n','')+rd('src/client.js').replace('//VOICE\n',rd('src/voice.js')).replace('//GAMES\n',rd('src/games.js'))+'}\n</script>')
 if len(sys.argv)>1:open(sys.argv[1],'w',encoding='utf8').write(t)
 A='U+0600-06FF,U+0750-077F,U+0870-088E,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC'
 css=''
@@ -33,7 +33,7 @@ open('index.html','w',encoding='utf8').write(t)
 json.dump({"name":"المستور","short_name":"المستور","description":D,"lang":"ar","dir":"rtl","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#74102a","theme_color":"#74102a","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},open('manifest.webmanifest','w',encoding='utf8'),ensure_ascii=False,indent=1)
 files=['./','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png']+['fonts/'+x for x in sorted(os.listdir('fonts'))]
 open('sw.js','w').write("""/* Network first, so updates show at once; the saved copy is for playing offline. */
-const C='mastoor-9',F="""+json.dumps(files)+""";
+const C='mastoor-10',F="""+json.dumps(files)+""";
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
