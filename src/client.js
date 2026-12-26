@@ -29,7 +29,7 @@ const act=m=>{U={m:'',sel:-1,from:-1};if(G)G.act(0,m);else R?.send(m);if(V)rende
 
 /* ---------- الغرف ---------- */
 const WHY={none:'ما في غرفة بهالرقم. تأكد من الرقم',started:'اللعبة بدأت في هالغرفة. انتظرهم يخلصون',full:'الغرفة مليانة، أقصى شي 10 لاعبين',bad:'صار خطأ، جرّب مرة ثانية'};
-function room(code,mk){
+function room(code,mk,back){ // back: رجوع تلقائي لغرفة قديمة، إذا خلصت ما نطلع تنبيه
   let key=store.get('mst-key');if(!key){key=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');store.set('mst-key',key)}
   let ws,off=false,tries=0,ok=false,ping=0;
   const quit=e=>{off=true;clearInterval(ping);try{ws.close()}catch{}if(R===api){R=null;L=V=W=null;vstop();store.set('mst-room',null);note=e||'';page=e?(mk||page==='on'?'on':TABS.includes(page)?page:'join'):page;busy=false;render()}};
@@ -42,7 +42,7 @@ function room(code,mk){
       let m;try{m=JSON.parse(e.data)}catch{return}
       if(m.t==='v')return vsig(m);
       if(m.t==='n')return toast(m.x);
-      if(m.t==='no'){if(m.e==='taken'){off=true;clearInterval(ping);R=null;return create()}return quit(WHY[m.e]||WHY.bad)}
+      if(m.t==='no'){if(m.e==='taken'){off=true;clearInterval(ping);R=null;return create()}return quit(back&&!ok?'':WHY[m.e]||WHY.bad)}
       if('lgw'.includes(m.t)){
         ok=true;tries=0;busy=false;wantCode='';if(m.kind)setKind(m.kind);note='';store.set('mst-room',code);api.info=m;$('net').hidden=true;vsync(m);
         if(m.t==='l'){L=m;V=W=null;render()}else if(m.t==='w'){W=m;V=L=null;render()}else{L=W=null;update({...m.v,kind:m.kind||'m'})}
@@ -395,6 +395,6 @@ for(const g of['gesturestart','gesturechange'])document.addEventListener(g,e=>e.
 document.addEventListener('dblclick',e=>e.preventDefault());
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 if(wantCode)page='join';
-if(ONLINE&&lastRoom&&(!wantCode||wantCode===lastRoom))room(lastRoom);
+if(ONLINE&&lastRoom&&(!wantCode||wantCode===lastRoom))room(lastRoom,false,true);
 else if(!wantCode&&saved&&saved.phase!=='end'){local();G.S=saved;update({...G.view(0),kind});G.resume()}
 else render();
