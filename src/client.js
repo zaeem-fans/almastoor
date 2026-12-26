@@ -125,6 +125,7 @@ function render(){
   M.innerHTML=s==='home'?home():s==='lobby'?lobby():s==='end'?results():table();
   if(f&&s==='home')$(f)?.focus();
   if(s!==scr){scr=s;M.scrollTop=0}
+  $('bInst').hidden=!(s==='home'&&page==='home'&&ONLINE&&!APP);
   $('bQuit').textContent=s==='home'?'رجوع':'خروج';if(s==='home'){$('bQuit').hidden=page==='home';$('ttl').hidden=true}
 }
 const IC={ // أيقونتين الشاشة الأولى
@@ -145,7 +146,7 @@ function home(){
   return `<div class="home"><div class="hero"><div class="disc"></div><div class="fan" aria-hidden="true">${[{r:'10',s:'h'},{r:'K',s:'s'},{r:'JK',s:'R'},{}].map(c=>face(c)).join('')}</div></div>
   <h2>المستور</h2>${err}
   <div class="tiles">${ONLINE?`<button data-a="page" data-i="1">${IC.on}<b>أونلاين</b><small>غرفة مع ربعك</small></button>`:''}<button data-a="page" data-i="2">${IC.bot}<b>ضد البوتات</b><small>من 1 إلى 5</small></button></div>
-  <div class="more"><button data-a="video">فيديو القوانين</button>${ONLINE&&!APP?'<button class="go" data-a="install">ثبّت اللعبة</button>':''}</div></div>`;
+  <div class="more"><button data-a="video">فيديو القوانين</button></div></div>`;
 }
 /* ---------- التثبيت ---------- */
 const APP=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
@@ -253,7 +254,7 @@ const ui=(m,x={})=>{U={m,sel:-1,from:-1,...x};render()};
 const A={
   count(n){while(seats.length>n+1)seats.pop();while(seats.length<n+1)seats.push({n:BOTS.find(b=>!seats.some(s=>s.n===b))||'بوت',b:true});saveSeats();render()},
   start(){note='';local();V=null;G.deal(seats.map((s,i)=>({n:s.n.replace(/[§|]/g,'').trim()||(i?`بوت ${i}`:'أنت'),b:s.b})))},
-  page(i){page=i===1?'on':'bots';note='';render();M.scrollTop=0},install,
+  page(i){page=i===1?'on':'bots';note='';render();M.scrollTop=0},
   video(){$('film').showModal();const v=$('vid');if(!v.src)v.src=v.dataset.src;v.currentTime=0;v.play().catch(()=>{})},
   create(){if(named())create()},
   join(){const c=$('code').value.replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x)).replace(/\D/g,'');wantCode=c;if(!named())return;if(c.length!==5){note='رقم الغرفة 5 أرقام';return render()}room(c)},
@@ -278,7 +279,7 @@ $('bSnd').onclick=()=>{mute=!mute;store.set('mst-mute',mute);icon();snd('mine')}
 addEventListener('pointerdown',()=>{if(AC&&AC.state!=='running')AC.resume()});
 $('bRules').onclick=()=>{$('rules').showModal();$('rules').scrollTop=0};
 $('bBoard').onclick=()=>{$('bt').innerHTML=board();$('board').showModal()};
-$('bC2').onclick=()=>$('board').close();$('bClose').onclick=()=>$('rules').close();$('bVid').onclick=()=>{$('rules').close();A.video()};$('film').addEventListener('close',()=>$('vid').pause());$('bV2').onclick=()=>$('film').close();$('bI2').onclick=()=>$('inst').close();
+$('bC2').onclick=()=>$('board').close();$('bClose').onclick=()=>$('rules').close();$('bVid').onclick=()=>{$('rules').close();A.video()};$('film').addEventListener('close',()=>$('vid').pause());$('bV2').onclick=()=>$('film').close();$('bInst').onclick=install;$('bI2').onclick=()=>$('inst').close();
 $('sp').innerHTML=[[{r:'K',s:'s'},'ترميه وتسحب كرتين: تشوف الأول وتبدّله أو ترميه، وبعدها تسحب الثاني. إذا طلع واحد منهم J ما تقدر تستخدمه'],[{r:'Q',s:'h'},'تشوف كرت واحد من كروتك، أي كرت تختاره، حتى لو شفته من قبل'],[{r:'J',s:'s'},'تبدّل كرت من كروتك مع أي كرت عند أي لاعب، بدون ما تشوفه'],[{r:'JK',s:'R'},'تزيد أي لاعب كرت من التوزيعة'],[{r:'JK',s:'B'},'تعطي أي لاعب كرت من كروتك']].map(([c,x])=>`<div class="sp">${face(c)}<div>${x}</div></div>`).join('');
 $('vals').innerHTML=[[{r:'10',s:'h'},0],[{r:'10',s:'s'},10],[{r:'A',s:'s'},1],[{r:'J',s:'c'},10],[{r:'Q',s:'d'},10],[{r:'K',s:'s'},10]].map(([c,n])=>`<div>${face(c)}= ${n}</div>`).join('')+'<div>2 إلى 9 = رقمها</div>';
 
