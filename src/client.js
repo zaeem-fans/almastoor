@@ -201,13 +201,14 @@ function table(){
   for(let q=1;q<k;q++){const i=(v+q)%k,x=V.p[i],hit=tgt&&(ph!=='jt'||x.cards.length),t=hit?'button':'div',l=100-POS[k-1][q-1][0],p=POS[k-1][q-1][1];
     ops+=`<${t} class="op ${V.turn===i&&V.phase!=='peek'?'on':''} ${hit||(ph==='jt'&&U.from===i)?'tgt':''} ${x.away?'gone':''}" style="--p:${COL[i]};left:${l}%;top:${p}%" data-s="${i}" ${hit?`data-a="tgt" data-i="${i}"`:''}>${badge(i)}<strong>${pill(i)}</strong><span class="cs" style="--k:${Math.max(2,Math.ceil(x.cards.length/2))}">${x.cards.map(c=>face(c,{z:'h'+i,cls:c.pub?'pub':''})).join('')}</span></${t}>${mark(i,`left:${l}%;top:${p}%`)}`}
   const pick=ph==='jt'&&U.from>=0,a={peek:me.cards.filter(c=>c.r).length<2?'peek':'',drawn:'swap',jb:'sel',jo:'sel',burn:'burn',q:'look',take:'takeit'}[ph],list=pick?V.p[U.from].cards:me.cards,k2=Math.max(2,Math.ceil(list.length/2));
-  const hand=list.map((c,i)=>`<span>${face(pick?{...c,id:0}:c,{z:'h'+v,i,a:pick?'grab':a&&!(ph==='peek'&&c.r)?a:'',cls:(c.r?'':c.pub?'pub ':c.seen?'seen ':'')+(!pick&&U.sel===i?'sel':''),al:pick?`كرت ${i+1} عند ${esc(V.p[U.from].n)}`:`كرتك رقم ${i+1}`})}</span>`).join('');
+  const hand=list.map((c,i)=>{const sec=!pick&&c.r&&c.id!==V.show,shut=sec&&d&&seenQ===d.id;if(shut)c={id:c.id,seen:true};const hide=sec&&!shut;
+    return `<span>${face(pick?{...c,id:0}:c,{z:'h'+v,i,a:hide?'see':pick?'grab':a,cls:(hide?`seen sec ${H?.i===i?'held':''} `:c.r?'':c.pub?'pub ':c.seen?'seen ':'')+(!pick&&U.sel===i?'sel':''),al:pick?`كرت ${i+1} عند ${esc(V.p[U.from].n)}`:`كرتك رقم ${i+1}`})}</span>`}).join('');
   const shown=V.show&&V.p.flatMap(x=>x.cards).find(c=>c.id===V.show);
   const now=shown?face({...shown,id:0}):d?face(d,{z:'n'}):'';
   const kk=V.kk?(V.more?'الأول:':'الثاني:'):'سحبت';
   let [ev,todo]=V.ev.includes('|')?V.ev.split('|'):['',V.ev];
   const flat=V.ev.replace('|',' ');
-  if(ph==='peek'){ev=R?`معك ${LIMIT} ثانية`:'';todo=a?'اضغط كرتين عشان تشوفهم':'احفظهم زين!'}
+  if(ph==='peek'){ev='إذا شلت إصبعك يتغطى الكرت';todo=a?'اضغط مطوّل على كرتين':'احفظهم زين!'}
   if(ph==='wait'){ev='';todo='ننتظر الباقين يحفظون كروتهم'}
   if(ph==='turn'){ev=flat;todo=can.pick?`اسحب كرت، أو خذ ${V.top.r}`:'اسحب كرت'}
   if(ph==='second'){ev=flat;todo='اسحب الكرت الثاني'}
@@ -216,7 +217,7 @@ function table(){
   if(ph==='jb'){ev='طلع لك الجوكر الأسود';todo=U.sel<0?'اضغط كرت من كروتك تعطيه غيرك':'اضغط اللاعب اللي بتعطيه'}
   if(ph==='burn'){ev='إذا غلطت ينزاد عليك كرت ويروح دورك';todo=`اضغط الكرت اللي تظن إنه ${can.burn}`}
   if(ph==='take'){ev=`بتاخذ ${label(V.top)}`;todo='اضغط كرتك اللي بتبدّله فيه'}
-  if(ph==='q'){ev='كرت واحد بس، حتى لو شفته من قبل';todo='اضغط الكرت اللي تبي تشوفه'}
+  if(ph==='q'){ev='كرت واحد بس، حتى لو شفته من قبل';todo='اضغط مطوّل على كرت واحد'}
   if(ph==='jo'){ev='الخطوة 1 من 3';todo='اضغط الكرت اللي بتعطيه'}
   if(ph==='jt'){ev=`الخطوة ${pick?3:2} من 3`;todo=pick?`اضغط الكرت اللي بتاخذه من §${U.from}§`:'اضغط اللاعب اللي بتبدّل معه'}
   if(ph==='drawn'){
@@ -226,7 +227,7 @@ function table(){
     else if(can.look){ev='طلع لك Q';todo='تقدر تشوف كرت واحد من كروتك'}
     else if(can.jack){ev='طلع لك J';todo='تقدر تبدّل كرتك مع كرت أي لاعب'}
     else if(d.r==='J'){ev=V.kk?'J بعد K ما ينستخدم':'طلع لك J، بس ما في كروت تبدّل معها';todo=put}
-    else if(V.peek.length){ev='احفظه';todo='بعدها ارمِ الـQ أو بدّله'}
+    else if(V.peek.length){ev=seenQ===d.id?'حفظته؟':'إذا شلت إصبعك يتغطى';todo=seenQ===d.id?'ارمِ الـQ أو بدّله':'اضغط عليه مطوّل'}
     else{ev=`${kk} ${label(d)}، قيمته ${val(d)}`;todo=put}
   }
   const go=(x,t,c='')=>`<button class="${c}" data-a="${x}">${t}</button>`;
@@ -264,7 +265,26 @@ const saveSeats=()=>store.set('mst-seats',seats);
 const quit=()=>{if(R)return R.leave();G?.stop();G=V=L=null;store.set(KEYS[kind],null);render()};
 const named=()=>{const n=seats[0].n.trim();if(n&&n!=='أنت')return true;note='اكتب اسمك أول، عشان يعرفونك ربعك';render();$('n0').focus();$('n0').select();return false};
 const ui=(m,x={})=>{U={m,sel:-1,from:-1,...x};render()};
+/* ---------- الكروت السرية: ما تنكشف إلا والإصبع عليها، وتتغطى الشاشة إذا طلعت من اللعبة ---------- */
+let H=null,seenQ=0,heldAt=0;
+const unhold=()=>{if(!H)return;const h=H;H=null;heldAt=Date.now();
+  document.querySelectorAll('.held').forEach(e=>e.classList.remove('held'));
+  if(V?.drawn&&V.peek?.includes(h.i)&&heldAt-h.t>=400){seenQ=V.drawn.id;render()}};
+const hold=(b,id)=>{const a=b.dataset.a,i=+b.dataset.i;H={i,t:Date.now(),id};
+  if(a==='see')b.classList.add('held');else A[a](i)};
+M.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-a=see],[data-a=peek],[data-a=look]');if(!b||H||e.button)return;
+  try{M.setPointerCapture(e.pointerId)}catch{}
+  ['touchend','touchcancel'].forEach(t=>b.addEventListener(t,unhold));hold(b,e.pointerId)});
+['pointerup','pointercancel'].forEach(t=>addEventListener(t,e=>{if(H&&H.id===e.pointerId)unhold()}));
+M.addEventListener('keydown',e=>{const b=e.target.closest('[data-a=see]');if(b&&!H&&(e.key==='Enter'||e.key===' ')){e.preventDefault();hold(b,-1)}});
+addEventListener('keyup',()=>{if(H?.id===-1)unhold()});
+M.addEventListener('contextmenu',e=>{if(V)e.preventDefault()});
+const cover=on=>{if(on)unhold();$('veil').hidden=!(on&&V&&V.phase!=='end')};
+addEventListener('blur',()=>cover(true));addEventListener('pagehide',()=>cover(true));addEventListener('focus',()=>cover(false));
+document.addEventListener('visibilitychange',()=>cover(document.hidden));$('veil').addEventListener('click',()=>cover(false));
+addEventListener('keyup',e=>{if(e.key==='PrintScreen')cover(true)});
 const A={
+  see(){},
   count(n){while(seats.length>n+1)seats.pop();while(seats.length<n+1)seats.push({n:BOTS.find(b=>!seats.some(s=>s.n===b))||'بوت',b:true});saveSeats();render()},
   start(){note='';local();V=null;G.deal(seats.map((s,i)=>({n:s.n.replace(/[§|]/g,'').trim()||(i?`بوت ${i}`:'أنت'),b:s.b})))},
   game(){},kind(){},
@@ -285,7 +305,7 @@ const A={
   tgt(i){if(U.m==='jt')return ui('jt',{sel:U.sel,from:i});act(V.drawn.s==='R'?{a:'red',j:i}:{a:'black',i:U.sel,j:i})},
   grab(h){act({a:'jack',i:U.sel,j:U.from,h})}
 };
-M.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const k=b.dataset.k;
+M.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||(Date.now()-heldAt<350&&b.closest('.hand')))return;const k=b.dataset.k;
   if(b.dataset.a==='game'){setKind(k);page='home';note='';M.scrollTop=0;return render()}
   if(b.dataset.a==='kind')return R?.send({a:'kind',k});
   if(b.dataset.a==='rank')return act({a:'throw',ids:[...pickd],r:b.dataset.r});

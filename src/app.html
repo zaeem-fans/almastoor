@@ -39,8 +39,10 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;padding:4px max(16px
 .c b{position:absolute;top:5%;left:9%;font-size:calc(var(--w)*.34);line-height:1;font-weight:700}
 .c i{position:absolute;right:8%;bottom:4%;font:normal calc(var(--w)*.68)/1 "Segoe UI Symbol","Noto Sans Symbols2",Arial,sans-serif}
 .c svg{position:absolute;inset:16% 8% 6%;width:84%;height:78%}
-.c.back{background:var(--black);border:calc(var(--w)*.055) solid var(--card)}
-.c.back::before{content:"";position:absolute;inset:0;border-radius:4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 38 20 20 38 2 20z' fill='%23fff6ea'/%3E%3Cpath d='M20 9 31 20 20 31 9 20z' fill='%23d3122f'/%3E%3Cpath d='M20 15l5 5-5 5-5-5z' fill='%23ffc02e'/%3E%3C/svg%3E") center/50% auto}
+.c.sec{touch-action:none}.c.sec:not(.held)>*{visibility:hidden}[data-a=peek],[data-a=look]{touch-action:none}
+#veil{border-radius:0;box-shadow:none;position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-content:center;gap:8px;text-align:center;padding:24px;width:100%;color:inherit}#veil[hidden]{display:none}#veil b{font:400 34px/1.2 Lalezar,Tahoma,sans-serif}#veil small{font-size:16px;color:var(--soft)}
+.c.back,.c.sec:not(.held){background:var(--black);border:calc(var(--w)*.055) solid var(--card)}
+.c.back::before,.c.sec:not(.held)::before{content:"";position:absolute;inset:0;border-radius:4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 38 20 20 38 2 20z' fill='%23fff6ea'/%3E%3Cpath d='M20 9 31 20 20 31 9 20z' fill='%23d3122f'/%3E%3Cpath d='M20 15l5 5-5 5-5-5z' fill='%23ffc02e'/%3E%3C/svg%3E") center/50% auto}
 .c.seen::after{content:"";position:absolute;top:-6px;right:-6px;width:15px;height:15px;border-radius:50%;background:var(--gold);border:3px solid var(--bg)}
 .c.pub::after{content:"";position:absolute;top:-6px;right:-6px;width:15px;height:15px;border-radius:50%;background:#fff;border:4px solid var(--red)}
 .op .c.pub::after{width:11px;height:11px;border-width:3px;top:-5px;right:-5px}
@@ -186,6 +188,7 @@ dialog p{margin:8px 0}
 .vals div{display:flex;align-items:center;gap:8px;font-weight:700}.vals .c{--w:36px;box-shadow:0 0 0 1px #0003}
 </style>
 
+<button id="veil" hidden><b>ممنوع تصوير الشاشة</b><small>غطينا الكروت. اضغط هنا وارجع للعب</small></button>
 <div id="toast" role="status" hidden></div><div id="ears" hidden></div>
 <div id="net" role="status" hidden>انقطع الاتصال، نحاول نرجعك...</div>
 <dialog id="sure"><h2>تطلع من الغرفة؟</h2><p>البوت بيكمّل اللعب عنك.</p><button class="go" id="bYes">اطلع</button> <button id="bNo" style="color:var(--ink)">أكمل اللعب</button></dialog>
@@ -199,6 +202,7 @@ dialog p{margin:8px 0}
 <p><b>الدور:</b> يمشي بشكل دائري، ويبدأ من اللي على يمينك. الكرت اللي تسحبه ما يشوفه غيرك إلا إذا رميته.</p>
 <p><b>دورك:</b> اسحب كرت، وبعدها بدّله بواحد من كروتك أو ارمه. تسحب مرة وحدة (إلا إذا طلع لك K)، وينتقل الدور للي بعدك.</p>
 <p><b>أخذ الكرت:</b> إذا اللي قبلك بدّل كرت، تقدر تاخذ الكرت اللي طلع من يده بدل ما تسحب، وتبدّله بواحد من كروتك. الكرت المحروق ما ينأخذ.</p>
+<p><b>ممنوع التصوير:</b> ممنوع تصوير الشاشة وقت اللعب. كروتك ما تنكشف لك إلا وإصبعك ضاغط عليها، وإذا طلعت من اللعبة تتغطى الشاشة.</p>
 <p><b>أونلاين:</b> أنشئ غرفة وأرسل رقمها لربعك، من 2 إلى 10 لاعبين. إذا انقطع أحد يلعب البوت عنه لين يرجع.</p>
 <p><b>المايك:</b> في الأونلاين، اضغط «المايك» جنب اسمك وتكلم، والكل في الغرفة يسمعك. اللي يتكلم ينور إطاره بالأخضر. وإذا تبي تكتم أحد عندك، اضغط علامة المايك اللي عنده.</p>
 <p><b>الوقت:</b> لكل لاعب 20 ثانية في دوره. إذا خلص وقتك ينرمي الكرت المسحوب وينتقل الدور.</p>
