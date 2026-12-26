@@ -117,15 +117,16 @@ button:disabled{opacity:.5;cursor:default}
 .op.gone{opacity:.62}
 /* الطاولة الدائرية */
 .pl{display:inline-block;background:var(--p);color:#22040c;border-radius:8px;padding:0 9px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;white-space:nowrap}
-:root{--rest:320px}
-.ring{position:relative;width:100%;max-width:min(500px,calc((100dvh - var(--rest) - env(safe-area-inset-top) - env(safe-area-inset-bottom))/1.08));min-width:min(100%,220px);container-type:inline-size;aspect-ratio:1/1.08;margin:14px auto 14px}
+:root{--h:clamp(40px,min(17vw,7.3dvh),70px);--rest:calc(224px + var(--h)*2.84)}
+.ring{position:relative;width:100%;max-width:min(500px,calc((100dvh - var(--rest) - env(safe-area-inset-top) - env(safe-area-inset-bottom))/1.08));min-width:min(100%,196px);container-type:inline-size;aspect-ratio:1/1.08;margin:20px auto 14px}
 .felt{position:absolute;inset:7% 9% 5%;border-radius:50%;background:radial-gradient(closest-side,#5d0b20 0,var(--deep) 91%,var(--ink) 91.5%,var(--ink) 92.5%,transparent 93%),repeating-conic-gradient(var(--black) 0 6deg,var(--ink) 6deg 9deg,var(--red) 9deg 12deg,var(--ink) 12deg 15deg);box-shadow:0 8px 0 #0004}
-.op{position:absolute;translate:-50% -50%;width:26%;min-height:44px;background:var(--bg);border-radius:14px;padding:6px 3px;text-align:center;font-weight:400;box-shadow:0 0 0 2px #0005}
-.op strong{display:block;font-size:14px}
-/* الكروت فوق بعض في صف واحد، والتراكب يزيد مع العدد */
-.op .cs{display:flex;justify-content:center;margin-top:4px;direction:ltr}.op .cs .c+.c{margin-left:max(-3.6cqw,calc((22cqw - var(--n)*6.4cqw)/max(1,var(--n) - 1)))}
+.op{position:absolute;translate:-50% -50%;width:max(21%,60px);min-height:44px;background:var(--bg);border-radius:14px;padding:4px 2px 5px;text-align:center;font-weight:400;box-shadow:0 0 0 2px #0005}
+.op strong{display:block;font-size:14px}.op .pl{padding:0 6px;font-size:13px}
+@container (max-width:240px){.say small{display:none}}
+/* كل كرتين جنب بعض وتحتهم كرتين. الكرت الزايد يفتح عمود جديد */
+.op .cs{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;justify-content:center;gap:3px;margin-top:3px;--w2:min(5.3cqw,calc((20cqw - (var(--k) - 1)*3px)/var(--k)))}
 .heap{position:relative}.heap>span:not(.c){position:absolute;inset:0}
-.op .c{--w:6.4cqw;box-shadow:none}.op .c.back{border-width:2px}
+.op .c{--w:var(--w2);box-shadow:none}.op .c.back{border-width:2px}
 .op.on{box-shadow:0 0 0 4px var(--p)}
 .op.tgt{box-shadow:0 0 0 4px var(--gold)}
 .turn{display:block;background:var(--ink);color:#22040c;border-radius:8px;font-size:13px;line-height:1.35;font-weight:700;padding:2px 9px 3px;white-space:nowrap;width:max-content;margin:0 auto 3px;overflow:hidden;position:relative}
@@ -142,15 +143,14 @@ button:disabled{opacity:.5;cursor:default}
 .now .c{box-shadow:0 0 0 4px var(--p,var(--gold))}
 .way{position:absolute;width:24px;height:24px;translate:-50% -50%;fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .slot{border-radius:10px;border:2px dashed #ffffff55;background:none;box-shadow:none}
-.say{position:absolute;left:50%;top:77.5%;translate:-50% -50%;width:58%;text-align:center;text-wrap:balance}
+.say{position:absolute;left:50%;top:77.5%;translate:-50% -50%;width:53%;text-align:center;text-wrap:balance}
 .say small{display:block;font-size:13px;line-height:1.4;color:var(--soft);margin-bottom:3px}
 .say b{display:block;font-size:clamp(14px,4.7cqw,20px);line-height:1.35}
 .me{text-align:center}
-.hand{display:flex;justify-content:center;gap:10px;padding-top:4px}
-.hand .c{--w:clamp(50px,min(17.5vw,10.6dvh),84px)}
-.hand.many{gap:0}.hand.many>*+*{margin-inline-start:min(8px,calc((min(100vw,900px) - 48px - var(--n)*var(--h))/(var(--n) - 1)))}.hand{--h:clamp(50px,min(17.5vw,10.6dvh),84px)}.hand.many{--h:clamp(48px,min(16vw,10dvh),76px)}.hand.many .c{--w:var(--h)}
+.hand{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;justify-content:center;gap:6px 8px;padding-top:2px}.hand>span{display:block}
+.hand .c{--w:min(var(--h),calc((min(100vw,900px) - 40px)/var(--k) - 8px))}
 .hand>div{font-size:14px}.hand>div .c{margin:0 auto 8px}
-.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:48px;margin-top:20px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:48px;margin-top:12px}
 .acts button{flex:1;max-width:260px;background:var(--deep)}.acts .go{background:var(--gold)}
 /* التسليم والنتيجة */
 .res{background:var(--deep);border-radius:16px;padding:12px 14px;margin-bottom:10px}
@@ -575,7 +575,7 @@ function lobby(){
   <button class="go" data-a="begin" ${tot<2?'disabled':''}>${tot<2?'ننتظر لاعب ثاني':'ابدأ اللعب'}</button>`:`<p>ننتظر ${esc(l.hostName||'صاحب الغرفة')} يبدأ اللعب...</p>`}</div>`;
 }
 /* أماكن اللاعبين: أنت تحت، بعدك اللي على يمينك ثم فوق ثم اليسار */
-const POS=[,[[50,9]],[[18,20],[82,20]],[[13.5,28],[50,9],[86.5,28]],[[13.5,33],[29,9],[71,9],[86.5,33]],[[13.5,33],[18,10],[50,8],[82,10],[86.5,33]]];
+const POS=[,[[50,11]],[[16,22],[84,22]],[[11,30],[50,11],[89,30]],[[11,36],[29,11],[71,11],[89,36]],[[11,43],[16,14],[50,11],[84,14],[89,43]]];
 const badge=i=>{
   if(V.turn!==i||V.phase==='peek')return '';
   const w=i===V.me?(V.caller>=0?'دورك الأخير':'دورك'):V.drawn?(V.kk?(V.more?'سحب الأول':'سحب الثاني'):'سحب كرت'):'دوره';
@@ -591,9 +591,9 @@ function table(){
   const tgt=ph==='jr'||(ph==='jb'&&U.sel>=0)||(ph==='jt'&&U.from<0);
   let ops='';
   for(let q=1;q<k;q++){const i=(v+q)%k,x=V.p[i],hit=tgt&&(ph!=='jt'||x.cards.length),t=hit?'button':'div',l=100-POS[k-1][q-1][0],p=POS[k-1][q-1][1];
-    ops+=`<${t} class="op ${V.turn===i&&V.phase!=='peek'?'on':''} ${hit||(ph==='jt'&&U.from===i)?'tgt':''} ${x.away?'gone':''}" style="--p:${COL[i]};left:${l}%;top:${p}%" ${hit?`data-a="tgt" data-i="${i}"`:''}>${badge(i)}<strong>${pill(i)}</strong><span class="cs" style="--n:${x.cards.length}">${x.cards.map(c=>face(c,{z:'h'+i,cls:c.pub?'pub':''})).join('')}</span></${t}>`}
-  const pick=ph==='jt'&&U.from>=0,a={peek:me.cards.filter(c=>c.r).length<2?'peek':'',drawn:'swap',jb:'sel',jo:'sel',burn:'burn',q:'look',take:'takeit'}[ph],list=pick?V.p[U.from].cards:me.cards,many=list.length>4,mid=(list.length-1)/2;
-  const hand=list.map((c,i)=>`<span${many||pick?'':` style="rotate:${(mid-i)*4}deg;translate:0 ${(mid-i)**2*3}px"`}>${face(pick?{...c,id:0}:c,{z:'h'+v,i,a:pick?'grab':a&&!(ph==='peek'&&c.r)?a:'',cls:(c.r?'':c.pub?'pub ':c.seen?'seen ':'')+(!pick&&U.sel===i?'sel':''),al:pick?`كرت ${i+1} عند ${esc(V.p[U.from].n)}`:`كرتك رقم ${i+1}`})}</span>`).join('');
+    ops+=`<${t} class="op ${V.turn===i&&V.phase!=='peek'?'on':''} ${hit||(ph==='jt'&&U.from===i)?'tgt':''} ${x.away?'gone':''}" style="--p:${COL[i]};left:${l}%;top:${p}%" ${hit?`data-a="tgt" data-i="${i}"`:''}>${badge(i)}<strong>${pill(i)}</strong><span class="cs" style="--k:${Math.max(2,Math.ceil(x.cards.length/2))}">${x.cards.map(c=>face(c,{z:'h'+i,cls:c.pub?'pub':''})).join('')}</span></${t}>`}
+  const pick=ph==='jt'&&U.from>=0,a={peek:me.cards.filter(c=>c.r).length<2?'peek':'',drawn:'swap',jb:'sel',jo:'sel',burn:'burn',q:'look',take:'takeit'}[ph],list=pick?V.p[U.from].cards:me.cards,k2=Math.max(2,Math.ceil(list.length/2));
+  const hand=list.map((c,i)=>`<span>${face(pick?{...c,id:0}:c,{z:'h'+v,i,a:pick?'grab':a&&!(ph==='peek'&&c.r)?a:'',cls:(c.r?'':c.pub?'pub ':c.seen?'seen ':'')+(!pick&&U.sel===i?'sel':''),al:pick?`كرت ${i+1} عند ${esc(V.p[U.from].n)}`:`كرتك رقم ${i+1}`})}</span>`).join('');
   const shown=V.show&&V.p.flatMap(x=>x.cards).find(c=>c.id===V.show);
   const now=shown?face({...shown,id:0}):d?face(d,{z:'n'}):'';
   const kk=V.kk?(V.more?'الأول:':'الثاني:'):'سحبت';
@@ -630,7 +630,7 @@ function table(){
   <div class="pile">${ph==='turn'||ph==='second'?`<button class="c back stack pick" id="deck" data-a="${ph==='turn'?'draw':'second'}" aria-label="اسحب كرت"></button>`:'<span class="c back stack" id="deck"></span>'}</div>
   <div class="pile heap">${(V.under||[]).map(c=>`<span style="rotate:${(c.id*37)%49-24}deg;translate:${(c.id*13)%17-8}px ${(c.id*7)%15-7}px">${face(c,{z:'d'})}</span>`).join('')}${V.top?face(V.top,{z:'d',a:ph==='turn'&&can.pick?'pickup':''}):'<span class="c slot"></span>'}</div></div>${ops}
   <div class="say" aria-live="polite">${ev?`<small>${rich(ev)}</small>`:''}<b>${rich(todo)}</b></div></div>
-  <section class="me"><div class="mine">${ph==='turn'&&can.call?'<button class="fin" data-a="call">إنهاء الجولة</button>':''}<div>${badge(v)}${pill(v)}</div></div><div class="hand ${many?'many':''}" style="--n:${list.length}">${hand||'ما عندك كروت، مجموعك 0'}</div>
+  <section class="me"><div class="mine">${ph==='turn'&&can.call?'<button class="fin" data-a="call">إنهاء الجولة</button>':''}<div>${badge(v)}${pill(v)}</div></div><div class="hand" style="--k:${k2}">${hand||'ما عندك كروت، مجموعك 0'}</div>
   <div class="acts">${acts}</div></section>`;
 }
 function board(){
