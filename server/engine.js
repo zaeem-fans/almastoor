@@ -13,12 +13,9 @@ const N = i => `§${i}§`;
 
 export class Game {
   // sync: ينادى بعد كل تغيير. online: وقت محدد لحفظ الكروت
-  constructor({ sync, online, say }) { this.sync = sync; this.say = say; this.online = online; this.S = null; this.T = 0; }
+  constructor({ sync, online }) { this.sync = sync; this.online = online; this.S = null; this.T = 0; }
   get cur() { return this.S.p[this.S.turn]; }
   stop() { clearTimeout(this.T); }
-  // تعليقات البوتات: i اللاعب، k رقم التعليق، r الاحتمال
-  quip(i, k, r) { if (this.S.p[i].b && Math.random() < r) this.say?.(i, k); }
-  crowd(k, r) { const b = this.all().filter(i => i !== this.S.turn && this.S.p[i].b); if (b.length) this.quip(b[rnd(b.length)], k, r); }
   resume() { const n = this.S?.next; if (n) this.later(n.f, n.ms); }
   later(f, ms) { this.stop(); this.S.next = { f, ms }; this.T = setTimeout(() => { this.S.next = null; this[f](); }, ms); }
   newId() { return ++this.S.ids; } // المعرّف ما يدل على الكرت
@@ -81,22 +78,22 @@ export class Game {
 
   /* ---------- الحركات ---------- */
   swap(i) { const S = this.S, c = S.drawn, o = this.cur.cards[i]; c.k = [S.turn]; this.cur.cards[i] = c; this.toss(o); S.pick = o.id; S.ev = `${N(S.turn)} بدّل كرت، وطلع من يده ${label(o)}`; this.end(); }
-  drop(late) { const S = this.S, c = S.drawn; if (late) this.crowd(4, .7); this.toss(c); S.ev = late ? `خلص وقت ${N(S.turn)}!|انرمى ${label(c)}` : `${N(S.turn)} رمى ${label(c)}`; this.end(); }
+  drop(late) { const S = this.S, c = S.drawn; this.toss(c); S.ev = late ? `خلص وقت ${N(S.turn)}!|انرمى ${label(c)}` : `${N(S.turn)} رمى ${label(c)}`; this.end(); }
   pickup(i) { const S = this.S, c = S.disc.pop(), o = this.cur.cards[i]; c.k = this.all(); this.cur.cards[i] = c; this.toss(o); S.pick = o.id; S.ev = `${N(S.turn)} أخذ ${label(c)} من الميدان، وطلع من يده ${label(o)}`; this.end(); }
   burn(i) {
     const S = this.S, c = this.cur.cards[i], was = S.fresh; S.pick = 0;
-    if (c.r === was) { S.fresh = null; this.cur.cards.splice(i, 1); S.disc.push(c); S.ev = `${N(S.turn)} حرق ${label(c)}! باقي عنده ${this.cur.cards.length}`; this.quip(S.turn, 2, .7); this.crowd(3, .2); return this.end(); }
+    if (c.r === was) { S.fresh = null; this.cur.cards.splice(i, 1); S.disc.push(c); S.ev = `${N(S.turn)} حرق ${label(c)}! باقي عنده ${this.cur.cards.length}`; return this.end(); }
     // غلط: الرقم يظل في الميدان، واللي بعده يقدر يحرقه
-    c.k = this.all(); S.show = c.id; S.phase = 'show'; S.ev = `${N(S.turn)} رمى بالغلط!|هذا ${label(c)} مو ${was}`; this.later('penalty', SLOW.show); this.sync(); this.crowd(0, .6); this.quip(S.turn, Math.random() < .5 ? 1 : 5, .4);
+    c.k = this.all(); S.show = c.id; S.phase = 'show'; S.ev = `${N(S.turn)} رمى بالغلط!|هذا ${label(c)} مو ${was}`; this.later('penalty', SLOW.show); this.sync();
   }
   penalty() { const S = this.S, c = this.take(true); S.show = 0; c.k = []; this.cur.cards.push(c); S.ev = `انزاد على ${N(S.turn)} كرت|وانتقل الدور للي بعده`; this.end(); }
-  jack(i, j, h) { const S = this.S, A = this.cur.cards, B = S.p[j].cards; [A[i], B[h]] = [B[h], A[i]]; this.toss(S.drawn); S.ev = `${N(S.turn)} بدّل كرته مع كرت من ${N(j)}`; this.quip(j, 7, .5); this.end(); }
-  red(j) { const S = this.S, c = this.take(true); c.k = []; S.p[j].cards.push(c); this.toss(S.drawn); S.ev = `جوكر أحمر! ${N(S.turn)} زاد ${N(j)} كرت من التوزيعة`; this.quip(S.turn, 9, .6); this.quip(j, 5, .4); this.end(); }
-  black(i, j) { const S = this.S, c = this.cur.cards.splice(i, 1)[0]; S.p[j].cards.push(c); this.toss(S.drawn); S.ev = `جوكر أسود! ${N(S.turn)} عطى ${N(j)} كرت من كروته`; this.quip(S.turn, 9, .6); this.quip(j, 6, .4); this.end(); }
+  jack(i, j, h) { const S = this.S, A = this.cur.cards, B = S.p[j].cards; [A[i], B[h]] = [B[h], A[i]]; this.toss(S.drawn); S.ev = `${N(S.turn)} بدّل كرته مع كرت من ${N(j)}`; this.end(); }
+  red(j) { const S = this.S, c = this.take(true); c.k = []; S.p[j].cards.push(c); this.toss(S.drawn); S.ev = `جوكر أحمر! ${N(S.turn)} زاد ${N(j)} كرت من التوزيعة`; this.end(); }
+  black(i, j) { const S = this.S, c = this.cur.cards.splice(i, 1)[0]; S.p[j].cards.push(c); this.toss(S.drawn); S.ev = `جوكر أسود! ${N(S.turn)} عطى ${N(j)} كرت من كروته`; this.end(); }
   two() { const S = this.S; S.kk = S.more = true; this.toss(S.drawn); S.drawn = this.take(); S.ev = `${N(S.turn)} طلع له K، وبيسحب كرتين`; this.sync(); }
   second() { const S = this.S; S.left = LIMIT; S.drawn = this.take(); S.phase = 'drawn'; this.sync(); }
   // يعلن الإنهاء ويكمل دوره عادي، والجولة تنتهي عند اللاعب اللي قبله
-  call() { const S = this.S; S.caller = S.turn; S.ev = `${N(S.turn)} أنهى الجولة!|يلعب دوره، والباقين لهم دور أخير`; if (S.auto) this.later('bot', SLOW.act); this.sync(); this.quip(S.turn, 8, .7); this.crowd(10, .5); }
+  call() { const S = this.S; S.caller = S.turn; S.ev = `${N(S.turn)} أنهى الجولة!|يلعب دوره، والباقين لهم دور أخير`; if (S.auto) this.later('bot', SLOW.act); this.sync(); }
   canCall() { const S = this.S; return S.caller < 0 && S.count >= S.p.length * 3; }
   canPick() { const S = this.S; return !!S.pick && S.disc.at(-1)?.id === S.pick && this.cur.cards.length > 0; }
   canBurn() { return !!this.S.fresh && this.cur.cards.length > 0; }

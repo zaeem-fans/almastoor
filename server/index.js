@@ -11,8 +11,7 @@ export class Room extends DurableObject {
       if (this.r) { this.r.ps.forEach(p => p.on = false); if (this.r.S) { this.game(); this.g.S = this.r.S; this.g.S.p.forEach((x, i) => { if (this.r.ps[i]) x.away = true; }); } }
     });
   }
-  game() { this.g = new Game({ online: true, sync: () => { this.r.S = this.g.S; this.push(); }, say: (p, i) => this.said(p, i) }); }
-  said(p, i) { for (const [ws, c] of this.ws) if (c.id) this.send(ws, { t: "s", p, i }); }
+  game() { this.g = new Game({ online: true, sync: () => { this.r.S = this.g.S; this.push(); } }); }
   async fetch() {
     const [client, ws] = Object.values(new WebSocketPair()); ws.accept();
     const bye = () => { const id = this.ws.get(ws)?.id; if (!this.ws.delete(ws) || !id) return; this.off(id); };
@@ -66,10 +65,6 @@ export class Room extends DurableObject {
       }
       if (r.S && m.a === "next") return this.g.next();
       if (r.S?.phase === "end" && m.a === "lobby") return this.toLobby();
-    }
-    if (r.S && m.a === "say") { // تعليق: واحد كل 3 ثواني لكل لاعب
-      if (!Number.isInteger(m.i) || m.i < 0 || m.i > 10 || c.at - (c.said || 0) < 2900) return;
-      c.said = c.at; return this.said(i, m.i);
     }
     if (r.S) this.g.act(i, m);
   }
