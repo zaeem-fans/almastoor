@@ -88,7 +88,7 @@ function update(v){
   const deck=$('deck')?.getBoundingClientRect();
   render();
   if(!o||!old.size||o.round!==v.round||o.hist.length!==v.hist.length||v.phase==='end')return v.phase==='end'||v.phase==='peek'?0:turnSound(o,v);
-  let drew=false;const had=new Set([...o.p.flatMap(x=>x.cards),o.top||{},o.drawn||{}].map(c=>c.id));
+  let drew=false;const had=new Set([...o.p.flatMap(x=>x.cards),...(o.under||[]),o.top||{},o.drawn||{}].map(c=>c.id));
   document.querySelectorAll('[data-c]').forEach(e=>{const was=old.get(e.dataset.c);
     if(was){if(was[0]!==e.dataset.z)fly(was[1],e)}else if(!had.has(+e.dataset.c)){if(e.dataset.z!=='d')drew=true;fly(deck,e)}});
   if(drew)snd('draw');
@@ -186,7 +186,7 @@ function table(){
   const tgt=ph==='jr'||(ph==='jb'&&U.sel>=0)||(ph==='jt'&&U.from<0);
   let ops='';
   for(let q=1;q<k;q++){const i=(v+q)%k,x=V.p[i],hit=tgt&&(ph!=='jt'||x.cards.length),t=hit?'button':'div',l=100-POS[k-1][q-1][0],p=POS[k-1][q-1][1];
-    ops+=`<${t} class="op ${V.turn===i&&V.phase!=='peek'?'on':''} ${hit||(ph==='jt'&&U.from===i)?'tgt':''} ${x.away?'gone':''}" style="--p:${COL[i]};left:${l}%;top:${p}%" ${hit?`data-a="tgt" data-i="${i}"`:''}>${badge(i)}<strong>${pill(i)}</strong><span class="cs">${x.cards.map(c=>face(c,{z:'h'+i,cls:c.pub?'pub':''})).join('')}</span></${t}>`}
+    ops+=`<${t} class="op ${V.turn===i&&V.phase!=='peek'?'on':''} ${hit||(ph==='jt'&&U.from===i)?'tgt':''} ${x.away?'gone':''}" style="--p:${COL[i]};left:${l}%;top:${p}%" ${hit?`data-a="tgt" data-i="${i}"`:''}>${badge(i)}<strong>${pill(i)}</strong><span class="cs" style="--n:${x.cards.length}">${x.cards.map(c=>face(c,{z:'h'+i,cls:c.pub?'pub':''})).join('')}</span></${t}>`}
   const pick=ph==='jt'&&U.from>=0,a={peek:me.cards.filter(c=>c.r).length<2?'peek':'',drawn:'swap',jb:'sel',jo:'sel',burn:'burn',q:'look',take:'takeit'}[ph],list=pick?V.p[U.from].cards:me.cards,many=list.length>4,mid=(list.length-1)/2;
   const hand=list.map((c,i)=>`<span${many||pick?'':` style="rotate:${(mid-i)*4}deg;translate:0 ${(mid-i)**2*3}px"`}>${face(pick?{...c,id:0}:c,{z:'h'+v,i,a:pick?'grab':a&&!(ph==='peek'&&c.r)?a:'',cls:(c.r?'':c.pub?'pub ':c.seen?'seen ':'')+(!pick&&U.sel===i?'sel':''),al:pick?`كرت ${i+1} عند ${esc(V.p[U.from].n)}`:`كرتك رقم ${i+1}`})}</span>`).join('');
   const shown=V.show&&V.p.flatMap(x=>x.cards).find(c=>c.id===V.show);
@@ -217,15 +217,15 @@ function table(){
     else{ev=`${kk} ${label(d)}، قيمته ${val(d)}`;todo=put}
   }
   const go=(x,t,c='')=>`<button class="${c}" data-a="${x}">${t}</button>`;
-  const acts=ph==='peek'&&!a?go('memo','حفظتهم','go'):ph==='turn'?go('draw','اسحب','go')+(can.pick?go('pickup','خذ '+V.top.r):'')+(can.burn?go('tryburn','احرق '+can.burn):'')+(can.call?go('call','إنهاء الجولة','fin'):'')
+  const acts=ph==='peek'&&!a?go('memo','حفظتهم','go'):ph==='turn'?go('draw','اسحب','go')+(can.pick?go('pickup','خذ '+V.top.r):'')+(can.burn?go('tryburn','احرق '+can.burn):'')
     :ph==='second'?go('second','اسحب الثاني','go'):['burn','jo','jt','q','take'].includes(ph)?go('back','رجوع')
     :ph==='drawn'?(can.k?go('two','اسحب كرتين','go'):'')+(can.look?go('queen','شوف كرت','go'):'')+(can.jack?go('usej','بدّل مع لاعب','go'):'')+go('drop','ارمه'):'';
   return `<div class="ring"><div class="felt"></div>${[[19.5,67,58],[80.5,67,-58]].map(([l,p,r])=>`<svg class="way" viewBox="0 0 24 24" style="left:${l}%;top:${p}%;rotate:${r}deg" aria-hidden="true"><path d="M8 5l8 7-8 7"/></svg>`).join('')}
   <div class="mid"><div class="now" style="--p:${mine?'var(--gold)':COL[V.turn]}">${now}</div>
   <div class="pile">${ph==='turn'||ph==='second'?`<button class="c back stack pick" id="deck" data-a="${ph==='turn'?'draw':'second'}" aria-label="اسحب كرت"></button>`:'<span class="c back stack" id="deck"></span>'}</div>
-  <div class="pile">${V.top?face(V.top,{z:'d',a:ph==='turn'&&can.pick?'pickup':''}):'<span class="c slot"></span>'}</div></div>${ops}
+  <div class="pile heap">${(V.under||[]).map(c=>`<span style="rotate:${(c.id*37)%49-24}deg;translate:${(c.id*13)%17-8}px ${(c.id*7)%15-7}px">${face(c,{z:'d'})}</span>`).join('')}${V.top?face(V.top,{z:'d',a:ph==='turn'&&can.pick?'pickup':''}):'<span class="c slot"></span>'}</div></div>${ops}
   <div class="say" aria-live="polite">${ev?`<small>${rich(ev)}</small>`:''}<b>${rich(todo)}</b></div></div>
-  <section class="me"><div class="mine">${badge(v)}${pill(v)}</div><div class="hand ${many?'many':''}">${hand||'ما عندك كروت، مجموعك 0'}</div>
+  <section class="me"><div class="mine">${ph==='turn'&&can.call?'<button class="fin" data-a="call">إنهاء الجولة</button>':''}<div>${badge(v)}${pill(v)}</div></div><div class="hand ${many?'many':''}" style="--n:${list.length}">${hand||'ما عندك كروت، مجموعك 0'}</div>
   <div class="acts">${acts}</div></section>`;
 }
 function board(){

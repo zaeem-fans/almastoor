@@ -1,5 +1,5 @@
 // محرك اللعبة: نفسه يشتغل في المتصفح (ضد البوتات) وعلى الخادم (غرف الأونلاين)
-export const LIMIT = 20, GOAL = 100;
+export const LIMIT = 20, GOAL = 70;
 export const SLOW = { turn: 2400, draw: 3600, act: 4400, show: 4600 };
 const RK = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
 export const red = c => c.s === 'h' || c.s === 'd' || c.s === 'R';
@@ -89,7 +89,8 @@ export class Game {
   black(i, j) { const S = this.S, c = this.cur.cards.splice(i, 1)[0]; S.p[j].cards.push(c); this.toss(S.drawn); S.ev = `جوكر أسود! ${N(S.turn)} عطى ${N(j)} كرت من كروته`; this.end(); }
   two() { const S = this.S; S.kk = S.more = true; this.toss(S.drawn); S.drawn = this.take(); S.ev = `${N(S.turn)} طلع له K، وبيسحب كرتين`; this.sync(); }
   second() { const S = this.S; S.left = LIMIT; S.drawn = this.take(); S.phase = 'drawn'; this.sync(); }
-  call() { const S = this.S; S.fresh = null; S.pick = 0; S.caller = S.turn; S.ev = `${N(S.turn)} أنهى الجولة!|باقي لكل لاعب دور أخير`; this.end(); }
+  // يعلن الإنهاء ويكمل دوره عادي، والجولة تنتهي عند اللاعب اللي قبله
+  call() { const S = this.S; S.caller = S.turn; S.ev = `${N(S.turn)} أنهى الجولة!|يلعب دوره، والباقين لهم دور أخير`; if (S.auto) this.later('bot', SLOW.act); this.sync(); }
   canCall() { const S = this.S; return S.caller < 0 && S.count >= S.p.length * 3; }
   canPick() { const S = this.S; return !!S.pick && S.disc.at(-1)?.id === S.pick && this.cur.cards.length > 0; }
   canBurn() { return !!this.S.fresh && this.cur.cards.length > 0; }
@@ -189,7 +190,7 @@ export class Game {
         n: x.n, b: x.b, away: x.away, ok: x.ok, tot: x.tot, ...(end ? { sum: x.sum, raw: x.raw } : {}),
         cards: x.cards.map((c, h) => ({ ...(end || c.id === S.show || (i === seat && x.peek.includes(h)) ? up(c) : { id: c.id }), pub: S.p.every((_, j) => c.k.includes(j)), seen: i === seat && c.k.includes(seat) }))
       })),
-      top: S.disc.length ? up(S.disc.at(-1)) : null, show: S.show, peek: S.p[seat].peek,
+      top: S.disc.length ? up(S.disc.at(-1)) : null, under: S.disc.slice(-5, -1).map(up), show: S.show, peek: S.p[seat].peek,
       drawn: S.drawn ? (mine ? up(S.drawn) : { id: S.drawn.id }) : null,
       can: mine ? { pick: S.phase === 'turn' && this.canPick(), burn: S.phase === 'turn' && this.canBurn() ? S.fresh : null, call: S.phase === 'turn' && this.canCall(), k: this.canK(), look: this.canLook(), jack: this.canJack() } : {}
     };
