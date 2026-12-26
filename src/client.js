@@ -26,7 +26,7 @@ const WHY={none:'ما في غرفة بهالرقم. تأكد من الرقم',st
 function room(code,mk){
   let key=store.get('mst-key');if(!key){key=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');store.set('mst-key',key)}
   let ws,off=false,tries=0,ok=false,ping=0;
-  const quit=e=>{off=true;clearInterval(ping);try{ws.close()}catch{}if(R===api){R=null;L=V=null;store.set('mst-room',null);note=e||'';page=e?'on':page;busy=false;render()}};
+  const quit=e=>{off=true;clearInterval(ping);try{ws.close()}catch{}if(R===api){R=null;L=V=null;vstop();store.set('mst-room',null);note=e||'';page=e?'on':page;busy=false;render()}};
   const open=()=>{
     if(off)return;
     const w=ws=new WebSocket(`${SERVERS[srv%SERVERS.length]}/ws/${code}`);
@@ -34,9 +34,10 @@ function room(code,mk){
     w.onopen=()=>{clearTimeout(slow);w.send(JSON.stringify({a:'join',k:key,n:seats[0].n,code,mk:mk&&!ok}))};
     w.onmessage=e=>{
       let m;try{m=JSON.parse(e.data)}catch{return}
+      if(m.t==='v')return vsig(m);
       if(m.t==='no'){if(m.e==='taken'){off=true;clearInterval(ping);R=null;return create()}return quit(WHY[m.e]||WHY.bad)}
       if(m.t==='l'||m.t==='g'){
-        ok=true;tries=0;busy=false;note='';store.set('mst-room',code);api.info=m;$('net').hidden=true;
+        ok=true;tries=0;busy=false;note='';store.set('mst-room',code);api.info=m;$('net').hidden=true;vsync(m);
         if(m.t==='l'){L=m;V=null;render()}else{L=null;update(m.v)}
       }
     };
@@ -57,6 +58,7 @@ const create=()=>room(String(10000+crypto.getRandomValues(new Uint32Array(1))[0]
 addEventListener('visibilitychange',()=>{if(!document.hidden)R?.wake()});
 addEventListener('online',()=>R?.wake());
 
+//VOICE
 /* ---------- الصوت ---------- */
 let mute=store.get('mst-mute')===true,AC=null;
 function snd(k){
@@ -121,8 +123,9 @@ function render(){
   const s=V?(V.phase==='end'?'end':'game'):L?'lobby':'home';document.body.className='s-'+s;if(s!=='home')page=R?'on':'bots';
   $('bQuit').hidden=s==='home';$('ttl').hidden=s==='home';$('bBoard').hidden=s!=='game';
   if(!R)$('net').hidden=true;
-  const f=document.activeElement?.id;
+  const f=document.activeElement?.id,tk=[...document.querySelectorAll('.talking')].map(e=>e.dataset.s);
   M.innerHTML=s==='home'?home():s==='lobby'?lobby():s==='end'?results():table();
+  if(R){marks();tk.forEach(i=>document.querySelector(`#m [data-s="${i}"]`)?.classList.add('talking'))}
   if(f&&s==='home')$(f)?.focus();
   if(s!==scr){scr=s;M.scrollTop=0}
   $('bInst').hidden=!(s==='home'&&page==='home'&&ONLINE&&!APP);
@@ -165,7 +168,8 @@ function lobby(){
   const l=L,tot=l.ps.length+l.bots;
   return `<div class="lob"><p>رقم الغرفة</p><div class="code">${esc(l.code)}</div>
   <button class="go" data-a="share">أرسل الدعوة</button>
-  <h3>اللاعبين (${tot} من 10)</h3><ul class="${tot>4?'two':''}">${l.ps.map((p,i)=>`<li><span class="pl" style="--p:${COL[i]}">${esc(p.n)}</span><small>${p.host?'صاحب الغرفة':''}${p.on?'':' غايب'}${i===l.me?' (أنت)':''}</small></li>`).join('')}${Array.from({length:l.bots},(_,i)=>`<li><span class="pl" style="--p:${COL[l.ps.length+i]}">بوت</span></li>`).join('')}</ul>
+  ${micBtn('wide-b')}
+  <h3>اللاعبين (${tot} من 10)</h3><ul class="${tot>4?'two':''}">${l.ps.map((p,i)=>`<li data-s="${i}"><span class="pl" style="--p:${COL[i]}">${esc(p.n)}</span><small>${p.host?'صاحب الغرفة':''}${p.on?'':' غايب'}${i===l.me?' (أنت)':''}</small>${i===l.me?'':mark(i)}</li>`).join('')}${Array.from({length:l.bots},(_,i)=>`<li><span class="pl" style="--p:${COL[l.ps.length+i]}">بوت</span></li>`).join('')}</ul>
   ${l.host?`<div class="step"><span>عدد البوتات</span><button data-a="bots" data-i="${l.bots-1}" ${l.bots<1?'disabled':''} aria-label="انقص بوت">−</button><b>${l.bots}</b><button data-a="bots" data-i="${l.bots+1}" ${tot>9?'disabled':''} aria-label="زيد بوت">+</button></div>
   <button class="go" data-a="begin" ${tot<2?'disabled':''}>${tot<2?'ننتظر لاعب ثاني':'ابدأ اللعب'}</button>`:`<p>ننتظر ${esc(l.hostName||'صاحب الغرفة')} يبدأ اللعب...</p>`}</div>`;
 }
@@ -186,7 +190,7 @@ function table(){
   const tgt=ph==='jr'||(ph==='jb'&&U.sel>=0)||(ph==='jt'&&U.from<0);
   let ops='';
   for(let q=1;q<k;q++){const i=(v+q)%k,x=V.p[i],hit=tgt&&(ph!=='jt'||x.cards.length),t=hit?'button':'div',l=100-POS[k-1][q-1][0],p=POS[k-1][q-1][1];
-    ops+=`<${t} class="op ${V.turn===i&&V.phase!=='peek'?'on':''} ${hit||(ph==='jt'&&U.from===i)?'tgt':''} ${x.away?'gone':''}" style="--p:${COL[i]};left:${l}%;top:${p}%" ${hit?`data-a="tgt" data-i="${i}"`:''}>${badge(i)}<strong>${pill(i)}</strong><span class="cs" style="--k:${Math.max(2,Math.ceil(x.cards.length/2))}">${x.cards.map(c=>face(c,{z:'h'+i,cls:c.pub?'pub':''})).join('')}</span></${t}>`}
+    ops+=`<${t} class="op ${V.turn===i&&V.phase!=='peek'?'on':''} ${hit||(ph==='jt'&&U.from===i)?'tgt':''} ${x.away?'gone':''}" style="--p:${COL[i]};left:${l}%;top:${p}%" data-s="${i}" ${hit?`data-a="tgt" data-i="${i}"`:''}>${badge(i)}<strong>${pill(i)}</strong><span class="cs" style="--k:${Math.max(2,Math.ceil(x.cards.length/2))}">${x.cards.map(c=>face(c,{z:'h'+i,cls:c.pub?'pub':''})).join('')}</span></${t}>${mark(i,`left:${l}%;top:${p}%`)}`}
   const pick=ph==='jt'&&U.from>=0,a={peek:me.cards.filter(c=>c.r).length<2?'peek':'',drawn:'swap',jb:'sel',jo:'sel',burn:'burn',q:'look',take:'takeit'}[ph],list=pick?V.p[U.from].cards:me.cards,k2=Math.max(2,Math.ceil(list.length/2));
   const hand=list.map((c,i)=>`<span>${face(pick?{...c,id:0}:c,{z:'h'+v,i,a:pick?'grab':a&&!(ph==='peek'&&c.r)?a:'',cls:(c.r?'':c.pub?'pub ':c.seen?'seen ':'')+(!pick&&U.sel===i?'sel':''),al:pick?`كرت ${i+1} عند ${esc(V.p[U.from].n)}`:`كرتك رقم ${i+1}`})}</span>`).join('');
   const shown=V.show&&V.p.flatMap(x=>x.cards).find(c=>c.id===V.show);
@@ -225,7 +229,7 @@ function table(){
   <div class="pile">${ph==='turn'||ph==='second'?`<button class="c back stack pick" id="deck" data-a="${ph==='turn'?'draw':'second'}" aria-label="اسحب كرت"></button>`:'<span class="c back stack" id="deck"></span>'}</div>
   <div class="pile heap">${(V.under||[]).map(c=>`<span style="rotate:${(c.id*37)%49-24}deg;translate:${(c.id*13)%17-8}px ${(c.id*7)%15-7}px">${face(c,{z:'d'})}</span>`).join('')}${V.top?face(V.top,{z:'d',a:ph==='turn'&&can.pick?'pickup':''}):'<span class="c slot"></span>'}</div></div>${ops}
   <div class="say" aria-live="polite">${ev?`<small>${rich(ev)}</small>`:''}<b>${rich(todo)}</b></div></div>
-  <section class="me"><div class="mine">${ph==='turn'&&can.call?'<button class="fin" data-a="call">إنهاء الجولة</button>':''}<div>${badge(v)}${pill(v)}</div></div><div class="hand" style="--k:${k2}">${hand||'ما عندك كروت، مجموعك 0'}</div>
+  <section class="me"><div class="mine">${ph==='turn'&&can.call?'<button class="fin" data-a="call">إنهاء الجولة</button>':''}<div data-s="${v}">${badge(v)}${pill(v)}</div>${micBtn()}</div><div class="hand" style="--k:${k2}">${hand||'ما عندك كروت، مجموعك 0'}</div>
   <div class="acts">${acts}</div></section>`;
 }
 function board(){
@@ -241,7 +245,7 @@ function results(){
   const w=o.filter(x=>x.sum===o[0].sum),mt=Math.min(...V.p.map(x=>x.tot)),out=V.p.filter(x=>x.tot>=GOAL),boss=G||R?.info?.host;
   return `<h2 class="fin-t">${V.over?names(V.p.filter(x=>x.tot===mt),' فاز بالقيم!'):names(w,` فاز بالجولة ${V.round}`)}</h2>
   <p class="fin-s">${V.over?`انتهى القيم، لأن ${out.map(x=>pill(ix(x))).join(' و')} وصل ${GOAL}`:`القيم ينتهي إذا وصل أي لاعب ${GOAL}`}</p>
-  <div class="paper">${board()}</div>
+  <div class="paper">${board()}</div>${micBtn('wide-b')}
   <div class="acts" style="margin:0 0 20px">${boss?`<button class="go" data-a="next">${V.over?'قيم جديد':'الجولة التالية'}</button><button data-a="${G?'quit':'lobby'}">تغيير اللاعبين</button>`:`<p>ننتظر ${esc(R?.info?.hostName||'صاحب الغرفة')} يبدأ ${V.over?'قيم جديد':'الجولة التالية'}...</p>`}</div>
   ${o.map(x=>`<div class="res ${w.includes(x)?'win':''}"><div><strong>${pill(ix(x))}${V.p[V.caller]===x?' (أنهى الجولة)':''}</strong><b class="n">${x.sum}</b></div><p>${x.cards.map(c=>face({...c,id:0})).join('')||'بدون كروت'}</p>${V.dbl&&V.p[V.caller]===x?`<span class="dbl">أنهى الجولة وفيه أقل منه، فتضاعف: ${x.raw} × 2 = ${x.sum}</span>`:''}</div>`).join('')}`;
 }
@@ -261,6 +265,7 @@ const A={
   async share(){const url=`${location.origin}/#${L.code}`,text=`تعال العب معي المستور! رقم الغرفة ${L.code}`;
     try{if(navigator.share)return await navigator.share({text,url});await navigator.clipboard.writeText(`${text}\n${url}`);document.querySelector('[data-a=share]').textContent='انتسخت الدعوة'}catch{}},
   bots(n){R.send({a:'bots',n})},begin(){R.send({a:'start'})},lobby(){R.send({a:'lobby'})},
+  mic(){micToggle()},hush,
   next(){G?G.next():R.send({a:'next'})},quit,
   peek(i){act({a:'peek',i})},memo(){act({a:'memo'})},draw(){act({a:'draw'})},second(){act({a:'second'})},drop(){act({a:'drop'})},call(){act({a:'call'})},two(){act({a:'two'})},
   swap(i){act({a:'swap',i})},burn(i){act({a:'burn',i})},takeit(i){act({a:'pickup',i})},look(i){act({a:'look',i})},

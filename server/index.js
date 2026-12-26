@@ -5,7 +5,7 @@ const MAX = 10, KEEP = 30 * 60e3;
 
 export class Room extends DurableObject {
   constructor(ctx, env) {
-    super(ctx, env); this.ws = new Map(); this.r = null; this.g = null; this.iv = 0;
+    super(ctx, env); this.ws = new Map(); this.r = null; this.g = null; this.iv = 0; this.vid = 0;
     ctx.blockConcurrencyWhile(async () => {
       this.r = await ctx.storage.get("r") || null;
       if (this.r) { this.r.ps.forEach(p => p.on = false); if (this.r.S) { this.game(); this.g.S = this.r.S; this.g.S.p.forEach((x, i) => { if (this.r.ps[i]) x.away = true; }); } }
@@ -24,9 +24,10 @@ export class Room extends DurableObject {
   host() { const a = this.r.ps.filter(p => !p.left); return (a.find(p => p.id === this.r.host && p.on) || a.find(p => p.on) || a[0])?.id; }
   push() {
     const r = this.r, h = this.host(); this.ctx.storage.put("r", r);
+    const seat = c => r.ps.findIndex(p => p.id === c.id && !p.left), vo = [...this.ws.values()].map(c => ({ v: c.v, s: seat(c), mic: !!c.mic })).filter(x => x.v && x.s >= 0);
     for (const [ws, c] of this.ws) {
-      const i = r.ps.findIndex(p => p.id === c.id && !p.left); if (i < 0) continue;
-      const base = { code: r.code, host: c.id === h, hostName: r.ps.find(p => p.id === h)?.n };
+      const i = seat(c); if (i < 0) continue;
+      const base = { you: c.v, vo, code: r.code, host: c.id === h, hostName: r.ps.find(p => p.id === h)?.n };
       this.send(ws, r.S ? { t: "g", ...base, v: this.g.view(i) } : { t: "l", ...base, me: i, bots: r.bots, ps: r.ps.map(p => ({ n: p.n, on: p.on, host: p.id === h })) });
     }
   }
@@ -45,11 +46,17 @@ export class Room extends DurableObject {
   async alarm() { if (this.ws.size && this.r?.ps.some(p => p.on)) return; this.g?.stop(); this.r = this.g = null; await this.ctx.storage.deleteAll(); }
   toLobby() { const r = this.r; this.g?.stop(); clearInterval(this.iv); this.iv = 0; this.g = null; r.S = null; r.ps = r.ps.filter(p => !p.left && p.on); r.bots = Math.min(r.bots, MAX - r.ps.length); this.push(); }
   msg(ws, data) {
-    const c = this.ws.get(ws); if (!c || typeof data !== "string" || data.length > 600) return;
+    const c = this.ws.get(ws); if (!c || typeof data !== "string" || data.length > (data.startsWith('{"a":"v"') ? 12000 : 600)) return;
     let m; try { m = JSON.parse(data); } catch { return; } if (!m || typeof m !== "object") return;
     c.at = Date.now(); if (m.a === "ping") return this.send(ws, { t: "pong" });
     if (m.a === "join") return this.join(ws, c, m);
     const r = this.r, i = r ? r.ps.findIndex(p => p.id === c.id && !p.left) : -1; if (!c.id || i < 0) return;
+    if (m.a === "mic") { c.mic = m.on === true; return this.push(); }
+    if (m.a === "v") { // تعارف الصوت بين لاعبين: يوصل مثل ما هو، والصوت نفسه ما يمر من هنا
+      if (c.at - (c.w || 0) > 10e3) { c.w = c.at; c.n = 0; } if (++c.n > 400) return;
+      for (const [w, x] of this.ws) if (x.v === m.to && x !== c && x.id) this.send(w, { t: "v", from: c.v, d: m.d });
+      return;
+    }
     if (m.a === "leave") {
       this.ws.delete(ws); try { ws.close(4001); } catch {}
       r.ps[i].on = false;
@@ -82,7 +89,7 @@ export class Room extends DurableObject {
       i = r.ps.push({ id, n, on: false }) - 1; r.bots = Math.min(r.bots, MAX - r.ps.length);
     }
     for (const [w, x] of this.ws) if (w !== ws && x.id === id) { this.ws.delete(w); try { w.close(4000, "replaced"); } catch {} }
-    c.id = id; r.ps[i].on = true;
+    c.id = id; c.v = this.vid = Math.max(this.vid + 1, Date.now()); r.ps[i].on = true;
     if (r.S) { if (r.ps[i].left) { r.ps[i].left = false; this.g.S.p[i].b = false; } this.clock(); this.g.setAway(i, false); } else this.push();
   }
 }
