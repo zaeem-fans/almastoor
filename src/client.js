@@ -188,17 +188,19 @@ async function install(){
   $('inst').showModal();
 }
 let wantCode=(location.hash.match(/^#(\d{5})$/)||[])[1]||'';
+const COPY='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H4v13h4"/></svg>';
+const codeBtn=c=>`<div class="cpy"><div class="code" data-a="copy">${esc(c)}</div><button data-a="copy" aria-label="انسخ رقم الغرفة">${COPY}<span>انسخ الرقم</span></button></div>`;
 /* دخل متأخر والقيم شغال: ينتظر الجولة الجاية */
 let W=null;
 function waiting(){
   const w=W;
-  return `<div class="lob"><p>${KINDS[kind].name}، غرفة ${esc(w.code)}</p><h2>${w.end?'خلصت الجولة':'اللعب شغال'}</h2><p>${w.end?'بتدخل معهم الحين':'بتلعب معهم من الجولة الجاية'}</p>
+  return `<div class="lob"><p>${KINDS[kind].name}، رقم الغرفة</p>${codeBtn(w.code)}<h2>${w.end?'خلصت الجولة':'اللعب شغال'}</h2><p>${w.end?'بتدخل معهم الحين':'بتلعب معهم من الجولة الجاية'}</p>
   ${w.host&&w.end?'<button class="go" data-a="next">الجولة التالية</button>':''}${micBtn('wide-b')}
   <h3>اللاعبين (${w.ps.length} من 10)</h3><ul class="${w.ps.length>4?'two':''}">${w.ps.map((p,i)=>`<li data-s="${i}"><span class="pl" style="--p:${COL[i]}">${esc(p.n)}</span><small>${p.wait?(i===w.me?'ينتظر (أنت)':'ينتظر'):'المجموع '+p.tot}</small>${i===w.me?'':mark(i)}</li>`).join('')}</ul></div>`;
 }
 function lobby(){
   const l=L,tot=l.ps.length+l.bots;
-  return `<div class="lob"><p>رقم الغرفة</p><div class="code">${esc(l.code)}</div>
+  return `<div class="lob"><p>رقم الغرفة</p>${codeBtn(l.code)}
   ${l.host?`<div class="kinds" role="group" aria-label="اللعبة">${Object.keys(KINDS).map(k=>`<button data-a="kind" data-k="${k}" aria-pressed="${k===kind}">${KINDS[k].name}</button>`).join('')}</div>`:`<h2>${KINDS[kind].name}</h2>`}
   <button class="go" data-a="share">أرسل الدعوة</button>
   ${micBtn('wide-b')}
@@ -343,6 +345,12 @@ const A={
   join(){const c=$('code').value.replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x)).replace(/\D/g,'');wantCode=c;if(!named())return;if(c.length!==5){note='رقم الغرفة 5 أرقام';return render()}room(c)},
   async share(){const url=`${location.origin}/#${L.code}`,text=`تعال العب معي ${KINDS[kind].name}! رقم الغرفة ${L.code}`;
     try{if(navigator.share)return await navigator.share({text,url});await navigator.clipboard.writeText(`${text}\n${url}`);document.querySelector('[data-a=share]').textContent='انتسخت الدعوة'}catch{}},
+  async copy(){
+    const c=R?.code;if(!c)return;let ok=false;
+    try{await navigator.clipboard.writeText(c);ok=true}catch{
+      const t=document.createElement('textarea');t.value=c;t.readOnly=true;t.style.cssText='position:fixed;opacity:0;font-size:16px';document.body.append(t);t.select();t.setSelectionRange(0,9);try{ok=document.execCommand('copy')}catch{}t.remove()}
+    toast(ok?`انتسخ رقم الغرفة ${c}`:'ما قدرنا ننسخه. اضغط مطوّل على الرقم وانسخه');
+  },
   bots(n){R.send({a:'bots',n})},begin(){R.send({a:'start'})},lobby(){R.send({a:'lobby'})},
   mic(){micToggle()},hush,
   next(){G?G.next():R.send({a:'next'})},quit,
