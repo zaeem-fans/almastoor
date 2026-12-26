@@ -1,7 +1,7 @@
 /* ---------- المحادثة الصوتية: اتصال مباشر بين الجوالات، والخادم يوصل التعارف بس ---------- */
 const VC={me:0,list:[],pc:new Map(),mic:false,stream:null,hush:new Set(),meter:null,busy:false};
 const ICE=[{urls:['stun:stun.cloudflare.com:3478','stun:stun.l.google.com:19302']}];
-const seatName=s=>V?V.p[s]?.n:L?.ps[s]?.n;
+const seatName=s=>(V?V.p[s]?.n:(L||W)?.ps[s]?.n)||VC.list.find(x=>x.s===s)?.n;
 const micOf=s=>!!R&&!!VC.list.find(x=>x.s===s)?.mic;
 const MIC=on=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3" ${on?'fill="currentColor"':''}/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M8.5 21h7${on?'':'M4 3l16 17'}"/></svg>`;
 let toastT=0;

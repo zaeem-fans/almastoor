@@ -223,7 +223,7 @@ dialog p{margin:8px 0}
 <p><b>دورك:</b> اسحب كرت، وبعدها بدّله بواحد من كروتك أو ارمه. تسحب مرة وحدة (إلا إذا طلع لك K)، وينتقل الدور للي بعدك.</p>
 <p><b>أخذ الكرت:</b> إذا اللي قبلك بدّل كرت، تقدر تاخذ الكرت اللي طلع من يده بدل ما تسحب، وتبدّله بواحد من كروتك. الكرت المحروق ما ينأخذ.</p>
 <p><b>ممنوع التصوير:</b> ممنوع تصوير الشاشة وقت اللعب. كروتك ما تنكشف لك إلا وإصبعك ضاغط عليها، وكل كرت له 5 ثواني من أول ضغطة وبعدها يتغطى. وإذا طلعت من اللعبة تتغطى الشاشة.</p>
-<p><b>أونلاين:</b> أنشئ غرفة وأرسل رقمها لربعك، من 2 إلى 10 لاعبين. إذا انقطع أحد يلعب البوت عنه لين يرجع.</p>
+<p><b>أونلاين:</b> أنشئ غرفة وأرسل رقمها لربعك، من 2 إلى 10 لاعبين. إذا انقطع أحد يلعب البوت عنه لين يرجع. واللي يدخل متأخر ياخذ مكان بوت على طول، وإذا ما في بوت يدخل الجولة الجاية بمتوسط مجموعكم.</p>
 <p><b>المايك:</b> في الأونلاين، اضغط «المايك» جنب اسمك وتكلم، والكل في الغرفة يسمعك. اللي يتكلم ينور إطاره بالأخضر. وإذا تبي تكتم أحد عندك، اضغط علامة المايك اللي عنده.</p>
 <p><b>الوقت:</b> لكل لاعب 20 ثانية في دوره. إذا خلص وقتك ينرمي الكرت المسحوب وينتقل الدور.</p>
 <p><b>نهاية الجولة:</b> بعد ما يلعب كل واحد 3 أدوار، يطلع في دورك زر «إنهاء الجولة». إذا ضغطته تلعب دورك عادي، وبعدك كل لاعب يلعب دور أخير، وتنتهي الجولة عند اللي قبلك وتنكشف الكروت. وإذا طلع أي لاعب مجموعه أقل منك، يتضاعف مجموعك: 10 تصير 20.</p>
@@ -611,7 +611,7 @@ const WHY={none:'ما في غرفة بهالرقم. تأكد من الرقم',st
 function room(code,mk){
   let key=store.get('mst-key');if(!key){key=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');store.set('mst-key',key)}
   let ws,off=false,tries=0,ok=false,ping=0;
-  const quit=e=>{off=true;clearInterval(ping);try{ws.close()}catch{}if(R===api){R=null;L=V=null;vstop();store.set('mst-room',null);note=e||'';page=e?'on':page;busy=false;render()}};
+  const quit=e=>{off=true;clearInterval(ping);try{ws.close()}catch{}if(R===api){R=null;L=V=W=null;vstop();store.set('mst-room',null);note=e||'';page=e?'on':page;busy=false;render()}};
   const open=()=>{
     if(off)return;
     const w=ws=new WebSocket(`${SERVERS[srv%SERVERS.length]}/ws/${code}`);
@@ -620,10 +620,11 @@ function room(code,mk){
     w.onmessage=e=>{
       let m;try{m=JSON.parse(e.data)}catch{return}
       if(m.t==='v')return vsig(m);
+      if(m.t==='n')return toast(m.x);
       if(m.t==='no'){if(m.e==='taken'){off=true;clearInterval(ping);R=null;return create()}return quit(WHY[m.e]||WHY.bad)}
-      if(m.t==='l'||m.t==='g'){
+      if('lgw'.includes(m.t)){
         ok=true;tries=0;busy=false;if(m.kind)setKind(m.kind);note='';store.set('mst-room',code);api.info=m;$('net').hidden=true;vsync(m);
-        if(m.t==='l'){L=m;V=null;render()}else{L=null;update({...m.v,kind:m.kind||'m'})}
+        if(m.t==='l'){L=m;V=W=null;render()}else if(m.t==='w'){W=m;V=L=null;render()}else{L=W=null;update({...m.v,kind:m.kind||'m'})}
       }
     };
     w.onclose=e=>{
@@ -646,7 +647,7 @@ addEventListener('online',()=>R?.wake());
 /* ---------- المحادثة الصوتية: اتصال مباشر بين الجوالات، والخادم يوصل التعارف بس ---------- */
 const VC={me:0,list:[],pc:new Map(),mic:false,stream:null,hush:new Set(),meter:null,busy:false};
 const ICE=[{urls:['stun:stun.cloudflare.com:3478','stun:stun.l.google.com:19302']}];
-const seatName=s=>V?V.p[s]?.n:L?.ps[s]?.n;
+const seatName=s=>(V?V.p[s]?.n:(L||W)?.ps[s]?.n)||VC.list.find(x=>x.s===s)?.n;
 const micOf=s=>!!R&&!!VC.list.find(x=>x.s===s)?.mic;
 const MIC=on=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3" ${on?'fill="currentColor"':''}/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M8.5 21h7${on?'':'M4 3l16 17'}"/></svg>`;
 let toastT=0;
@@ -860,11 +861,11 @@ const rich=t=>esc(t).replace(/§(\d)§/g,(_,i)=>V.p[i]?pill(+i):'');
 let scr='';
 function render(){
   M.style.removeProperty('--rest');
-  const s=V?(V.phase==='end'?'end':'game'):L?'lobby':'home';document.body.className='s-'+s;if(s!=='home')page=R?'on':'bots';$('ttl').textContent=KINDS[kind].name;
+  const s=V?(V.phase==='end'?'end':'game'):L||W?'lobby':'home';document.body.className='s-'+s;if(s!=='home')page=R?'on':'bots';$('ttl').textContent=KINDS[kind].name;
   $('bQuit').hidden=s==='home';$('ttl').hidden=s==='home';$('bBoard').hidden=s!=='game';
   if(!R)$('net').hidden=true;
   const f=document.activeElement?.id,tk=[...document.querySelectorAll('.talking')].map(e=>e.dataset.s);
-  M.innerHTML=s==='home'?home():s==='lobby'?lobby():s==='end'?results():V.kind==='s'?tableS():V.kind==='k'?tableK():table();
+  M.innerHTML=s==='home'?home():s==='lobby'?(W?waiting():lobby()):s==='end'?results():V.kind==='s'?tableS():V.kind==='k'?tableK():table();
   if(R){marks();tk.forEach(i=>document.querySelector(`#m [data-s="${i}"]`)?.classList.add('talking'))}
   if(f&&s==='home')$(f)?.focus();
   if(s!==scr){scr=s;M.scrollTop=0}
@@ -906,6 +907,14 @@ async function install(){
   $('inst').showModal();
 }
 let wantCode=(location.hash.match(/^#(\d{5})$/)||[])[1]||'';
+/* دخل متأخر والقيم شغال: ينتظر الجولة الجاية */
+let W=null;
+function waiting(){
+  const w=W;
+  return `<div class="lob"><p>${KINDS[kind].name}، غرفة ${esc(w.code)}</p><h2>${w.end?'خلصت الجولة':'اللعب شغال'}</h2><p>${w.end?'بتدخل معهم الحين':'بتلعب معهم من الجولة الجاية'}</p>
+  ${w.host&&w.end?'<button class="go" data-a="next">الجولة التالية</button>':''}${micBtn('wide-b')}
+  <h3>اللاعبين (${w.ps.length} من 10)</h3><ul class="${w.ps.length>4?'two':''}">${w.ps.map((p,i)=>`<li data-s="${i}"><span class="pl" style="--p:${COL[i]}">${esc(p.n)}</span><small>${p.wait?(i===w.me?'ينتظر (أنت)':'ينتظر'):'المجموع '+p.tot}</small>${i===w.me?'':mark(i)}</li>`).join('')}</ul></div>`;
+}
 function lobby(){
   const l=L,tot=l.ps.length+l.bots;
   return `<div class="lob"><p>رقم الغرفة</p><div class="code">${esc(l.code)}</div>
@@ -980,9 +989,9 @@ function table(){
 function board(){
   if(!V.hist.length)return '<p>ما خلصت ولا جولة لين الحين.</p>';
   const GOAL=KINDS[V.kind].goal,min=Math.min(...V.p.map(x=>x.tot)),cls=x=>x.tot>=GOAL?'out':x.tot===min?'top':'';
-  if(V.p.length>6)return `<div class="wide"><table class="score long"><thead><tr><th>اللاعب</th><th>المجموع</th>${V.hist.map((h,k)=>`<th>ج${k+1}</th>`).join('')}</tr></thead><tbody>${V.p.map((x,i)=>`<tr><td>${pill(i)}</td><td class="sum ${cls(x)}">${x.tot}</td>${V.hist.map(h=>`<td>${h.s[i]}${h.d===i?'<small>×2</small>':''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  if(V.p.length>6)return `<div class="wide"><table class="score long"><thead><tr><th>اللاعب</th><th>المجموع</th>${V.hist.map((h,k)=>`<th>ج${k+1}</th>`).join('')}</tr></thead><tbody>${V.p.map((x,i)=>`<tr><td>${pill(i)}</td><td class="sum ${cls(x)}">${x.tot}</td>${V.hist.map(h=>`<td>${h.s[i]??'–'}${h.d===i?'<small>×2</small>':''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   return `<table class="score"><thead><tr><th>الجولة</th>${V.p.map((x,i)=>`<th>${pill(i)}</th>`).join('')}</tr></thead>
-  <tbody>${V.hist.map((h,k)=>`<tr><td>${k+1}</td>${h.s.map((x,i)=>`<td>${x}${h.d===i?'<small>×2</small>':''}</td>`).join('')}</tr>`).join('')}</tbody>
+  <tbody>${V.hist.map((h,k)=>`<tr><td>${k+1}</td>${h.s.map((x,i)=>`<td>${x??'–'}${h.d===i?'<small>×2</small>':''}</td>`).join('')}</tr>`).join('')}</tbody>
   <tfoot><tr><td>المجموع</td>${V.p.map(x=>`<td class="${x.tot>=GOAL?'out':x.tot===min?'top':''}">${x.tot}</td>`).join('')}</tr></tfoot></table>`;
 }
 function results(){
@@ -990,6 +999,7 @@ function results(){
   const w=o.filter(x=>x.sum===o[0].sum),mt=Math.min(...V.p.map(x=>x.tot)),out=V.p.filter(x=>x.tot>=GOAL),boss=G||R?.info?.host;
   return `<h2 class="fin-t">${old?esc(V.p.find(x=>x.sum).n)+(V.over?' خسر القيم!':' طلع عنده الشايب!'):V.over?names(V.p.filter(x=>x.tot===mt),' فاز بالقيم!'):names(w,` فاز بالجولة ${V.round}`)}</h2>
   <p class="fin-s">${old?(V.over?'طلع عنده الشايب 3 مرات':'أول واحد يطلع عنده الشايب 3 مرات يخسر القيم'):V.over?`انتهى القيم، لأن ${out.map(x=>pill(ix(x))).join(' و')} وصل ${GOAL}`:`القيم ينتهي إذا وصل أي لاعب ${GOAL}`}</p>
+  ${R?.info?.wait?.length?`<p class="fin-s">يدخل معكم الجولة الجاية: ${R.info.wait.map(esc).join(' و')}</p>`:''}
   <div class="paper">${board()}</div>${micBtn('wide-b')}
   <div class="acts" style="margin:0 0 20px">${boss?`<button class="go" data-a="next">${V.over?'قيم جديد':'الجولة التالية'}</button><button data-a="${G?'quit':'lobby'}">تغيير اللاعبين</button>`:`<p>ننتظر ${esc(R?.info?.hostName||'صاحب الغرفة')} يبدأ ${V.over?'قيم جديد':'الجولة التالية'}...</p>`}</div>
   ${(old?o.filter(x=>x.sum):o).map(x=>`<div class="res ${old?'bad':w.includes(x)?'win':''}"><div><strong>${pill(ix(x))}${V.p[V.caller]===x?' (أنهى الجولة)':''}</strong><b class="n">${old?'':x.sum}</b></div><p>${x.cards.map(c=>face({...c,id:0})).join('')||'بدون كروت'}</p>${V.dbl&&V.p[V.caller]===x?`<span class="dbl">أنهى الجولة وفيه أقل منه، فتضاعف: ${x.raw} × 2 = ${x.sum}</span>`:''}</div>`).join('')}`;
@@ -1058,7 +1068,7 @@ M.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.dis
   A[b.dataset.a](+b.dataset.i)});
 M.addEventListener('input',e=>{if(/^n\d$/.test(e.target.id)){seats[+e.target.id[1]].n=e.target.value;saveSeats()}if(e.target.id==='code')wantCode=e.target.value});
 M.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='code')A.join()});
-$('bQuit').onclick=()=>{if(!V&&!L){page=page==='home'?'games':'home';note='';if(R)R.leave();return render()}if(R&&V&&V.phase!=='end')$('sure').showModal();else quit()};
+$('bQuit').onclick=()=>{if(!V&&!L&&!W){page=page==='home'?'games':'home';note='';if(R)R.leave();return render()}if(R&&V&&V.phase!=='end')$('sure').showModal();else quit()};
 $('bYes').onclick=()=>{$('sure').close();quit()};$('bNo').onclick=()=>$('sure').close();
 const icon=()=>{$('bSnd').setAttribute('aria-pressed',!mute);$('bSnd').setAttribute('aria-label',mute?'شغّل الصوت':'اقفل الصوت');$('waves').setAttribute('d',mute?'M16 9l6 6M22 9l-6 6':'M16 8.5a5 5 0 010 7M19 5.5a9 9 0 010 13')};
 $('bSnd').onclick=()=>{mute=!mute;store.set('mst-mute',mute);icon();snd('mine')};icon();
@@ -1071,7 +1081,7 @@ $('vals').innerHTML=[[{r:'10',s:'h'},0],[{r:'10',s:'s'},10],[{r:'A',s:'s'},1],[{
 
 /* يكمل من مكانه إذا انقفلت الصفحة */
 const lastRoom=store.get('mst-room'),saved=store.get(KEYS[kind]);
-addEventListener('hashchange',()=>{wantCode=(location.hash.match(/^#(\d{5})$/)||[])[1]||wantCode;if(!V&&!L){if(wantCode)page='on';render()}});
+addEventListener('hashchange',()=>{wantCode=(location.hash.match(/^#(\d{5})$/)||[])[1]||wantCode;if(!V&&!L&&!W){if(wantCode)page='on';render()}});
 /* ثابتة مثل التطبيق: بدون تكبير ولا سحب */
 for(const g of['gesturestart','gesturechange'])document.addEventListener(g,e=>e.preventDefault());
 document.addEventListener('dblclick',e=>e.preventDefault());
