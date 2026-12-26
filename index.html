@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <title>لعبة المستور</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="لعبة ورق عربية: احفظ كروتك، غيّرها بذكاء، وخلّ مجموعك أقل واحد. العب ضد البوتات من جوالك.">
+<meta name="description" content="لعبة ورق عربية: احفظ كروتك، غيّرها بذكاء، وخلّ مجموعك أقل واحد. العب مع ربعك أونلاين أو ضد البوتات.">
 <meta name="theme-color" content="#74102a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="المستور | لعبة ورق">
-<meta property="og:description" content="لعبة ورق عربية: احفظ كروتك، غيّرها بذكاء، وخلّ مجموعك أقل واحد. العب ضد البوتات من جوالك.">
+<meta property="og:description" content="لعبة ورق عربية: احفظ كروتك، غيّرها بذكاء، وخلّ مجموعك أقل واحد. العب مع ربعك أونلاين أو ضد البوتات.">
 <meta property="og:image" content="https://almastoor.pages.dev/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
@@ -74,13 +74,12 @@ button.c.pick:hover{transform:translateY(-5px)}
 <style>
 /* الشاشة الرئيسية */
 .home{text-align:center;width:100%;max-width:480px;margin:auto}
-.home h2{font-size:clamp(64px,20vw,92px);line-height:.95;margin:6px 0 4px}
-.hero{position:relative;display:grid;place-items:center;height:clamp(200px,58vw,280px)}
+.home h2{font-size:clamp(56px,17vw,84px);line-height:.95;margin:4px 0}
+.hero{position:relative;display:grid;place-items:center;height:clamp(150px,44vw,240px)}
 .disc{position:absolute;width:min(120vw,560px);aspect-ratio:1;bottom:8%;left:50%;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,#651027 0,var(--deep) 93%,var(--ink) 93.4%,var(--ink) 94.2%,transparent 94.4%),repeating-conic-gradient(var(--black) 0 4deg,var(--ink) 4deg 6deg,var(--red) 6deg 8deg,var(--ink) 8deg 10deg)}
 .fan{position:relative;display:flex;justify-content:center;margin-top:14px}
-.fan .c{--w:clamp(76px,21vw,118px);margin-inline:-9px;transform-origin:50% 130%;box-shadow:0 6px 0 #0005}
+.fan .c{--w:clamp(62px,17.5vw,104px);margin-inline:-9px;transform-origin:50% 130%;box-shadow:0 6px 0 #0005}
 .fan .c:nth-child(1){transform:rotate(15deg)}.fan .c:nth-child(2){transform:rotate(5deg)}.fan .c:nth-child(3){transform:rotate(-5deg)}.fan .c:nth-child(4){transform:rotate(-15deg)}
-.lead{margin:0 auto 14px;color:var(--soft)}
 .set{display:grid;gap:8px;text-align:start}
 .set label,.set .lb{font-weight:600}
 .set input{width:100%;font:16px "Readex Pro",Tahoma,sans-serif;background:var(--card);color:var(--black);border:0;border-radius:12px;padding:8px 14px;min-height:48px}
@@ -89,6 +88,21 @@ button.c.pick:hover{transform:translateY(-5px)}
 .set>.go{min-height:58px;font-size:21px;margin-top:8px}
 summary{min-height:44px;display:grid;place-content:center;color:var(--soft);cursor:pointer}
 details input{margin-bottom:8px}
+.set section{background:var(--deep);border-radius:18px;padding:12px 14px;display:grid;gap:9px;margin-top:4px}
+.set section button{background:var(--bg)}.set section .go{background:var(--gold);min-height:54px;font-size:19px}.set section .alt{background:var(--ink);color:var(--deep);min-height:54px;font-size:19px}
+.set section .cnt [aria-pressed=true]{background:var(--ink);color:var(--deep)}
+h3{font:400 24px/1.1 Lalezar,Tahoma,sans-serif;margin:0}
+.join{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px}#code{text-align:center;font-size:20px;letter-spacing:.12em}#code::placeholder{letter-spacing:0;font-size:16px;color:#6b5a60}
+.note{margin:0;background:var(--red);color:#fff;border-radius:12px;padding:9px 14px;font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+/* غرفة الانتظار */
+.lob{width:100%;max-width:440px;margin:auto;text-align:center;display:grid;gap:12px}
+.lob p{margin:0;color:var(--soft)}.code{font:400 clamp(76px,25vw,120px)/.9 Lalezar,Tahoma,sans-serif;letter-spacing:.05em;color:var(--gold);direction:ltr}
+.lob .go{min-height:56px;font-size:20px}.lob h3{margin-top:8px}
+.lob ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.lob li{background:var(--deep);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}.lob small{font-size:14px;color:var(--soft)}
+.step{display:grid;grid-template-columns:1fr 52px 34px 52px;gap:8px;align-items:center;text-align:start;font-weight:600}.step b{text-align:center;font-size:22px}.step button{font-size:24px;padding:0;min-height:48px}
+#net{position:fixed;inset:auto 16px 16px;z-index:9;background:var(--ink);color:var(--deep);font-weight:700;text-align:center;border-radius:12px;padding:10px}
+.op.gone{opacity:.62}
 /* الطاولة الدائرية */
 .pl{display:inline-block;background:var(--p);color:#22040c;border-radius:8px;padding:0 9px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;white-space:nowrap}
 .ring{position:relative;width:100%;max-width:min(500px,62vh);min-width:min(100%,340px);aspect-ratio:1/1.08;margin:12px auto 14px}
@@ -148,6 +162,8 @@ dialog p{margin:8px 0}
 .vals div{display:flex;align-items:center;gap:8px;font-weight:700}.vals .c{--w:36px;box-shadow:0 0 0 1px #0003}
 </style>
 
+<div id="net" role="status" hidden>انقطع الاتصال، نحاول نرجعك...</div>
+<dialog id="sure"><h2>تطلع من الغرفة؟</h2><p>البوت بيكمّل اللعب عنك.</p><button class="go" id="bYes">اطلع</button> <button id="bNo" style="color:var(--ink)">أكمل اللعب</button></dialog>
 <dialog id="board"><h2>جدول التسجيل</h2><div id="bt" style="margin:14px 0"></div><button class="go" id="bC2">رجوع</button></dialog>
 <dialog id="rules">
 <h2>كيف تلعب</h2>
@@ -155,6 +171,7 @@ dialog p{margin:8px 0}
 <p><b>الدور:</b> يمشي بشكل دائري، ويبدأ من اللي على يمينك. الكرت اللي تسحبه ما يشوفه غيرك إلا إذا رميته.</p>
 <p><b>دورك:</b> اسحب كرت، وبعدها بدّله بواحد من كروتك أو ارمه. تسحب مرة وحدة (إلا إذا طلع لك K)، وينتقل الدور للي بعدك.</p>
 <p><b>أخذ الكرت:</b> إذا اللي قبلك بدّل كرت، تقدر تاخذ الكرت اللي طلع من يده بدل ما تسحب، وتبدّله بواحد من كروتك. الكرت المحروق ما ينأخذ.</p>
+<p><b>أونلاين:</b> أنشئ غرفة وأرسل رقمها لربعك، من 2 إلى 6 لاعبين. إذا انقطع أحد يلعب البوت عنه لين يرجع.</p>
 <p><b>الوقت:</b> لكل لاعب 30 ثانية في دوره. إذا خلص وقتك ينرمي الكرت المسحوب وينتقل الدور.</p>
 <p><b>نهاية الجولة:</b> بعد ما يلعب كل واحد 3 أدوار، يطلع في دورك زر «إنهاء الجولة». إذا ضغطته يلعب الباقين دور أخير وتنكشف الكروت. وإذا طلع أي لاعب مجموعه أقل منك، يتضاعف مجموعك: 10 تصير 20.</p>
 <p><b>نهاية القيم:</b> بعد كل جولة تنكتب النقاط في الجدول. أول ما يوصل لاعب 100 ينتهي القيم، واللي مجموعه أقل واحد يفوز.</p>
@@ -170,26 +187,262 @@ dialog p{margin:8px 0}
 
 <script>
 {
+// محرك اللعبة: نفسه يشتغل في المتصفح (ضد البوتات) وعلى الخادم (غرف الأونلاين)
+const LIMIT = 30, GOAL = 100;
+const SLOW = { turn: 2400, draw: 3600, act: 4400, show: 4600 };
+const RK = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+const red = c => c.s === 'h' || c.s === 'd' || c.s === 'R';
+const joker = c => c.r === 'JK';
+const val = c => c.r === 'A' ? 1 : c.r === '10' ? (red(c) ? 0 : 10) : 'JQK'.includes(c.r) ? 10 : +c.r;
+const label = c => joker(c) ? (red(c) ? 'الجوكر الأحمر' : 'الجوكر الأسود') : `${c.r} ${red(c) ? 'أحمر' : 'أسود'}`;
+const rnd = n => Math.floor(Math.random() * n);
+const shuf = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const N = i => `§${i}§`;
+
+class Game {
+  // sync: ينادى بعد كل تغيير. online: وقت محدد لحفظ الكروت
+  constructor({ sync, online }) { this.sync = sync; this.online = online; this.S = null; this.T = 0; }
+  get cur() { return this.S.p[this.S.turn]; }
+  stop() { clearTimeout(this.T); }
+  resume() { const n = this.S?.next; if (n) this.later(n.f, n.ms); }
+  later(f, ms) { this.stop(); this.S.next = { f, ms }; this.T = setTimeout(() => { this.S.next = null; this[f](); }, ms); }
+  newId() { return ++this.S.ids; } // المعرّف ما يدل على الكرت
+
+  /* ---------- بداية الجولة ---------- */
+  deal(list, prev) {
+    this.stop();
+    const d = [];
+    for (const s of 'hdsc') for (const r of RK) d.push({ r, s, k: [] });
+    shuf(d);
+    const p = list.map(x => ({ n: x.n, b: !!x.b, away: !!x.away, tot: x.tot || 0, cards: d.splice(0, 4), ok: false, peek: [] }));
+    d.push({ r: 'JK', s: 'R', k: [] }, { r: 'JK', s: 'B', k: [] }); shuf(d);
+    const round = prev ? prev.round + 1 : 1;
+    const S = this.S = {
+      ids: 0, p, deck: d, disc: [], round, hist: prev ? prev.hist : [], turn: (round - 1) % p.length, count: 0, caller: -1, phase: 'peek', left: LIMIT,
+      auto: false, drawn: null, kk: false, more: false, again: false, looked: 0, fresh: null, pick: 0, show: 0, wrong: false, ev: '', next: null
+    };
+    for (const c of shuf([...d, ...p.flatMap(x => x.cards)])) c.id = this.newId();
+    p.forEach((x, i) => { if (this.isBot(i)) this.know(i); });
+    p.every(x => x.ok) ? this.begin() : this.sync();
+  }
+  isBot(i) { const x = this.S.p[i]; return x.b || x.away; }
+  know(i) { const x = this.S.p[i]; x.cards.slice(0, 2).forEach(c => { if (!c.k.includes(i)) c.k.push(i); }); x.peek = []; x.ok = true; }
+  next() {
+    const S = this.S; if (S?.phase !== 'end') return;
+    S.over ? this.deal(S.p.map(x => ({ ...x, tot: 0 }))) : this.deal(S.p, S);
+  }
+
+  /* ---------- الأدوار ---------- */
+  begin() {
+    const S = this.S;
+    if (S.caller === S.turn) return this.reveal();
+    Object.assign(S, { drawn: null, looked: 0, kk: false, more: false, again: false, left: LIMIT, auto: this.isBot(S.turn) });
+    S.phase = S.auto ? 'bot' : 'turn'; this.sync();
+    if (S.auto) this.later('bot', SLOW.turn);
+  }
+  end() {
+    const S = this.S; S.p.forEach(x => x.peek = []); S.drawn = null;
+    if (S.more) { // بعد الـK: خلص من الكرت الأول، الحين الثاني
+      S.more = false;
+      if (S.auto) { S.phase = 'bot'; S.again = true; this.later('bot', SLOW.act); } else S.phase = 'second';
+      return this.sync();
+    }
+    S.phase = 'pause'; this.later('advance', SLOW.act); this.sync();
+  }
+  advance() { const S = this.S; S.count++; S.turn = (S.turn + 1) % S.p.length; this.begin(); }
+  take(noJoker) {
+    const S = this.S;
+    if (!S.deck.length || (noJoker && S.deck.every(joker))) {
+      const top = S.disc.pop(); S.disc.forEach(c => { c.k = []; c.id = this.newId(); });
+      S.deck = shuf(S.deck.concat(S.disc)); S.disc = top ? [top] : [];
+    }
+    let i = S.deck.length - 1; if (noJoker) while (i > 0 && joker(S.deck[i])) i--;
+    return S.deck.splice(i, 1)[0];
+  }
+  toss(c) { const S = this.S; S.disc.push(c); S.fresh = joker(c) ? null : c.r; S.pick = 0; }
+  all() { return this.S.p.map((_, i) => i); }
+
+  /* ---------- الحركات ---------- */
+  swap(i) { const S = this.S, c = S.drawn, o = this.cur.cards[i]; c.k = [S.turn]; this.cur.cards[i] = c; this.toss(o); S.pick = o.id; S.ev = `${N(S.turn)} بدّل كرت، وطلع من يده ${label(o)}`; this.end(); }
+  drop(late) { const S = this.S, c = S.drawn; this.toss(c); S.ev = late ? `خلص وقت ${N(S.turn)}!|انرمى ${label(c)}` : `${N(S.turn)} رمى ${label(c)}`; this.end(); }
+  pickup(i) { const S = this.S, c = S.disc.pop(), o = this.cur.cards[i]; c.k = this.all(); this.cur.cards[i] = c; this.toss(o); S.pick = o.id; S.ev = `${N(S.turn)} أخذ ${label(c)} من الميدان، وطلع من يده ${label(o)}`; this.end(); }
+  burn(i) {
+    const S = this.S, c = this.cur.cards[i], was = S.fresh; S.pick = 0; S.fresh = null;
+    if (c.r === was) { this.cur.cards.splice(i, 1); S.disc.push(c); S.ev = `${N(S.turn)} حرق ${label(c)}! باقي عنده ${this.cur.cards.length}`; return this.end(); }
+    c.k = this.all(); S.show = c.id; S.phase = 'show'; S.ev = `${N(S.turn)} رمى بالغلط!|هذا ${label(c)} مو ${was}`; this.later('penalty', SLOW.show); this.sync();
+  }
+  penalty() { const S = this.S, c = this.take(true); S.show = 0; c.k = []; this.cur.cards.push(c); S.ev = `انزاد على ${N(S.turn)} كرت|وانتقل الدور للي بعده`; this.end(); }
+  jack(i, j, h) { const S = this.S, A = this.cur.cards, B = S.p[j].cards; [A[i], B[h]] = [B[h], A[i]]; this.toss(S.drawn); S.ev = `${N(S.turn)} بدّل كرته مع كرت من ${N(j)}`; this.end(); }
+  red(j) { const S = this.S, c = this.take(true); c.k = []; S.p[j].cards.push(c); this.toss(S.drawn); S.ev = `جوكر أحمر! ${N(S.turn)} زاد ${N(j)} كرت من التوزيعة`; this.end(); }
+  black(i, j) { const S = this.S, c = this.cur.cards.splice(i, 1)[0]; S.p[j].cards.push(c); this.toss(S.drawn); S.ev = `جوكر أسود! ${N(S.turn)} عطى ${N(j)} كرت من كروته`; this.end(); }
+  two() { const S = this.S; S.kk = S.more = true; this.toss(S.drawn); S.drawn = this.take(); S.ev = `${N(S.turn)} طلع له K، وبيسحب كرتين`; this.sync(); }
+  second() { const S = this.S; S.left = LIMIT; S.drawn = this.take(); S.phase = 'drawn'; this.sync(); }
+  call() { const S = this.S; S.fresh = null; S.pick = 0; S.caller = S.turn; S.ev = `${N(S.turn)} أنهى الجولة!|باقي لكل لاعب دور أخير`; this.end(); }
+  canCall() { const S = this.S; return S.caller < 0 && S.count >= S.p.length * 3; }
+  canPick() { const S = this.S; return !!S.pick && S.disc.at(-1)?.id === S.pick && this.cur.cards.length > 0; }
+  canBurn() { return !!this.S.fresh && this.cur.cards.length > 0; }
+  canK() { return this.S.drawn?.r === 'K' && !this.S.kk; }
+  canLook() { const S = this.S; return S.drawn?.r === 'Q' && S.looked !== S.drawn.id && this.cur.cards.length > 0; }
+  canJack() { const S = this.S; return S.drawn?.r === 'J' && !S.kk && this.cur.cards.length > 0 && S.p.some((x, i) => i !== S.turn && x.cards.length); }
+  reveal() {
+    const S = this.S; S.phase = 'end'; S.next = null;
+    S.p.forEach(x => { x.raw = x.sum = x.cards.reduce((a, c) => a + val(c), 0); });
+    const k = S.p[S.caller]; S.dbl = S.p.some(x => x.raw < k.raw); if (S.dbl) k.sum *= 2; // فيه أحد أقل من اللي أنهى الجولة
+    S.p.forEach(x => x.tot += x.sum);
+    S.hist.push({ s: S.p.map(x => x.sum), d: S.dbl ? S.caller : -1 }); S.over = S.p.some(x => x.tot >= GOAL); this.sync();
+  }
+
+  /* ---------- طلب من لاعب: يتأكد إنه دوره وإن الحركة مسموحة ---------- */
+  act(seat, m) {
+    const S = this.S, me = S?.p[seat]; if (!me || !m) return;
+    const own = i => Number.isInteger(i) && i >= 0 && i < me.cards.length, foe = j => Number.isInteger(j) && j !== seat && !!S.p[j];
+    if (S.phase === 'peek') {
+      if (me.ok) return;
+      if (m.a === 'peek' && own(m.i) && me.peek.length < 2 && !me.peek.includes(m.i)) { me.peek.push(m.i); me.cards[m.i].k.push(seat); this.sync(); }
+      if (m.a === 'memo' && me.peek.length === 2) { me.ok = true; me.peek = []; S.p.every(x => x.ok) ? this.begin() : this.sync(); }
+      return;
+    }
+    if (seat !== S.turn || S.auto) return;
+    if (S.phase === 'turn') {
+      if (m.a === 'draw') { S.fresh = null; S.pick = 0; S.drawn = this.take(); S.phase = 'drawn'; this.sync(); }
+      else if (m.a === 'pickup' && this.canPick() && own(m.i)) this.pickup(m.i);
+      else if (m.a === 'burn' && this.canBurn() && own(m.i)) this.burn(m.i);
+      else if (m.a === 'call' && this.canCall()) this.call();
+    } else if (S.phase === 'second') { if (m.a === 'second') this.second(); }
+    else if (S.phase === 'drawn') {
+      const c = S.drawn;
+      if (joker(c)) {
+        if (red(c)) { if (m.a === 'red' && foe(m.j)) this.red(m.j); }
+        else if (!me.cards.length) { if (m.a === 'drop') this.drop(); }
+        else if (m.a === 'black' && own(m.i) && foe(m.j)) this.black(m.i, m.j);
+      } else if (m.a === 'drop') this.drop();
+      else if (m.a === 'swap' && own(m.i)) this.swap(m.i);
+      else if (m.a === 'two' && this.canK()) this.two();
+      else if (m.a === 'look' && this.canLook() && own(m.i)) { const x = me.cards[m.i]; if (!x.k.includes(seat)) x.k.push(seat); me.peek = [m.i]; S.looked = c.id; this.sync(); }
+      else if (m.a === 'jack' && this.canJack() && own(m.i) && foe(m.j) && Number.isInteger(m.h) && S.p[m.j].cards[m.h]) this.jack(m.i, m.j, m.h);
+    }
+  }
+  tick() { // كل ثانية
+    const S = this.S; if (!S) return;
+    const mine = !S.auto && ['turn', 'drawn', 'second'].includes(S.phase), mem = this.online && S.phase === 'peek';
+    if (!mine && !mem && S.phase !== 'bot') return;
+    S.left = Math.max(0, S.left - 1); if (S.left) return;
+    if (mem) { S.p.forEach(x => { x.ok = true; x.peek = []; }); return this.begin(); }
+    if (!mine) return;
+    S.more = S.again = false;
+    if (!S.drawn) { S.fresh = null; S.pick = 0; S.drawn = this.take(); }
+    this.drop(true);
+  }
+  setAway(i, away) {
+    const S = this.S, x = S.p[i]; x.away = away;
+    if (away && S.phase === 'peek' && !x.ok) { this.know(i); if (S.p.every(y => y.ok)) return this.begin(); }
+    this.sync();
+  }
+
+  /* ---------- البوت: يلعب باللي يعرفه بس ---------- */
+  bot() {
+    const S = this.S, me = S.turn, p = this.cur, est = c => c.k.includes(me) ? val(c) : 6.2;
+    const best = () => p.cards.reduce((b, c, i) => b < 0 || est(c) > est(p.cards[b]) ? i : b, -1);
+    const unk = p.cards.filter(c => !c.k.includes(me)), sum = p.cards.reduce((a, c) => a + est(c), 0);
+    if (S.again) { S.again = false; S.drawn = this.take(); this.later('bot', SLOW.draw); return this.sync(); }
+    if (!S.drawn) {
+      if (S.fresh) {
+        const b = p.cards.findIndex(c => c.k.includes(me) && c.r === S.fresh && val(c) > 0);
+        if (b >= 0) return this.burn(b);
+        if (unk.length && S.caller < 0 && Math.random() < .15) return this.burn(p.cards.indexOf(unk[0])); // يجرّب حظه
+      }
+      if (this.canCall() && unk.length < 2 && sum <= 7 + S.count / S.p.length * .3) return this.call();
+      if (this.canPick()) { const v = val(S.disc.at(-1)), b = best(); if (v <= 4 && est(p.cards[b]) - v > 2) return this.pickup(b); }
+      S.fresh = null; S.pick = 0; S.drawn = this.take(); this.later('bot', SLOW.draw); return this.sync();
+    }
+    if (this.canK()) { this.later('bot', SLOW.act); return this.two(); }
+    const c = S.drawn, i = best();
+    const foes = shuf(this.all().filter(j => j !== me)).sort((a, b) => S.p[a].cards.length - S.p[b].cards.length);
+    const tgt = S.caller >= 0 && S.caller !== me ? S.caller : foes[0];
+    if (joker(c)) return red(c) ? this.red(tgt) : p.cards.length ? this.black(i, tgt) : this.drop();
+    if (c.r === 'Q' && unk.length) { shuf(unk)[0].k.push(me); this.toss(c); S.ev = `${N(me)} طلع له Q وشاف كرت واحد من كروته`; return this.end(); }
+    if (this.canJack()) {
+      const o = []; S.p.forEach((x, j) => j !== me && x.cards.forEach((y, h) => o.push([est(y) + Math.random() * .1, j, h]))); o.sort((a, b) => a[0] - b[0]);
+      if (est(p.cards[i]) - o[0][0] > 1.5) return this.jack(i, o[0][1], o[0][2]);
+    }
+    if (i >= 0 && val(c) < est(p.cards[i]) - (p.cards[i].k.includes(me) ? 0 : 1)) this.swap(i); else this.drop();
+  }
+
+  /* ---------- اللي يشوفه لاعب واحد: كروت غيره بدون قيمها ---------- */
+  view(seat) {
+    const S = this.S, end = S.phase === 'end', mine = S.turn === seat && !S.auto, up = c => ({ id: c.id, r: c.r, s: c.s });
+    return {
+      me: seat, phase: S.phase, round: S.round, hist: S.hist, turn: S.turn, caller: S.caller, left: S.left, auto: S.auto, ev: S.ev, kk: S.kk, more: S.more, over: !!S.over, dbl: !!S.dbl,
+      p: S.p.map((x, i) => ({
+        n: x.n, b: x.b, away: x.away, ok: x.ok, tot: x.tot, ...(end ? { sum: x.sum, raw: x.raw } : {}),
+        cards: x.cards.map((c, h) => ({ ...(end || c.id === S.show || (i === seat && x.peek.includes(h)) ? up(c) : { id: c.id }), pub: S.p.every((_, j) => c.k.includes(j)), seen: i === seat && c.k.includes(seat) }))
+      })),
+      top: S.disc.length ? up(S.disc.at(-1)) : null, show: S.show, peek: S.p[seat].peek,
+      drawn: S.drawn ? (mine ? up(S.drawn) : { id: S.drawn.id }) : null,
+      can: mine ? { pick: S.phase === 'turn' && this.canPick(), burn: S.phase === 'turn' && this.canBurn() ? S.fresh : null, call: S.phase === 'turn' && this.canCall(), k: this.canK(), look: this.canLook(), jack: this.canJack() } : {}
+    };
+  }
+}
 const $=i=>document.getElementById(i), M=$('m');
 const esc=t=>String(t).replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';');
-const SU={h:'♥\uFE0E',d:'♦\uFE0E',s:'♠\uFE0E',c:'♣\uFE0E'}, RK=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
-const red=c=>c.s==='h'||c.s==='d'||c.s==='R';
-const joker=c=>c.r==='JK';
-const val=c=>c.r==='A'?1:c.r==='10'?(red(c)?0:10):'JQK'.includes(c.r)?10:+c.r;
-const label=c=>joker(c)?(red(c)?'الجوكر الأحمر':'الجوكر الأسود'):`${c.r} ${red(c)?'أحمر':'أسود'}`;
+const SU={h:'♥\uFE0E',d:'♦\uFE0E',s:'♠\uFE0E',c:'♣\uFE0E'};
 const HAT='<svg viewBox="0 0 60 70" aria-hidden="true"><path d="M10 44C2 30 2 14 12 9c8 2 11 11 12 18C24 16 26 8 30 3c4 5 6 13 6 24 1-7 4-16 12-18 10 5 10 21 2 35z" fill="currentColor"/><path d="M10 44h40v7H10z" fill="#ffc02e"/><circle cx="12" cy="9" r="4.5" fill="#ffc02e"/><circle cx="30" cy="4" r="4" fill="#ffc02e"/><circle cx="48" cy="9" r="4.5" fill="#ffc02e"/><path d="M15 53h30c0 10-6 16-15 16s-15-6-15-16z" fill="#f2d3b8"/><path d="M23 61q7 5 14 0" stroke="#17131a" stroke-width="2" fill="none"/></svg>';
-const face=(c,o={})=>{const t=o.a?'button':'span',up=o.up;
-  const cl=['c',up?(red(c)?'r':''):'back',o.cls||'',o.a?'pick':''].join(' ');
-  return `<${t} class="${cl}" ${c.id!=null?`data-c="${c.id}"`:''} ${o.a?`data-a="${o.a}" data-i="${o.i}"`:''} aria-label="${up?label(c):o.al||'كرت مقلوب'}">${up?(joker(c)?HAT:`<b>${c.r}</b><i>${SU[c.s]}</i>`):''}</${t}>`};
-const rnd=n=>Math.floor(Math.random()*n);
-const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-
 const COL=['#ffd75e','#4fd8d0','#ff9a4d','#8fc1ff','#b9e34f','#ff9ad5'];
-const N=i=>`§${i}§`, pill=i=>`<span class="pl" style="--p:${COL[i]}">${esc(S.p[i].n)}</span>`;
-const rich=t=>esc(t).replace(/§(\d)§/g,(_,i)=>pill(+i));
-const LIMIT=30, GOAL=100;
-const SLOW={turn:2400,draw:3600,act:4400,show:4600};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const face=(c,o={})=>{const t=o.a?'button':'span',up=!!c.r;
+  return `<${t} class="c ${up?(red(c)?'r':''):'back'} ${o.cls||''} ${o.a?'pick':''}" ${c.id?`data-c="${c.id}" data-z="${o.z||''}"`:''} ${o.a?`data-a="${o.a}" data-i="${o.i}"`:''} aria-label="${up?label(c):o.al||'كرت مقلوب'}">${up?(joker(c)?HAT:`<b>${c.r}</b><i>${SU[c.s]}</i>`):''}</${t}>`};
+
+/* ---------- الحالة ---------- */
+const BOTS=['سالم','حمدان','راشد','مبارك','خليفة','سيف'];
+let seats=store.get('mst-seats')||[{n:'أنت',b:false},...BOTS.slice(0,3).map(n=>({n,b:true}))];
+seats.forEach((s,i)=>s.b=i>0);
+let V=null, G=null, L=null, R=null, U={m:'',sel:-1,from:-1}, note='';
+// V: اللي أشوفه من اللعبة، G: لعبة محلية ضد البوتات، L: غرفة الانتظار، R: اتصال الغرفة
+const ONLINE=/(^|\.)pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+// اسم الخادم حسب ما انكتب وقت إنشائه في Cloudflare
+const SERVERS=/pages\.dev$/.test(location.hostname)?['almastoor-rooms','almastoor'].map(n=>`wss://${n}.hmdoon99.workers.dev`):[`ws://${location.hostname}:8787`];
+let srv=0;
+
+function local(){G=new Game({sync(){store.set('mst-g6',G.S);update(G.view(0))}})}
+const act=m=>{U={m:'',sel:-1,from:-1};if(G)G.act(0,m);else R?.send(m);if(V)render()};
+
+/* ---------- الغرف ---------- */
+const WHY={none:'ما في غرفة بهالرقم. تأكد من الرقم',started:'اللعبة بدأت في هالغرفة. انتظرهم يخلصون',full:'الغرفة مليانة، أقصى شي 6 لاعبين',bad:'صار خطأ، جرّب مرة ثانية'};
+function room(code,mk){
+  let key=store.get('mst-key');if(!key){key=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');store.set('mst-key',key)}
+  let ws,off=false,tries=0,ok=false,ping=0;
+  const quit=e=>{off=true;clearInterval(ping);try{ws.close()}catch{}if(R===api){R=null;L=V=null;store.set('mst-room',null);note=e||'';busy=false;render()}};
+  const open=()=>{
+    if(off)return;
+    const w=ws=new WebSocket(`${SERVERS[srv%SERVERS.length]}/ws/${code}`);
+    const slow=setTimeout(()=>{if(w.readyState!==1)w.close()},9000);
+    w.onopen=()=>{clearTimeout(slow);w.send(JSON.stringify({a:'join',k:key,n:seats[0].n,code,mk:mk&&!ok}))};
+    w.onmessage=e=>{
+      let m;try{m=JSON.parse(e.data)}catch{return}
+      if(m.t==='no'){if(m.e==='taken'){off=true;clearInterval(ping);R=null;return create()}return quit(WHY[m.e]||WHY.bad)}
+      if(m.t==='l'||m.t==='g'){
+        ok=true;tries=0;busy=false;note='';store.set('mst-room',code);api.info=m;$('net').hidden=true;
+        if(m.t==='l'){L=m;V=null;render()}else{L=null;update(m.v)}
+      }
+    };
+    w.onclose=e=>{
+      clearTimeout(slow);if(off||w!==ws)return;
+      if(e.code===4000)return quit('الغرفة انفتحت من صفحة ثانية');
+      if(!ok){srv++;if(++tries>3)return quit('ما قدرنا نوصل لخادم الغرف. جرّب بعد شوي')}
+      if(ok){$('net').hidden=false;tries++}
+      setTimeout(open,Math.min(6000,500*2**tries));
+    };
+  };
+  const api={code,info:null,send(m){if(ws?.readyState===1)ws.send(JSON.stringify(m))},leave(){api.send({a:'leave'});quit()},wake(){if(!off&&ws?.readyState>1){tries=0;open()}else api.send({a:'ping'})}};
+  ping=setInterval(()=>api.send({a:'ping'}),20000);
+  R=api;busy=true;note='';open();render();
+}
+let busy=false;
+const create=()=>room(String(10000+crypto.getRandomValues(new Uint32Array(1))[0]%90000),true);
+addEventListener('visibilitychange',()=>{if(!document.hidden)R?.wake()});
+addEventListener('online',()=>R?.wake());
+
+/* ---------- الصوت ---------- */
 let mute=store.get('mst-mute')===true,AC=null;
 function snd(k){
   if(mute)return;
@@ -211,307 +464,190 @@ function snd(k){
     });
   }catch{}
 }
-const BOTS=['سالم','حمدان','راشد','مبارك','خليفة','سيف'];
-let seats=store.get('mst-seats')||[{n:'أنت',b:false},{n:'سالم',b:true},{n:'حمدان',b:true},{n:'راشد',b:true}];
-seats.forEach((s,i)=>{s.b=i>0;if(i&&!s.n.trim())s.n=BOTS[i-1]});
-let S=null, T=0;
-const later=(f,ms)=>{clearTimeout(T);T=setTimeout(f,ms)};
-const toss=c=>{S.disc.push(c);S.fresh=joker(c)?null:c.r;S.pick=null};
-const box2=()=>document.querySelector('.now .c')?.getBoundingClientRect();
-const pub=c=>S.p.every((_,i)=>c.k.includes(i));
-const box=id=>document.querySelector(`[data-c="${id}"]`)?.getBoundingClientRect();
-const cur=()=>S.p[S.turn], canLook=()=>S.drawn.r==='Q'&&S.looked!==S.drawn.id&&cur().cards.length>0;
 
-/* ---------- سير اللعب ---------- */
-function deal(prev){
-  const d=[];let id=0;
-  for(const s of 'hdsc')for(const r of RK)d.push({id:id++,r,s,k:[]});
-  shuf(d);
-  const p=prev?prev.p.map(x=>({n:x.n,b:x.b,tot:x.tot,cards:[]})):seats.map((x,i)=>({n:x.n.trim()||`اللاعب ${i+1}`,b:x.b,tot:0,cards:[]}));
-  p.forEach((x,i)=>{x.cards=d.splice(0,4);x.ok=x.b;if(x.b){x.cards[0].k.push(i);x.cards[1].k.push(i)}});
-  d.push({id:id++,r:'JK',s:'R',k:[]},{id:id++,r:'JK',s:'B',k:[]});shuf(d);
-  const round=prev?prev.round+1:1;
-  S={hist:prev?prev.hist:[],left:LIMIT,p,deck:d,disc:[],turn:(round-1)%p.length,round,count:0,caller:-1,viewer:0,phase:'',peek:[],drawn:null,sel:-1,msg:'',fresh:null,pick:null,more:false,again:false,kk:false,looked:null,show:null,after:null};
-  nextPeek();
-}
-function nextPeek(){
-  const i=S.p.findIndex(x=>!x.ok);
-  S.peek=[];
-  if(i<0)return begin();
-  S.phase='peek';S.msg='اضغط كرتين عشان تشوفهم';
+/* ---------- تحديث الطاولة: الصوت والحركة من الفرق بين الحالتين ---------- */
+function update(v){
+  const o=V;V=v;
+  if(!o||o.phase!==v.phase||o.turn!==v.turn||o.drawn?.id!==v.drawn?.id)U={m:'',sel:-1,from:-1};
+  const old=new Map();document.querySelectorAll('[data-c]').forEach(e=>old.set(e.dataset.c,[e.dataset.z,e.getBoundingClientRect()]));
+  const deck=$('deck')?.getBoundingClientRect();
   render();
+  if(!o||!old.size||o.round!==v.round||o.hist.length!==v.hist.length||v.phase==='end')return v.phase==='end'||v.phase==='peek'?0:turnSound(o,v);
+  let drew=false;const had=new Set([...o.p.flatMap(x=>x.cards),o.top||{},o.drawn||{}].map(c=>c.id));
+  document.querySelectorAll('[data-c]').forEach(e=>{const was=old.get(e.dataset.c);
+    if(was){if(was[0]!==e.dataset.z)fly(was[1],e)}else if(!had.has(+e.dataset.c)){if(e.dataset.z!=='d')drew=true;fly(deck,e)}});
+  if(drew)snd('draw');
+  turnSound(o,v);
 }
-function begin(){
-  if(S.caller===S.turn)return reveal();
-  S.drawn=S.looked=null;S.kk=S.more=S.again=false;S.sel=-1;S.peek=[];S.left=LIMIT;snd(cur().b?'turn':'mine');
-  if(cur().b){S.phase='bot';render();later(bot,SLOW.turn)}
-  else{S.phase='turn';render()}
-}
-function end(){
-  S.sel=-1;S.peek=[];
-  /* بعد الـK: خلص من الكرت الأول، الحين يسحب الثاني */
-  if(S.more){
-    S.more=false;S.drawn=null;
-    if(cur().b){S.phase='bot';S.again=true;render();return later(bot,SLOW.act)}
-    S.phase='second';return render();
-  }
-  S.drawn=null;S.phase='pause';render();later(advance,SLOW.act)}
-function advance(){S.count++;S.turn=(S.turn+1)%S.p.length;begin()}
-function take(noJoker){
-  if(!S.deck.length||(noJoker&&S.deck.every(joker))){
-    const top=S.disc.pop();S.disc.forEach(c=>c.k=[]);S.deck=shuf(S.deck.concat(S.disc));S.disc=top?[top]:[];
-  }
-  snd('draw');
-  let i=S.deck.length-1;
-  if(noJoker)while(i>0&&joker(S.deck[i]))i--;
-  return S.deck.splice(i,1)[0];
-}
-function swap(i){
-  const from=box2(),c=S.drawn,o=cur().cards[i],out=box(o.id);c.k=[S.turn];cur().cards[i]=c;toss(o);S.pick=o.id;
-  S.msg=`${N(S.turn)} بدّل كرت، وطلع من يده ${label(o)}`;S.drawn=null;end();fly(from,`[data-c="${c.id}"]`);fly(out,`[data-c="${o.id}"]`);
-}
-/* الكرت اللي طلع من تبديل اللاعب السابق: ياخذه اللي بعده بدل السحب، إلا إذا انحرق */
-const canPick=()=>S.pick!=null&&S.disc.length>0&&S.disc[S.disc.length-1].id===S.pick&&cur().cards.length>0;
-function takeCard(i){
-  const c=S.disc.pop(),o=cur().cards[i],from=box(c.id),out=box(o.id);
-  c.k=S.p.map((_,j)=>j);cur().cards[i]=c;toss(o);S.pick=o.id;
-  S.msg=`${N(S.turn)} أخذ ${label(c)} من الميدان، وطلع من يده ${label(o)}`;end();
-  fly(from,`[data-c="${c.id}"]`);fly(out,`[data-c="${o.id}"]`);
-}
-function drop(late){
-  const from=box2(),c=S.drawn;
-  toss(c);S.msg=late===true?`خلص وقت ${N(S.turn)}!|انرمى ${label(c)}`:`${N(S.turn)} رمى ${label(c)}`;end();fly(from,`[data-c="${c.id}"]`);
-}
-function addTo(j){
-  const c=take(true);c.k=[];S.p[j].cards.push(c);
-  S.msg=`جوكر أحمر! ${N(S.turn)} زاد ${N(j)} كرت من التوزيعة`;toss(S.drawn);end();fly('#deck',`[data-c="${c.id}"]`);
-}
-function give(i,j){
-  const c=cur().cards[i],from=document.querySelector(`[data-c="${c.id}"]`)?.getBoundingClientRect();
-  cur().cards.splice(i,1);S.p[j].cards.push(c);
-  S.msg=`جوكر أسود! ${N(S.turn)} عطى ${N(j)} كرت من كروته`;toss(S.drawn);end();fly(from,`[data-c="${c.id}"]`);
-}
-function call(){S.fresh=S.pick=null;S.caller=S.turn;S.msg=`${N(S.turn)} أنهى الجولة!|باقي لكل لاعب دور أخير`;end()}
-/* حرق كرت يطابق المرمي */
-function burn(i){
-  S.pick=null;
-  const c=cur().cards[i];
-  if(c.r===S.fresh){
-    const from=box(c.id);cur().cards.splice(i,1);S.disc.push(c);S.fresh=null;
-    S.msg=`${N(S.turn)} حرق ${label(c)}! باقي عنده ${cur().cards.length}`;
-    end();fly(from,`[data-c="${c.id}"]`);
-  }else{S.msg=`${N(S.turn)} رمى بالغلط! |هذا ${label(c)} مو ${S.fresh}`;S.fresh=null;expose(c,{t:'w'})}
-}
-/* الـJ: يبدّل كرته مع أي كرت عند أي لاعب، والكرتين يظلون مقلوبين */
-function jack(i,j,h){S.after={t:'j',i,j,h};settle()}
-function expose(c,after){c.k=S.p.map((_,i)=>i);S.show=c.id;S.after=after;S.phase='show';render();later(settle,SLOW.show)}
-function settle(){
-  const a=S.after;S.show=S.after=null;
-  if(a.t==='w'){
-    const c=take(true);c.k=[];cur().cards.push(c);S.msg=`انزاد على ${N(S.turn)} كرت|وانتقل الدور للي بعده`;end();fly('#deck',`[data-c="${c.id}"]`);return;
-  }
-  const A=cur().cards,B=S.p[a.j].cards,x=A[a.i],y=B[a.h],bx=box(x.id),by=box(y.id);
-  A[a.i]=y;B[a.h]=x;toss(S.drawn);S.msg=`${N(S.turn)} بدّل كرته مع كرت من ${N(a.j)}`;end();
-  fly(bx,`[data-c="${x.id}"]`);fly(by,`[data-c="${y.id}"]`);
-}
-const canK=()=>S.drawn.r==='K'&&!S.kk;
-const canJack=()=>!S.kk&&cur().cards.length&&S.p.some((x,i)=>i!==S.turn&&x.cards.length);
-const canCall=()=>S.caller<0&&S.count>=S.p.length*3;
-function reveal(){
-  S.phase='end';
-  S.p.forEach(x=>{x.raw=x.sum=x.cards.reduce((a,c)=>a+val(c),0)});
-  /* اللي أنهى القيم وفيه أي لاعب أقل منه يتضاعف مجموعه */
-  const k=S.p[S.caller];S.dbl=S.p.some(x=>x.raw<k.raw);if(S.dbl)k.sum*=2;
-  S.p.forEach(x=>x.tot+=x.sum);
-  S.hist.push({s:S.p.map(x=>x.sum),d:S.dbl?S.caller:-1});S.over=S.p.some(x=>x.tot>=GOAL);
-  render();
-}
-/* البوت يلعب باللي يعرفه بس */
-function bot(){
-  const me=S.turn,p=cur(),est=c=>c.k.includes(me)?val(c):6.2;
-  const best=()=>p.cards.reduce((b,c,i)=>b<0||est(c)>est(p.cards[b])?i:b,-1);
-  if(S.again){S.again=false;S.drawn=take();render();fly('#deck','.now .c');return later(bot,SLOW.draw)}
-  if(!S.drawn&&S.fresh){
-    const b=p.cards.findIndex(c=>c.k.includes(me)&&c.r===S.fresh&&val(c)>0);
-    if(b>=0)return burn(b);
-    /* أحياناً يجرّب حظه بكرت ما شافه */
-    const u=p.cards.findIndex(c=>!c.k.includes(me));
-    if(u>=0&&S.caller<0&&Math.random()<.15)return burn(u);
-  }
-  const unk=p.cards.filter(c=>!c.k.includes(me)).length,sum=p.cards.reduce((a,c)=>a+est(c),0);
-  if(!S.drawn&&canCall()&&unk<2&&sum<=7+S.count/S.p.length*.3)return call();
-  if(!S.drawn&&canPick()){
-    const v=val(S.disc[S.disc.length-1]),b=best();
-    if(v<=4&&est(p.cards[b])-v>2)return takeCard(b);
-  }
-  if(!S.drawn){S.fresh=S.pick=null;S.drawn=take();render();fly('#deck','.now .c');return later(bot,SLOW.draw)}
-  if(canK()){two();return later(bot,SLOW.act)}
-  const c=S.drawn;
-  const rivals=shuf(S.p.map((_,i)=>i).filter(i=>i!==me)).sort((a,b)=>S.p[a].cards.length-S.p[b].cards.length);
-  const tgt=S.caller>=0&&S.caller!==me?S.caller:rivals[0];
-  if(joker(c)){
-    if(red(c))return addTo(tgt);
-    if(p.cards.length)return give(best(),tgt);
-    return drop();
-  }
-  if(c.r==='Q'&&unk){shuf(p.cards.filter(x=>!x.k.includes(me)))[0].k.push(me);drop();S.msg=`${N(me)} طلع له Q وشاف كرت واحد من كروته`;return render()}
-  const i=best();
-  if(c.r==='J'&&canJack()){
-    const o=[];S.p.forEach((x,j)=>j!==me&&x.cards.forEach((y,h)=>o.push([est(y)+Math.random()*.1,j,h])));
-    o.sort((a,b)=>a[0]-b[0]);
-    if(est(p.cards[i])-o[0][0]>1.5)return jack(i,o[0][1],o[0][2]);
-  }
-  if(i>=0&&val(c)<est(p.cards[i])-(p.cards[i].k.includes(me)?0:1))swap(i);else drop();
-}
-function draw(){S.fresh=S.pick=null;S.drawn=take();present();fly('#deck','.now .c')}
-function two(){
-  S.kk=S.more=true;toss(S.drawn);S.drawn=take();
-  if(cur().b){S.msg=`${N(S.turn)} طلع له K، وبيسحب كرتين`;S.phase='bot';render()}else present();
-  fly('#deck','.now .c');
-}
-function second(){S.left=LIMIT;S.drawn=take();present();fly('#deck','.now .c')}
-/* عداد الوقت: يوقف إذا الصفحة مخفية أو القوانين مفتوحة */
-const MINE=['turn','burn','take','drawn','jr','jb','jo','jt','q','second'];
-function tick(){
-  if(!S||document.hidden||document.querySelector('dialog[open]'))return;
-  const mine=MINE.includes(S.phase);if(!mine&&S.phase!=='bot')return;
-  S.left=Math.max(0,S.left-1);store.set('mst-game5',S);
-  const k=$('clk');if(k){k.textContent=S.left;k.parentNode.classList.toggle('low',S.left<=5);k.nextElementSibling.style.transform=`scaleX(${S.left/LIMIT})`}
-  if(!mine)return;
-  if(S.left>0){if(S.left<=5)snd('tick');return}
-  S.more=S.again=false;
-  if(!S.drawn){S.fresh=S.pick=null;S.drawn=take()}
-  drop(true);
-}
-function present(){
-  const c=S.drawn;S.peek=[];S.sel=-1;
-  if(joker(c)){
-    if(red(c)){S.phase='jr';S.msg='طلع لك الجوكر الأحمر|اضغط لاعب تزيده كرت'}
-    else if(cur().cards.length){S.phase='jb';S.msg='طلع لك الجوكر الأسود|اضغط كرت من كروتك تعطيه غيرك'}
-    else{S.phase='drawn';S.msg='جوكر أسود، بس ما عندك كروت|ارمه'}
-  }else if(canK()){S.phase='drawn';S.msg='طلع لك K|تقدر تسحب كرتين، واحد بعد الثاني'}
-  else if(canLook()){S.phase='drawn';S.msg='طلع لك Q|تقدر تشوف كرت واحد من كروتك'}
-  else if(c.r==='J'&&canJack()){S.phase='drawn';S.msg='طلع لك J|تقدر تبدّل كرتك مع كرت أي لاعب'}
-  else if(c.r==='J'){S.phase='drawn';S.msg=(S.kk?'J بعد K ما ينستخدم':'طلع لك J، بس ما في كروت تبدّل معها')+'|ارمه، أو بدّله بكرت من كروتك'}
-  else{S.phase='drawn';S.msg=`${S.kk?(S.more?'الأول:':'الثاني:'):'سحبت'} ${label(c)}، قيمته ${val(c)}|${cur().cards.length?'ارمه، أو بدّله بكرت من كروتك':'ارمه'}`}
-  render();
-}
-function fly(a,b){
-  const to=document.querySelector(b),r=typeof a==='string'?document.querySelector(a)?.getBoundingClientRect():a;
-  if(!to||!r||!to.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const turnSound=(o,v)=>{if(v.phase!=='peek'&&v.phase!=='end'&&(!o||o.turn!==v.turn||o.phase==='peek'))snd(v.turn===v.me?'mine':'turn')};
+function fly(r,to){
+  if(!r||!to.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const t=to.getBoundingClientRect();
   to.animate([{transform:`translate(${r.x+r.width/2-t.x-t.width/2}px,${r.y+r.height/2-t.y-t.height/2}px)`},{transform:'none'}],{duration:1700,easing:'cubic-bezier(.45,.05,.25,1)'});
 }
+setInterval(()=>{ // عداد الثواني. ضد البوتات يوقف إذا فتحت القوانين
+  if(!V)return;
+  const live=live_(),pause=G&&(document.hidden||document.querySelector('dialog[open]'));
+  if(pause)return;
+  if(live&&V.left>0){
+    V.left--;const k=$('clk');
+    if(k){k.textContent=V.left;k.parentNode.classList.toggle('low',V.left<=5);k.nextElementSibling.style.transform=`scaleX(${V.left/LIMIT})`}
+    if(V.left>0&&V.left<=5&&V.turn===V.me&&V.phase!=='bot'&&V.phase!=='peek')snd('tick');
+  }
+  if(G)G.tick();
+},1000);
+const live_=()=>['turn','drawn','second','bot'].includes(V.phase)||(!!R&&V.phase==='peek');
 
 /* ---------- الرسم ---------- */
+const pill=i=>`<span class="pl" style="--p:${COL[i]}">${esc(V.p[i].n)}</span>`;
+const rich=t=>esc(t).replace(/§(\d)§/g,(_,i)=>V.p[i]?pill(+i):'');
 function render(){
-  store.set('mst-game5',S);
-  $('bQuit').hidden=!S;$('ttl').hidden=!S;$('bBoard').hidden=!S||S.phase==='end';
-  M.innerHTML=!S?setup():S.phase==='end'?results():table();
+  const s=V?(V.phase==='end'?'end':'game'):L?'lobby':'home';
+  $('bQuit').hidden=s==='home';$('ttl').hidden=s==='home';$('bBoard').hidden=s!=='game';
+  if(!R)$('net').hidden=true;
+  const f=document.activeElement?.id;
+  M.innerHTML=s==='home'?home():s==='lobby'?lobby():s==='end'?results():table();
+  if(f&&s==='home')$(f)?.focus();
 }
-function setup(){
+function home(){
   const n=seats.length-1;
-  return `<div class="home"><div class="hero"><div class="disc"></div><div class="fan" aria-hidden="true">${[{r:'10',s:'h'},{r:'K',s:'s'},{r:'JK',s:'R'},{}].map((c,i)=>face(c,{up:i<3})).join('')}</div></div>
-  <h2>المستور</h2><p class="lead">احفظ كروتك، غيّرها بذكاء، وخلّ مجموعك أقل واحد</p>
-  <div class="set"><label for="n0">اسمك</label><input id="n0" maxlength="14" value="${esc(seats[0].n)}">
-  <span class="lb" id="lb">كم بوت تلعب ضده؟</span><div class="cnt" role="group" aria-labelledby="lb">${[1,2,3,4,5].map(i=>`<button data-a="count" data-i="${i}" aria-pressed="${i===n}">${i}</button>`).join('')}</div>
-  <button class="go" data-a="start">ابدأ اللعب</button>
-  <details><summary>غيّر أسماء البوتات</summary>${seats.slice(1).map((s,i)=>`<input id="n${i+1}" maxlength="14" value="${esc(s.n)}" aria-label="اسم البوت ${i+1}" style="border-inline-start:10px solid ${COL[i+1]}">`).join('')}</details></div></div>`;
+  return `<div class="home"><div class="hero"><div class="disc"></div><div class="fan" aria-hidden="true">${[{r:'10',s:'h'},{r:'K',s:'s'},{r:'JK',s:'R'},{}].map(c=>face(c)).join('')}</div></div>
+  <h2>المستور</h2>
+  <div class="set"><label for="n0">اسمك</label><input id="n0" maxlength="14" value="${esc(seats[0].n)}" autocomplete="off">
+  ${note?`<p class="note" role="alert">${esc(note)}</p>`:''}
+  ${ONLINE?`<section><h3>مع ربعك أونلاين</h3>
+    <button class="go" data-a="create" ${busy?'disabled':''}>${busy?'لحظة...':'أنشئ غرفة'}</button>
+    <div class="join"><input id="code" inputmode="numeric" maxlength="5" placeholder="رقم الغرفة" aria-label="رقم الغرفة" autocomplete="off" value="${esc(wantCode)}"><button data-a="join" ${busy?'disabled':''}>ادخل</button></div></section>`:''}
+  <section><h3 id="lb">ضد البوتات</h3><div class="cnt" role="group" aria-labelledby="lb">${[1,2,3,4,5].map(i=>`<button data-a="count" data-i="${i}" aria-pressed="${i===n}" aria-label="${i} بوت">${i}</button>`).join('')}</div>
+  <button class="${ONLINE?'alt':'go'}" data-a="start">العب ضد ${n===1?'بوت واحد':n===2?'بوتين':n+' بوتات'}</button>
+  <details><summary>غيّر أسماء البوتات</summary>${seats.slice(1).map((s,i)=>`<input id="n${i+1}" maxlength="14" value="${esc(s.n)}" aria-label="اسم البوت ${i+1}" style="border-inline-start:10px solid ${COL[i+1]}">`).join('')}</details></section></div></div>`;
 }
-/* أماكن اللاعبين حول الدائرة: أنت تحت، بعدك اللي على يمينك ثم فوق ثم اليسار */
+let wantCode=(location.hash.match(/^#(\d{5})$/)||[])[1]||'';
+function lobby(){
+  const l=L,tot=l.ps.length+l.bots;
+  return `<div class="lob"><p>رقم الغرفة</p><div class="code">${esc(l.code)}</div>
+  <button class="go" data-a="share">أرسل الدعوة</button>
+  <h3>اللاعبين (${tot} من 6)</h3><ul>${l.ps.map((p,i)=>`<li><span class="pl" style="--p:${COL[i]}">${esc(p.n)}</span><small>${p.host?'صاحب الغرفة':''}${p.on?'':' غايب'}${i===l.me?' (أنت)':''}</small></li>`).join('')}${Array.from({length:l.bots},(_,i)=>`<li><span class="pl" style="--p:${COL[l.ps.length+i]}">بوت</span></li>`).join('')}</ul>
+  ${l.host?`<div class="step"><span>عدد البوتات</span><button data-a="bots" data-i="${l.bots-1}" ${l.bots<1?'disabled':''} aria-label="انقص بوت">−</button><b>${l.bots}</b><button data-a="bots" data-i="${l.bots+1}" ${tot>5?'disabled':''} aria-label="زيد بوت">+</button></div>
+  <button class="go" data-a="begin" ${tot<2?'disabled':''}>${tot<2?'ننتظر لاعب ثاني':'ابدأ اللعب'}</button>`:`<p>ننتظر ${esc(l.hostName||'صاحب الغرفة')} يبدأ اللعب...</p>`}</div>`;
+}
+/* أماكن اللاعبين: أنت تحت، بعدك اللي على يمينك ثم فوق ثم اليسار */
 const POS=[,[[50,9]],[[18,20],[82,20]],[[13.5,28],[50,9],[86.5,28]],[[13.5,33],[29,9],[71,9],[86.5,33]],[[13.5,33],[18,10],[50,8],[82,10],[86.5,33]]];
 const badge=i=>{
-  if(S.turn!==i||S.phase==='peek')return '';
-  const live=S.phase==='bot'||MINE.includes(S.phase);
-  const w=i===S.viewer?(S.caller>=0?'دورك الأخير':'دورك'):S.drawn?(S.kk?(S.more?'سحب الأول':'سحب الثاني'):'سحب كرت'):'دوره';
-  return `<span class="turn ${live&&S.left<=5?'low':''}">${w}${live?` <b id="clk">${S.left}</b><s style="transform:scaleX(${S.left/LIMIT})"></s>`:''}</span>`};
+  if(V.turn!==i||V.phase==='peek')return '';
+  const w=i===V.me?(V.caller>=0?'دورك الأخير':'دورك'):V.drawn?(V.kk?(V.more?'سحب الأول':'سحب الثاني'):'سحب كرت'):'دوره';
+  return `<span class="turn ${live_()&&V.left<=5?'low':''}">${w}${live_()?` <b id="clk">${V.left}</b><s style="transform:scaleX(${V.left/LIMIT})"></s>`:''}</span>`};
 function table(){
-  const v=S.viewer,me=S.p[v],ph=S.phase,n=S.p.length-1;
-  const tgt=ph==='jr'||(ph==='jb'&&S.sel>=0)||(ph==='jt'&&S.from<0);
-  const ops=S.p.map((x,i)=>{if(i===v)return '';const can=tgt&&(ph!=='jt'||x.cards.length),t=can?'button':'div',[l,p]=[100-POS[n][i-1][0],POS[n][i-1][1]];
-    return `<${t} class="op ${S.turn===i&&ph!=='peek'?'on':''} ${can||(ph==='jt'&&S.from===i)?'tgt':''}" style="--p:${COL[i]};left:${l}%;top:${p}%" ${can?`data-a="tgt" data-i="${i}"`:''}>${badge(i)}<strong>${pill(i)}</strong><span class="cs">${x.cards.map(c=>face(c,{up:c.id===S.show,cls:pub(c)?'pub':''})).join('')}</span></${t}>`}).join('');
-  const act={peek:'peek',drawn:'swap',jb:'sel',jo:'sel',burn:'burn',q:'look',take:'takeit'}[ph],many=me.cards.length>4,m=(me.cards.length-1)/2;
-  const pick=ph==='jt'&&S.from>=0;
-  const hand=pick
-    ?S.p[S.from].cards.map((c,h)=>`<div>${face(c,{cls:pub(c)?'pub':'',a:'grab',i:S.from*100+h,al:`كرت ${h+1} عند ${esc(S.p[S.from].n)}`})}</div>`).join('')
-    :me.cards.map((c,i)=>{const up=(ph==='peek'||ph==='drawn')&&S.peek.includes(i)||c.id===S.show;
-    return `<span${many?'':` style="rotate:${(m-i)*4}deg;translate:0 ${(m-i)**2*3}px"`}>${face(c,{up,i,a:act&&!(ph==='peek'&&(up||S.peek.length>1))?act:'',cls:(up?'':pub(c)?'pub ':c.k.includes(v)?'seen ':'')+(S.sel===i?'sel':''),al:`كرتك رقم ${i+1}`})}</span>`}).join('');
-  const top=S.disc[S.disc.length-1],shown=S.show!=null&&S.p.flatMap(x=>x.cards).find(c=>c.id===S.show);
-  let now='';
-  if(shown)now=face({...shown,id:null},{up:true});
-  else if(S.drawn)now=face({...S.drawn,id:null},{up:S.turn===v});
-  let [ev,todo]=S.msg.includes('|')?S.msg.split('|'):['',S.msg];
-  if(ph==='turn'){ev=S.msg.replace('|',' ');todo=canPick()?`اسحب كرت، أو خذ ${top.r}`:'اسحب كرت'}
-  if(ph==='second'){ev=S.msg.replace('|',' ');todo='اسحب الكرت الثاني'}
-  if(ph==='bot'){ev='';todo=S.msg.replace('|',' ')}
-  return `<div class="ring"><div class="felt"></div>${[[19.5,67,58],[80.5,67,-58]].map(([l,p,a])=>`<svg class="way" viewBox="0 0 24 24" style="left:${l}%;top:${p}%;rotate:${a}deg" aria-hidden="true"><path d="M8 5l8 7-8 7"/></svg>`).join('')}
-  <div class="mid"><div class="now" style="--p:${S.turn===v?'var(--gold)':COL[S.turn]}">${now}</div>
+  const v=V.me,me=V.p[v],k=V.p.length,mine=V.turn===v&&!V.auto,d=V.drawn,can=V.can;
+  // خطوتي الحالية
+  let ph=V.phase;
+  if(ph==='peek')ph=me.ok?'wait':'peek';
+  else if(['turn','drawn','second'].includes(ph)&&!mine)ph='watch';
+  else if(ph==='drawn'&&d.r==='JK')ph=d.s==='R'?'jr':me.cards.length?'jb':'drawn';
+  else if(U.m)ph=U.m;
+  const tgt=ph==='jr'||(ph==='jb'&&U.sel>=0)||(ph==='jt'&&U.from<0);
+  let ops='';
+  for(let q=1;q<k;q++){const i=(v+q)%k,x=V.p[i],hit=tgt&&(ph!=='jt'||x.cards.length),t=hit?'button':'div',l=100-POS[k-1][q-1][0],p=POS[k-1][q-1][1];
+    ops+=`<${t} class="op ${V.turn===i&&V.phase!=='peek'?'on':''} ${hit||(ph==='jt'&&U.from===i)?'tgt':''} ${x.away?'gone':''}" style="--p:${COL[i]};left:${l}%;top:${p}%" ${hit?`data-a="tgt" data-i="${i}"`:''}>${badge(i)}<strong>${pill(i)}</strong><span class="cs">${x.cards.map(c=>face(c,{z:'h'+i,cls:c.pub?'pub':''})).join('')}</span></${t}>`}
+  const pick=ph==='jt'&&U.from>=0,a={peek:me.cards.filter(c=>c.r).length<2?'peek':'',drawn:'swap',jb:'sel',jo:'sel',burn:'burn',q:'look',take:'takeit'}[ph],list=pick?V.p[U.from].cards:me.cards,many=list.length>4,mid=(list.length-1)/2;
+  const hand=list.map((c,i)=>`<span${many||pick?'':` style="rotate:${(mid-i)*4}deg;translate:0 ${(mid-i)**2*3}px"`}>${face(pick?{...c,id:0}:c,{z:'h'+v,i,a:pick?'grab':a&&!(ph==='peek'&&c.r)?a:'',cls:(c.r?'':c.pub?'pub ':c.seen?'seen ':'')+(!pick&&U.sel===i?'sel':''),al:pick?`كرت ${i+1} عند ${esc(V.p[U.from].n)}`:`كرتك رقم ${i+1}`})}</span>`).join('');
+  const shown=V.show&&V.p.flatMap(x=>x.cards).find(c=>c.id===V.show);
+  const now=shown?face({...shown,id:0}):d?face(d,{z:'n'}):'';
+  const kk=V.kk?(V.more?'الأول:':'الثاني:'):'سحبت';
+  let [ev,todo]=V.ev.includes('|')?V.ev.split('|'):['',V.ev];
+  const flat=V.ev.replace('|',' ');
+  if(ph==='peek'){ev=R?'معك 30 ثانية':'';todo=a?'اضغط كرتين عشان تشوفهم':'احفظهم زين!'}
+  if(ph==='wait'){ev='';todo='ننتظر الباقين يحفظون كروتهم'}
+  if(ph==='turn'){ev=flat;todo=can.pick?`اسحب كرت، أو خذ ${V.top.r}`:'اسحب كرت'}
+  if(ph==='second'){ev=flat;todo='اسحب الكرت الثاني'}
+  if(ph==='bot'||ph==='watch'){ev='';todo=flat}
+  if(ph==='jr'){ev='طلع لك الجوكر الأحمر';todo='اضغط لاعب تزيده كرت'}
+  if(ph==='jb'){ev='طلع لك الجوكر الأسود';todo=U.sel<0?'اضغط كرت من كروتك تعطيه غيرك':'اضغط اللاعب اللي بتعطيه'}
+  if(ph==='burn'){ev='إذا غلطت ينزاد عليك كرت ويروح دورك';todo=`اضغط الكرت اللي تظن إنه ${can.burn}`}
+  if(ph==='take'){ev=`بتاخذ ${label(V.top)}`;todo='اضغط كرتك اللي بتبدّله فيه'}
+  if(ph==='q'){ev='كرت واحد بس، حتى لو شفته من قبل';todo='اضغط الكرت اللي تبي تشوفه'}
+  if(ph==='jo'){ev='الخطوة 1 من 3';todo='اضغط الكرت اللي بتعطيه'}
+  if(ph==='jt'){ev=`الخطوة ${pick?3:2} من 3`;todo=pick?`اضغط الكرت اللي بتاخذه من §${U.from}§`:'اضغط اللاعب اللي بتبدّل معه'}
+  if(ph==='drawn'){
+    const put=me.cards.length?'ارمه، أو بدّله بكرت من كروتك':'ارمه';
+    if(d.r==='JK'){ev='جوكر أسود، بس ما عندك كروت';todo='ارمه'}
+    else if(can.k){ev='طلع لك K';todo='تقدر تسحب كرتين، واحد بعد الثاني'}
+    else if(can.look){ev='طلع لك Q';todo='تقدر تشوف كرت واحد من كروتك'}
+    else if(can.jack){ev='طلع لك J';todo='تقدر تبدّل كرتك مع كرت أي لاعب'}
+    else if(d.r==='J'){ev=V.kk?'J بعد K ما ينستخدم':'طلع لك J، بس ما في كروت تبدّل معها';todo=put}
+    else if(V.peek.length){ev='احفظه';todo='بعدها ارمِ الـQ أو بدّله'}
+    else{ev=`${kk} ${label(d)}، قيمته ${val(d)}`;todo=put}
+  }
+  const go=(x,t,c='')=>`<button class="${c}" data-a="${x}">${t}</button>`;
+  const acts=ph==='peek'&&!a?go('memo','حفظتهم','go'):ph==='turn'?go('draw','اسحب','go')+(can.pick?go('pickup','خذ '+V.top.r):'')+(can.burn?go('tryburn','احرق '+can.burn):'')+(can.call?go('call','إنهاء الجولة','fin'):'')
+    :ph==='second'?go('second','اسحب الثاني','go'):['burn','jo','jt','q','take'].includes(ph)?go('back','رجوع')
+    :ph==='drawn'?(can.k?go('two','اسحب كرتين','go'):'')+(can.look?go('queen','شوف كرت','go'):'')+(can.jack?go('usej','بدّل مع لاعب','go'):'')+go('drop','ارمه'):'';
+  return `<div class="ring"><div class="felt"></div>${[[19.5,67,58],[80.5,67,-58]].map(([l,p,r])=>`<svg class="way" viewBox="0 0 24 24" style="left:${l}%;top:${p}%;rotate:${r}deg" aria-hidden="true"><path d="M8 5l8 7-8 7"/></svg>`).join('')}
+  <div class="mid"><div class="now" style="--p:${mine?'var(--gold)':COL[V.turn]}">${now}</div>
   <div class="pile">${ph==='turn'||ph==='second'?`<button class="c back stack pick" id="deck" data-a="${ph==='turn'?'draw':'second'}" aria-label="اسحب كرت"></button>`:'<span class="c back stack" id="deck"></span>'}</div>
-  <div class="pile">${top?face(top,ph==='turn'&&canPick()?{up:true,a:'pickup'}:{up:true}):'<span class="c slot"></span>'}</div></div>${ops}
+  <div class="pile">${V.top?face(V.top,{z:'d',a:ph==='turn'&&can.pick?'pickup':''}):'<span class="c slot"></span>'}</div></div>${ops}
   <div class="say" aria-live="polite">${ev?`<small>${rich(ev)}</small>`:''}<b>${rich(todo)}</b></div></div>
-  <section class="me"><div class="mine">${badge(v)}${pill(v)}</div><div class="hand ${(pick?S.p[S.from].cards.length>4:many)?'many':''}">${hand||'ما عندك كروت، مجموعك 0'}</div>
-  <div class="acts">${ph==='peek'&&S.peek.length>1?'<button class="go" data-a="memo">حفظتهم</button>':''}${ph==='turn'?`<button class="go" data-a="draw">اسحب</button>${canPick()?`<button data-a="pickup">خذ ${top.r}</button>`:''}${S.fresh&&me.cards.length?`<button data-a="tryburn">احرق ${S.fresh}</button>`:''}${canCall()?'<button class="fin" data-a="call">إنهاء الجولة</button>':''}`:''}${ph==='second'?'<button class="go" data-a="second">اسحب الثاني</button>':''}${ph==='drawn'&&canK()?'<button class="go" data-a="two">اسحب كرتين</button>':''}${ph==='drawn'&&canLook()?'<button class="go" data-a="queen">شوف كرت</button>':''}${ph==='drawn'&&S.drawn.r==='J'&&canJack()?'<button class="go" data-a="usej">بدّل مع لاعب</button>':''}${['burn','jo','jt','q','take'].includes(ph)?'<button data-a="back">رجوع</button>':''}${ph==='drawn'?'<button data-a="drop">ارمه</button>':''}</div></section>`;
+  <section class="me"><div class="mine">${badge(v)}${pill(v)}</div><div class="hand ${many?'many':''}">${hand||'ما عندك كروت، مجموعك 0'}</div>
+  <div class="acts">${acts}</div></section>`;
 }
 function board(){
-  if(!S.hist.length)return '<p>ما خلصت ولا جولة لين الحين.</p>';
-  const min=Math.min(...S.p.map(x=>x.tot));
-  return `<table class="score"><thead><tr><th>الجولة</th>${S.p.map((x,i)=>`<th>${pill(i)}</th>`).join('')}</tr></thead>
-  <tbody>${S.hist.map((h,k)=>`<tr><td>${k+1}</td>${h.s.map((v,i)=>`<td>${v}${h.d===i?'<small>×2</small>':''}</td>`).join('')}</tr>`).join('')}</tbody>
-  <tfoot><tr><td>المجموع</td>${S.p.map(x=>`<td class="${x.tot>=GOAL?'out':x.tot===min?'top':''}">${x.tot}</td>`).join('')}</tr></tfoot></table>`;
+  if(!V.hist.length)return '<p>ما خلصت ولا جولة لين الحين.</p>';
+  const min=Math.min(...V.p.map(x=>x.tot));
+  return `<table class="score"><thead><tr><th>الجولة</th>${V.p.map((x,i)=>`<th>${pill(i)}</th>`).join('')}</tr></thead>
+  <tbody>${V.hist.map((h,k)=>`<tr><td>${k+1}</td>${h.s.map((x,i)=>`<td>${x}${h.d===i?'<small>×2</small>':''}</td>`).join('')}</tr>`).join('')}</tbody>
+  <tfoot><tr><td>المجموع</td>${V.p.map(x=>`<td class="${x.tot>=GOAL?'out':x.tot===min?'top':''}">${x.tot}</td>`).join('')}</tr></tfoot></table>`;
 }
 function results(){
-  const o=[...S.p].sort((a,b)=>a.sum-b.sum),names=(l,w)=>l.length>1?'تعادل: '+l.map(x=>esc(x.n)).join(' و'):esc(l[0].n)+w;
-  const w=o.filter(x=>x.sum===o[0].sum),mt=Math.min(...S.p.map(x=>x.tot)),out=S.p.filter(x=>x.tot>=GOAL);
-  return `<h2 class="fin-t">${S.over?names(S.p.filter(x=>x.tot===mt),' فاز بالقيم!'):names(w,` فاز بالجولة ${S.round}`)}</h2>
-  <p class="fin-s">${S.over?`انتهى القيم، لأن ${out.map(x=>pill(S.p.indexOf(x))).join(' و')} وصل ${GOAL}`:`القيم ينتهي إذا وصل أي لاعب ${GOAL}`}</p>
+  const ix=x=>V.p.indexOf(x),o=[...V.p].sort((a,b)=>a.sum-b.sum),names=(l,w)=>l.length>1?'تعادل: '+l.map(x=>esc(x.n)).join(' و'):esc(l[0].n)+w;
+  const w=o.filter(x=>x.sum===o[0].sum),mt=Math.min(...V.p.map(x=>x.tot)),out=V.p.filter(x=>x.tot>=GOAL),boss=G||R?.info?.host;
+  return `<h2 class="fin-t">${V.over?names(V.p.filter(x=>x.tot===mt),' فاز بالقيم!'):names(w,` فاز بالجولة ${V.round}`)}</h2>
+  <p class="fin-s">${V.over?`انتهى القيم، لأن ${out.map(x=>pill(ix(x))).join(' و')} وصل ${GOAL}`:`القيم ينتهي إذا وصل أي لاعب ${GOAL}`}</p>
   <div class="paper">${board()}</div>
-  <div class="acts" style="margin:0 0 20px"><button class="go" data-a="${S.over?'fresh':'again'}">${S.over?'قيم جديد':'الجولة التالية'}</button><button data-a="quit">تغيير اللاعبين</button></div>
-  ${o.map(x=>`<div class="res ${w.includes(x)?'win':''}"><div><strong>${pill(S.p.indexOf(x))}${S.p[S.caller]===x?' (أنهى الجولة)':''}</strong><b class="n">${x.sum}</b></div><p>${x.cards.map(c=>face(c,{up:true})).join('')||'بدون كروت'}</p>${S.dbl&&S.p[S.caller]===x?`<span class="dbl">أنهى الجولة وفيه أقل منه، فتضاعف: ${x.raw} × 2 = ${x.sum}</span>`:''}</div>`).join('')}`;
+  <div class="acts" style="margin:0 0 20px">${boss?`<button class="go" data-a="next">${V.over?'قيم جديد':'الجولة التالية'}</button><button data-a="${G?'quit':'lobby'}">تغيير اللاعبين</button>`:`<p>ننتظر ${esc(R?.info?.hostName||'صاحب الغرفة')} يبدأ ${V.over?'قيم جديد':'الجولة التالية'}...</p>`}</div>
+  ${o.map(x=>`<div class="res ${w.includes(x)?'win':''}"><div><strong>${pill(ix(x))}${V.p[V.caller]===x?' (أنهى الجولة)':''}</strong><b class="n">${x.sum}</b></div><p>${x.cards.map(c=>face({...c,id:0})).join('')||'بدون كروت'}</p>${V.dbl&&V.p[V.caller]===x?`<span class="dbl">أنهى الجولة وفيه أقل منه، فتضاعف: ${x.raw} × 2 = ${x.sum}</span>`:''}</div>`).join('')}`;
 }
 
 /* ---------- الأحداث ---------- */
-const save=()=>store.set('mst-seats',seats);
-const quit=()=>{clearTimeout(T);S=null;render()};
+const saveSeats=()=>store.set('mst-seats',seats);
+const quit=()=>{if(R)return R.leave();G?.stop();G=V=L=null;store.set('mst-g6',null);render()};
+const named=()=>{const n=seats[0].n.trim();if(n&&n!=='أنت')return true;note='اكتب اسمك أول، عشان يعرفونك ربعك';render();$('n0').focus();$('n0').select();return false};
+const ui=(m,x={})=>{U={m,sel:-1,from:-1,...x};render()};
 const A={
-  count(n){while(seats.length>n+1)seats.pop();while(seats.length<n+1)seats.push({n:BOTS.find(b=>!seats.some(s=>s.n===b))||'بوت',b:true});save();render()},
-  start(){deal()},fresh(){deal()},again(){deal(S)},quit,
-  queen(){S.phase='q';S.msg='كرت واحد بس، حتى لو شفته من قبل|اضغط الكرت اللي تبي تشوفه';render()},
-  look(i){const c=S.p[0].cards[i];if(!c.k.includes(0))c.k.push(0);S.peek=[i];S.looked=S.drawn.id;S.phase='drawn';S.msg='احفظه|بعدها ارمِ الـQ أو بدّله';render()},
-  peek(i){S.peek.push(i);S.p[S.viewer].cards[i].k.push(S.viewer);if(S.peek.length>1)S.msg='احفظهم زين!';render()},
-  memo(){S.p[S.viewer].ok=true;S.msg='';nextPeek()},
-  draw,call,drop,swap,
-  two,
-  second,
-  pickup(){S.phase='take';S.msg=`بتاخذ ${label(S.disc[S.disc.length-1])}|اضغط كرتك اللي بتبدّله فيه`;render()},
-  takeit:takeCard,
-  tryburn(){S.phase='burn';S.msg=`إذا غلطت ينزاد عليك كرت ويروح دورك|اضغط الكرت اللي تظن إنه ${S.fresh}`;render()},
-  burn,
-  usej(){S.phase='jo';S.peek=[];S.sel=-1;S.msg='الخطوة 1 من 3|اضغط الكرت اللي بتعطيه';render()},
-  back(){const b=S.phase==='burn'||S.phase==='take';S.phase=b?'turn':'drawn';S.sel=-1;S.msg=b?'':S.drawn.r==='Q'?'معك Q|شوف كرت، أو ارمه، أو حطه مكان كرت من كروتك':'معك J|بدّل مع لاعب، أو ارمه، أو حطه مكان كرت من كروتك';render()},
-  grab(x){jack(S.sel,Math.floor(x/100),x%100)},
-  sel(i){S.sel=i;if(S.phase!=='jb'){S.phase='jt';S.from=-1;S.msg='الخطوة 2 من 3|اضغط اللاعب اللي بتبدّل معه';return render()}S.msg='الجوكر الأسود|اضغط اللاعب اللي بتعطيه';render()},
-  tgt(i){if(S.phase==='jt'){S.from=i;S.msg=`الخطوة 3 من 3|اضغط الكرت اللي بتاخذه من ${N(i)}`;return render()}
-    S.phase==='jr'?addTo(i):give(S.sel,i)}
+  count(n){while(seats.length>n+1)seats.pop();while(seats.length<n+1)seats.push({n:BOTS.find(b=>!seats.some(s=>s.n===b))||'بوت',b:true});saveSeats();render()},
+  start(){note='';local();V=null;G.deal(seats.map((s,i)=>({n:s.n.replace(/[§|]/g,'').trim()||(i?`بوت ${i}`:'أنت'),b:s.b})))},
+  create(){if(named())create()},
+  join(){const c=$('code').value.replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x)).replace(/\D/g,'');wantCode=c;if(!named())return;if(c.length!==5){note='رقم الغرفة 5 أرقام';return render()}room(c)},
+  async share(){const url=`${location.origin}/#${L.code}`,text=`تعال العب معي المستور! رقم الغرفة ${L.code}`;
+    try{if(navigator.share)return await navigator.share({text,url});await navigator.clipboard.writeText(`${text}\n${url}`);document.querySelector('[data-a=share]').textContent='انتسخت الدعوة'}catch{}},
+  bots(n){R.send({a:'bots',n})},begin(){R.send({a:'start'})},lobby(){R.send({a:'lobby'})},
+  next(){G?G.next():R.send({a:'next'})},quit,
+  peek(i){act({a:'peek',i})},memo(){act({a:'memo'})},draw(){act({a:'draw'})},second(){act({a:'second'})},drop(){act({a:'drop'})},call(){act({a:'call'})},two(){act({a:'two'})},
+  swap(i){act({a:'swap',i})},burn(i){act({a:'burn',i})},takeit(i){act({a:'pickup',i})},look(i){act({a:'look',i})},
+  tryburn(){ui('burn')},pickup(){ui('take')},queen(){ui('q')},usej(){ui('jo')},back(){ui('')},
+  sel(i){U.m==='jo'?ui('jt',{sel:i}):ui('',{sel:i})},
+  tgt(i){if(U.m==='jt')return ui('jt',{sel:U.sel,from:i});act(V.drawn.s==='R'?{a:'red',j:i}:{a:'black',i:U.sel,j:i})},
+  grab(h){act({a:'jack',i:U.sel,j:U.from,h})}
 };
-M.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](+b.dataset.i)});
-M.addEventListener('input',e=>{if(/^n\d$/.test(e.target.id)){seats[+e.target.id[1]].n=e.target.value;save()}});
-$('bQuit').onclick=quit;
+M.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](+b.dataset.i)});
+M.addEventListener('input',e=>{if(/^n\d$/.test(e.target.id)){seats[+e.target.id[1]].n=e.target.value;saveSeats()}if(e.target.id==='code')wantCode=e.target.value});
+M.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='code')A.join()});
+$('bQuit').onclick=()=>{if(R&&V&&V.phase!=='end')$('sure').showModal();else quit()};
+$('bYes').onclick=()=>{$('sure').close();quit()};$('bNo').onclick=()=>$('sure').close();
 const icon=()=>{$('bSnd').setAttribute('aria-pressed',!mute);$('bSnd').setAttribute('aria-label',mute?'شغّل الصوت':'اقفل الصوت');$('waves').setAttribute('d',mute?'M16 9l6 6M22 9l-6 6':'M16 8.5a5 5 0 010 7M19 5.5a9 9 0 010 13')};
 $('bSnd').onclick=()=>{mute=!mute;store.set('mst-mute',mute);icon();snd('mine')};icon();
-/* المتصفح ما يشغّل الصوت إلا بعد أول لمسة */
 addEventListener('pointerdown',()=>{if(AC&&AC.state!=='running')AC.resume()});
 $('bRules').onclick=()=>{$('rules').showModal();$('rules').scrollTop=0};
 $('bBoard').onclick=()=>{$('bt').innerHTML=board();$('board').showModal()};
-$('bC2').onclick=()=>$('board').close();
-setInterval(tick,1000);
-$('bClose').onclick=()=>$('rules').close();
-$('sp').innerHTML=[[{r:'K',s:'s'},'ترميه وتسحب كرتين: تشوف الأول وتبدّله أو ترميه، وبعدها تسحب الثاني. إذا طلع واحد منهم J ما تقدر تستخدمه'],[{r:'Q',s:'h'},'تشوف كرت واحد من كروتك، أي كرت تختاره، حتى لو شفته من قبل'],[{r:'J',s:'s'},'تبدّل كرت من كروتك مع أي كرت عند أي لاعب، بدون ما تشوفه'],[{r:'JK',s:'R'},'تزيد أي لاعب كرت من التوزيعة'],[{r:'JK',s:'B'},'تعطي أي لاعب كرت من كروتك']].map(([c,x])=>`<div class="sp">${face(c,{up:true})}<div>${x}</div></div>`).join('');
-$('vals').innerHTML=[[{r:'10',s:'h'},0],[{r:'10',s:'s'},10],[{r:'A',s:'s'},1],[{r:'J',s:'c'},10],[{r:'Q',s:'d'},10],[{r:'K',s:'s'},10]].map(([c,n])=>`<div>${face(c,{up:true})}= ${n}</div>`).join('')+'<div>2 إلى 9 = رقمها</div>';
+$('bC2').onclick=()=>$('board').close();$('bClose').onclick=()=>$('rules').close();
+$('sp').innerHTML=[[{r:'K',s:'s'},'ترميه وتسحب كرتين: تشوف الأول وتبدّله أو ترميه، وبعدها تسحب الثاني. إذا طلع واحد منهم J ما تقدر تستخدمه'],[{r:'Q',s:'h'},'تشوف كرت واحد من كروتك، أي كرت تختاره، حتى لو شفته من قبل'],[{r:'J',s:'s'},'تبدّل كرت من كروتك مع أي كرت عند أي لاعب، بدون ما تشوفه'],[{r:'JK',s:'R'},'تزيد أي لاعب كرت من التوزيعة'],[{r:'JK',s:'B'},'تعطي أي لاعب كرت من كروتك']].map(([c,x])=>`<div class="sp">${face(c)}<div>${x}</div></div>`).join('');
+$('vals').innerHTML=[[{r:'10',s:'h'},0],[{r:'10',s:'s'},10],[{r:'A',s:'s'},1],[{r:'J',s:'c'},10],[{r:'Q',s:'d'},10],[{r:'K',s:'s'},10]].map(([c,n])=>`<div>${face(c)}= ${n}</div>`).join('')+'<div>2 إلى 9 = رقمها</div>';
 
-/* يكمل اللعبة من مكانها إذا انقفلت الصفحة */
-S=store.get('mst-game5');
-render();
-if(S){if(S.phase==='bot')later(bot,SLOW.turn);if(S.phase==='pause')later(advance,SLOW.turn);if(S.phase==='show')later(settle,SLOW.turn)}
+/* يكمل من مكانه إذا انقفلت الصفحة */
+const lastRoom=store.get('mst-room'),saved=store.get('mst-g6');
+addEventListener('hashchange',()=>{wantCode=(location.hash.match(/^#(\d{5})$/)||[])[1]||wantCode;if(!V&&!L)render()});
+if(ONLINE&&lastRoom&&(!wantCode||wantCode===lastRoom))room(lastRoom);
+else if(!wantCode&&saved&&saved.phase!=='end'){local();G.S=saved;update(G.view(0));G.resume()}
+else render();
 }
 </script>
 <script>if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
