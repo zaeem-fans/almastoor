@@ -349,7 +349,7 @@ const A={
     const c=R?.code;if(!c)return;let ok=false;
     try{await navigator.clipboard.writeText(c);ok=true}catch{
       const t=document.createElement('textarea');t.value=c;t.readOnly=true;t.style.cssText='position:fixed;opacity:0;font-size:16px';document.body.append(t);t.select();t.setSelectionRange(0,9);try{ok=document.execCommand('copy')}catch{}t.remove()}
-    toast(ok?`انتسخ رقم الغرفة ${c}`:'ما قدرنا ننسخه. اضغط مطوّل على الرقم وانسخه');
+    toast(ok?"تم نسخ رقم الغرفة":'ما قدرنا ننسخه. اضغط مطوّل على الرقم وانسخه');
   },
   bots(n){R.send({a:'bots',n})},begin(){R.send({a:'start'})},lobby(){R.send({a:'lobby'})},
   mic(){micToggle()},hush,
