@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>لعبة المستور</title>
-<meta name="claude:search" content="An Arabic hidden-card memory game called المستور, similar to Cabo or Golf. Each player gets four face-down cards, peeks at two, then draws and swaps to reach the lowest total, with red and black jokers that add cards to rivals and a queen that lets you look at one of your cards, a king that draws two more cards one after the other, a jack that swaps cards with a rival, and burning a matching card. Play online in a room with a five-digit code, two to six players, or alone against one to five bots. Round crimson majlis table with black and white Sadu-patterned card backs.">
+<meta name="claude:search" content="An Arabic hidden-card memory game called المستور, similar to Cabo or Golf. Each player gets four face-down cards, peeks at two, then draws and swaps to reach the lowest total, with red and black jokers that add cards to rivals and a queen that lets you look at one of your cards, a king that draws two more cards one after the other, a jack that swaps cards with a rival, and burning a matching card. Play online in a room with a five-digit code, two to ten players, or alone against one to five bots. Round crimson majlis table with black and white Sadu-patterned card backs.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -103,7 +103,7 @@ button:disabled{opacity:.5;cursor:default}
 .lob{width:100%;max-width:440px;margin:auto;text-align:center;display:grid;gap:12px}
 .lob p{margin:0;color:var(--soft)}.code{font:400 clamp(76px,25vw,120px)/.9 Lalezar,Tahoma,sans-serif;letter-spacing:.05em;color:var(--gold);direction:ltr}
 .lob .go{min-height:56px;font-size:20px}.lob h3{margin-top:8px}
-.lob ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.lob li{background:var(--deep);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}.lob small{font-size:14px;color:var(--soft)}
+.lob ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.lob li{background:var(--deep);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}.lob ul.two{grid-template-columns:1fr 1fr}.lob ul.two li{padding:8px 10px;flex-wrap:wrap;gap:2px 6px}.lob ul.two small{font-size:13px}.lob small{font-size:14px;color:var(--soft)}
 .step{display:grid;grid-template-columns:1fr 52px 34px 52px;gap:8px;align-items:center;text-align:start;font-weight:600}.step b{text-align:center;font-size:22px}.step button{font-size:24px;padding:0;min-height:48px}
 #net{position:fixed;inset:auto 16px 16px;z-index:9;background:var(--ink);color:var(--deep);font-weight:700;text-align:center;border-radius:12px;padding:10px}
 .op.gone{opacity:.62}
@@ -114,6 +114,7 @@ button:disabled{opacity:.5;cursor:default}
 .felt{position:absolute;inset:7% 9% 5%;border-radius:50%;background:radial-gradient(closest-side,#5d0b20 0,var(--deep) 91%,var(--ink) 91.5%,var(--ink) 92.5%,transparent 93%),repeating-conic-gradient(var(--black) 0 6deg,var(--ink) 6deg 9deg,var(--red) 9deg 12deg,var(--ink) 12deg 15deg);box-shadow:0 8px 0 #0004}
 .op{position:absolute;translate:-50% -50%;width:max(21%,60px);min-height:44px;background:var(--bg);border-radius:14px;padding:4px 2px 5px;text-align:center;font-weight:400;box-shadow:0 0 0 2px #0005}
 .op strong{display:block;font-size:14px}.op .pl{padding:0 6px;font-size:13px}
+.crowd .op{width:max(17.5%,56px)}.crowd .op .cs{--w2:min(4.7cqw,calc((16cqw - (var(--k) - 1)*3px)/var(--k)))}.crowd .op .pl{padding:0 4px}.crowd .turn{padding-inline:6px}
 @container (max-width:240px){.say small{display:none!important}}
 /* كل كرتين جنب بعض وتحتهم كرتين. الكرت الزايد يفتح عمود جديد */
 .op .cs{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;justify-content:center;gap:3px;margin-top:3px;--w2:min(5.3cqw,calc((20cqw - (var(--k) - 1)*3px)/var(--k)))}
@@ -159,6 +160,7 @@ button:disabled{opacity:.5;cursor:default}
 .score td{padding:7px 2px;border-top:1px solid #0002;font-size:17px}.score td:first-child{font-size:13px;font-weight:600}
 .score small{display:block;font-size:13px;line-height:1;color:var(--red);font-weight:700}
 .score tfoot td{border-top:3px solid var(--black);font-weight:700;font-size:20px}.score tfoot td:first-child{font-size:13px}
+.wide{overflow-x:auto}.score.long{table-layout:auto}.score.long td,.score.long th{padding:5px 8px;white-space:nowrap}.score.long td:first-child{text-align:start;max-width:120px}.score.long .sum{font-weight:700;font-size:20px}.score.long small{display:inline;margin-inline-start:3px}
 .score .out{background:var(--red);color:#fff}.score .top{background:var(--gold)}
 dialog{background:var(--card);color:var(--black);border:0;border-radius:18px;padding:20px;width:min(92vw,520px);max-height:86vh;overflow:auto}
 dialog::backdrop{background:#2b0610cc}
@@ -183,7 +185,7 @@ dialog p{margin:8px 0}
 <p><b>الدور:</b> يمشي بشكل دائري، ويبدأ من اللي على يمينك. الكرت اللي تسحبه ما يشوفه غيرك إلا إذا رميته.</p>
 <p><b>دورك:</b> اسحب كرت، وبعدها بدّله بواحد من كروتك أو ارمه. تسحب مرة وحدة (إلا إذا طلع لك K)، وينتقل الدور للي بعدك.</p>
 <p><b>أخذ الكرت:</b> إذا اللي قبلك بدّل كرت، تقدر تاخذ الكرت اللي طلع من يده بدل ما تسحب، وتبدّله بواحد من كروتك. الكرت المحروق ما ينأخذ.</p>
-<p><b>أونلاين:</b> أنشئ غرفة وأرسل رقمها لربعك، من 2 إلى 6 لاعبين. إذا انقطع أحد يلعب البوت عنه لين يرجع.</p>
+<p><b>أونلاين:</b> أنشئ غرفة وأرسل رقمها لربعك، من 2 إلى 10 لاعبين. إذا انقطع أحد يلعب البوت عنه لين يرجع.</p>
 <p><b>الوقت:</b> لكل لاعب 20 ثانية في دوره. إذا خلص وقتك ينرمي الكرت المسحوب وينتقل الدور.</p>
 <p><b>نهاية الجولة:</b> بعد ما يلعب كل واحد 3 أدوار، يطلع في دورك زر «إنهاء الجولة». إذا ضغطته تلعب دورك عادي، وبعدك كل لاعب يلعب دور أخير، وتنتهي الجولة عند اللي قبلك وتنكشف الكروت. وإذا طلع أي لاعب مجموعه أقل منك، يتضاعف مجموعك: 10 تصير 20.</p>
 <p><b>نهاية القيم:</b> بعد كل جولة تنكتب النقاط في الجدول. أول ما يوصل لاعب 70 ينتهي القيم، واللي مجموعه أقل واحد يفوز.</p>

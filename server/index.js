@@ -1,7 +1,7 @@
 // غرف المستور: كل غرفة Durable Object يدير اللعب، ويرسل لكل لاعب اللي يحق له يشوفه بس
 import { DurableObject } from "cloudflare:workers";
 import { Game } from "./engine.js";
-const MAX = 6, KEEP = 30 * 60e3;
+const MAX = 10, KEEP = 30 * 60e3;
 
 export class Room extends DurableObject {
   constructor(ctx, env) {
@@ -61,7 +61,7 @@ export class Room extends DurableObject {
     if (c.id === this.host()) {
       if (!r.S && m.a === "bots" && Number.isInteger(m.n)) { r.bots = Math.max(0, Math.min(MAX - r.ps.length, m.n)); return this.push(); }
       if (!r.S && m.a === "start" && r.ps.length + r.bots >= 2) {
-        const names = ["سالم", "حمدان", "راشد", "مبارك", "خليفة", "سيف"].filter(n => !r.ps.some(p => p.n === n));
+        const names = ["سالم", "حمدان", "راشد", "مبارك", "خليفة", "سيف", "عبيد", "مطر", "ناصر", "سعيد"].filter(n => !r.ps.some(p => p.n === n));
         this.game(); this.g.deal([...r.ps.map(p => ({ n: p.n, away: !p.on })), ...names.slice(0, r.bots).map(n => ({ n, b: true }))]); return this.clock();
       }
       if (r.S && m.a === "next") return this.g.next();

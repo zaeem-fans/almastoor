@@ -8,6 +8,7 @@ export const val = c => c.r === 'A' ? 1 : c.r === '10' ? (red(c) ? 0 : 10) : 'JQ
 export const label = c => joker(c) ? (red(c) ? 'الجوكر الأحمر' : 'الجوكر الأسود') : `${c.r} ${red(c) ? 'أحمر' : 'أسود'}`;
 const rnd = n => Math.floor(Math.random() * n);
 const shuf = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pack = () => [...'hdsc'].flatMap(s => RK.map(r => ({ r, s, k: [] })));
 const N = i => `§${i}§`;
 
 export class Game {
@@ -25,11 +26,12 @@ export class Game {
   /* ---------- بداية الجولة ---------- */
   deal(list, prev) {
     this.stop();
-    const d = [];
-    for (const s of 'hdsc') for (const r of RK) d.push({ r, s, k: [] });
+    const packs = list.length > 6 ? 2 : 1, d = []; // أكثر من 6 لاعبين: شدّتين
+    for (let q = 0; q < packs; q++) d.push(...pack());
     shuf(d);
     const p = list.map(x => ({ n: x.n, b: !!x.b, away: !!x.away, tot: x.tot || 0, cards: d.splice(0, 4), ok: false, peek: [] }));
-    d.push({ r: 'JK', s: 'R', k: [] }, { r: 'JK', s: 'B', k: [] }); shuf(d);
+    for (let q = 0; q < packs; q++) d.push({ r: 'JK', s: 'R', k: [] }, { r: 'JK', s: 'B', k: [] });
+    shuf(d);
     const round = prev ? prev.round + 1 : 1;
     const S = this.S = {
       ids: 0, p, deck: d, disc: [], round, hist: prev ? prev.hist : [], turn: (round - 1) % p.length, count: 0, caller: -1, phase: 'peek', left: LIMIT,
@@ -69,6 +71,7 @@ export class Game {
     if (!S.deck.length || (noJoker && S.deck.every(joker))) {
       const top = S.disc.pop(); S.disc.forEach(c => { c.k = []; c.id = this.newId(); });
       S.deck = shuf(S.deck.concat(S.disc)); S.disc = top ? [top] : [];
+      if (!S.deck.some(c => !joker(c))) S.deck.push(...shuf(pack()).map(c => ({ ...c, id: this.newId() }))); // خلصت الكروت كلها
     }
     let i = S.deck.length - 1; if (noJoker) while (i > 0 && joker(S.deck[i])) i--;
     return S.deck.splice(i, 1)[0];
