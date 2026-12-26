@@ -145,8 +145,7 @@ function home(){
     <details><summary>غيّر أسماء البوتات</summary>${seats.slice(1).map((s,i)=>`<input id="n${i+1}" maxlength="14" value="${esc(s.n)}" aria-label="اسم البوت ${i+1}" style="border-inline-start:10px solid ${COL[i+1]}">`).join('')}</details></div>`;
   return `<div class="home"><div class="hero"><div class="disc"></div><div class="fan" aria-hidden="true">${[{r:'10',s:'h'},{r:'K',s:'s'},{r:'JK',s:'R'},{}].map(c=>face(c)).join('')}</div></div>
   <h2>المستور</h2>${err}
-  <div class="tiles">${ONLINE?`<button data-a="page" data-i="1">${IC.on}<b>أونلاين</b><small>غرفة مع ربعك</small></button>`:''}<button data-a="page" data-i="2">${IC.bot}<b>ضد البوتات</b><small>من 1 إلى 5</small></button></div>
-  <div class="more"><button data-a="video">فيديو القوانين</button></div></div>`;
+  <div class="tiles">${ONLINE?`<button data-a="page" data-i="1">${IC.on}<b>أونلاين</b><small>غرفة مع ربعك</small></button>`:''}<button data-a="page" data-i="2">${IC.bot}<b>ضد البوتات</b><small>من 1 إلى 5</small></button></div></div>`;
 }
 /* ---------- التثبيت ---------- */
 const APP=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;

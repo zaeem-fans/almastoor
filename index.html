@@ -103,7 +103,6 @@ button:disabled{opacity:.5;cursor:default}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:12px;margin:16px 0 12px}
 .tiles button{background:var(--deep);border-radius:26px;padding:18px 8px 14px;display:grid;justify-items:center;gap:4px;box-shadow:0 6px 0 #0004}.tiles button:active{translate:0 4px;box-shadow:0 2px 0 #0004}
 .tiles svg{width:clamp(66px,min(24vw,13dvh),116px);height:auto}.tiles b{font:400 27px/1.1 Lalezar,Tahoma,sans-serif;margin-top:8px}.tiles small{font-size:14px;font-weight:400;color:var(--soft)}
-.more{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}.more button{min-height:52px;padding:8px}
 .sub{width:100%;max-width:440px;margin:auto;gap:11px}.sub h2{text-align:center;font-size:clamp(44px,13vw,64px)}.ico{text-align:center}.ico svg{width:92px;height:92px}
 .or{margin:8px 0 0;text-align:center;color:var(--soft)}.wait p{color:var(--soft)}
 #film{padding:0;background:#000;width:min(92vw,calc(84dvh*.5625));max-height:none;overflow:hidden}#film video{display:block;width:100%;aspect-ratio:9/16;background:#74102a}#bV2{position:absolute;top:34px;inset-inline-start:10px;min-height:44px;width:44px;padding:0;color:var(--ink);background:#0009;border-radius:50%}
@@ -548,8 +547,7 @@ function home(){
     <details><summary>غيّر أسماء البوتات</summary>${seats.slice(1).map((s,i)=>`<input id="n${i+1}" maxlength="14" value="${esc(s.n)}" aria-label="اسم البوت ${i+1}" style="border-inline-start:10px solid ${COL[i+1]}">`).join('')}</details></div>`;
   return `<div class="home"><div class="hero"><div class="disc"></div><div class="fan" aria-hidden="true">${[{r:'10',s:'h'},{r:'K',s:'s'},{r:'JK',s:'R'},{}].map(c=>face(c)).join('')}</div></div>
   <h2>المستور</h2>${err}
-  <div class="tiles">${ONLINE?`<button data-a="page" data-i="1">${IC.on}<b>أونلاين</b><small>غرفة مع ربعك</small></button>`:''}<button data-a="page" data-i="2">${IC.bot}<b>ضد البوتات</b><small>من 1 إلى 5</small></button></div>
-  <div class="more"><button data-a="video">فيديو القوانين</button></div></div>`;
+  <div class="tiles">${ONLINE?`<button data-a="page" data-i="1">${IC.on}<b>أونلاين</b><small>غرفة مع ربعك</small></button>`:''}<button data-a="page" data-i="2">${IC.bot}<b>ضد البوتات</b><small>من 1 إلى 5</small></button></div></div>`;
 }
 /* ---------- التثبيت ---------- */
 const APP=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
