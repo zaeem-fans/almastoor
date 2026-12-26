@@ -102,7 +102,7 @@ button:disabled{opacity:.5;cursor:default}
 .felt{position:absolute;inset:7% 9% 5%;border-radius:50%;background:radial-gradient(closest-side,#5d0b20 0,var(--deep) 91%,var(--ink) 91.5%,var(--ink) 92.5%,transparent 93%),repeating-conic-gradient(var(--black) 0 6deg,var(--ink) 6deg 9deg,var(--red) 9deg 12deg,var(--ink) 12deg 15deg);box-shadow:0 8px 0 #0004}
 .op{position:absolute;translate:-50% -50%;width:max(21%,60px);min-height:44px;background:var(--bg);border-radius:14px;padding:4px 2px 5px;text-align:center;font-weight:400;box-shadow:0 0 0 2px #0005}
 .op strong{display:block;font-size:14px}.op .pl{padding:0 6px;font-size:13px}
-@container (max-width:240px){.say small{display:none}}
+@container (max-width:240px){.say small{display:none!important}}
 /* كل كرتين جنب بعض وتحتهم كرتين. الكرت الزايد يفتح عمود جديد */
 .op .cs{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;justify-content:center;gap:3px;margin-top:3px;--w2:min(5.3cqw,calc((20cqw - (var(--k) - 1)*3px)/var(--k)))}
 .heap{position:relative}.heap>span:not(.c){position:absolute;inset:0}
