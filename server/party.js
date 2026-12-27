@@ -129,49 +129,32 @@ export class Slap extends Table {
   }
 }
 
-/* ---------- عندك؟: اطلب من أي لاعب رقم معك منه. الأربع المتشابهة مجموعة، والأكثر مجموعات يفوز ---------- */
-export class Ask extends Turns {
-  done() { return this.S.round >= 3; }
+/* ---------- أعلى ولا أقل: خمّن الكرت الجاي. كل صح نقطة معلّقة، احفظها قبل ما تغلط. أول واحد يوصل 12 يفوز ---------- */
+export class HighLow extends Turns {
+  get goal() { return KINDS.h.goal; }
+  done() { return true; }
   deal(list, prev) {
-    const all = shuf(pack()), hands = all.splice(0, list.length * (list.length > 3 ? 5 : 7));
-    this.start(list, prev, hands, { deck: all, seen: {} }); const S = this.S;
-    S.deck.forEach(c => { c.id = ++S.ids; }); S.p.forEach((x, i) => { x.books = 0; this.books(i); }); S.ev = 'اطلب رقم معك منه|اللي يجمع مجموعات أكثر يفوز'; this.begin();
+    this.start(list, prev, [], {}); const S = this.S; S.deck = shuf(pack()); S.deck.forEach(c => { c.id = ++S.ids; }); S.pile = [S.deck.pop()]; S.pot = 0;
+    S.p.forEach(x => { x.pts = 0; }); S.ev = `أول واحد يوصل ${this.goal} يفوز`; this.begin();
   }
-  books(i) {
-    const x = this.S.p[i], out = [];
-    for (const r of RK) if (x.cards.filter(c => c.r === r).length === 4) { x.cards = x.cards.filter(c => c.r !== r); x.books = (x.books || 0) + 1; out.push(r); }
-    return out;
+  take() { // إذا خلصت الكروت تنخلط المكشوفة وتبقى آخر وحدة
+    const S = this.S; if (!S.deck.length) { const top = S.pile.pop(); S.pile.forEach(c => { c.id = ++S.ids; }); S.deck = shuf(S.pile); S.pile = [top]; }
+    return S.deck.pop();
   }
-  begin() { // اللي ما عنده كروت يسحب، وإذا خلصت الكومة يتعداه الدور
-    const S = this.S, n = S.p.length;
-    if (!S.deck.length && S.p.every(x => !x.cards.length)) return this.score(x => x.books || 0);
-    for (let k = 0; k < n; k++) { if (!this.cur.cards.length && S.deck.length) this.cur.cards.push(S.deck.pop()); if (this.cur.cards.length) break; S.turn = (S.turn + 1) % n; }
-    super.begin();
+  pass(ev, ms) { const S = this.S; S.pot = 0; S.turn = (S.turn + 1) % S.p.length; S.ev = ev; S.phase = 'pause'; this.later('begin', ms); this.sync(); }
+  guess(hi, late) {
+    const S = this.S, was = S.pile.at(-1), c = this.take(), x = this.cur; S.pile.push(c);
+    const ok = power(c) === power(was) || (power(c) > power(was)) === hi, head = `${late ? 'خلص الوقت! ' : ''}${N(S.turn)} قال ${hi ? 'أعلى' : 'أقل'}`;
+    if (!ok) return this.pass(`${head}، وطلع ${tag(c)}|غلط! راحت على ${N(S.turn)}`, 2300);
+    S.pot++; if (x.pts + S.pot >= this.goal) { x.pts += S.pot; S.pot = 0; return this.score(y => y.pts); }
+    S.ev = `${head}، وطلع ${tag(c)}|صح! معلّق ${S.pot}`; S.phase = 'pause'; this.later('begin', 1400); this.sync();
   }
-  targets() { return this.S.p.map((x, i) => i !== this.S.turn && x.cards.length ? i : -1).filter(i => i >= 0); }
-  has(i, r) { return this.S.p[i].cards.some(c => c.r === r); }
-  ask(t, r, late) {
-    const S = this.S, me = S.turn, x = this.cur; (S.seen[me] ||= {})[r] = 1;
-    const got = S.p[t].cards.filter(c => c.r === r); let again = got.length > 0;
-    let ev = `${late ? 'خلص الوقت! ' : ''}${N(me)} طلب ${r} من ${N(t)}`;
-    if (again) { S.p[t].cards = S.p[t].cards.filter(c => c.r !== r); x.cards.push(...got); delete S.seen[t]?.[r]; ev += ` وأخذ ${got.length === 1 ? 'كرت' : got.length === 2 ? 'كرتين' : '3 كروت'}`; }
-    else { const c = S.deck.pop(); if (c) { x.cards.push(c); again = c.r === r; } ev += c ? again ? '، وسحب نفس الرقم!' : '، ما عنده فسحب' : '، ما عنده'; }
-    const made = this.books(me); if (made.length) { made.forEach(k => { delete S.seen[me][k]; }); ev += `، وكمّل مجموعة ${made.join(' و')}`; }
-    if (!again) S.turn = (me + 1) % S.p.length;
-    S.ev = `${ev}|${again ? `${N(me)} يلعب مرة ثانية` : `الدور على ${N(S.turn)}`}`; S.phase = 'pause'; this.later('begin', made.length ? 3200 : 2500); this.sync();
-  }
-  move(m) { if (m.a === 'ask' && this.targets().includes(m.i) && this.has(this.S.turn, m.r)) this.ask(m.i, m.r); }
-  auto1(late) { // يطلب من اللي طلب هالرقم قبل، وإلا تخمين
-    const S = this.S, t = this.targets(), ranks = shuf([...new Set(this.cur.cards.map(c => c.r))]);
-    if (!t.length) { const c = S.deck.pop(); if (c) this.cur.cards.push(c); this.books(S.turn); S.turn = (S.turn + 1) % S.p.length; S.phase = 'pause'; this.later('begin', 1500); return this.sync(); }
-    for (const r of ranks) for (const i of t) if (S.seen[i]?.[r] && Math.random() < .7) return this.ask(i, r, late);
-    const have = r => this.cur.cards.filter(c => c.r === r).length; ranks.sort((a, b) => have(b) - have(a));
-    this.ask(t[rnd(t.length)], ranks[Math.random() < .6 ? 0 : rnd(ranks.length)], late);
-  }
-  lateMove() { this.auto1(true); }
-  bot() { this.auto1(false); }
+  keep() { const S = this.S, n = S.pot; this.cur.pts += n; this.pass(`${N(S.turn)} حفظ ${n}|صار عنده ${this.cur.pts}`, 1800); }
+  move(m) { if (m.a === 'hi' || m.a === 'lo') this.guess(m.a === 'hi'); else if (m.a === 'keep' && this.S.pot) this.keep(); }
+  lateMove() { this.S.pot ? this.keep() : this.guess(power(this.S.pile.at(-1)) <= 8, true); }
+  bot() { const S = this.S, v = power(S.pile.at(-1)), mid = v > 5 && v < 11; if (S.pot >= 4 || (S.pot >= 2 && (mid || Math.random() < .35))) return this.keep(); this.guess(v <= 8); }
   view(seat) {
-    const S = this.S, v = this.common(seat); v.p.forEach((x, i) => { x.books = S.p[i].books || 0; });
-    return { ...v, under: [], deckN: S.deck.length, can: this.mine(seat) ? { ask: true, targets: this.targets() } : {} };
+    const S = this.S, v = this.common(seat); v.p.forEach((x, i) => { x.pts = S.p[i].pts; });
+    return { ...v, under: S.pile.slice(-6).map(pub), pot: S.pot, can: this.mine(seat) ? { guess: true, keep: S.pot > 0 } : {} };
   }
 }

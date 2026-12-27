@@ -4,7 +4,7 @@
 
 - `server/engine.js`: قوانين اللعبة، نفسها للمتصفح وللخادم.
 - `server/games.js` و `src/games.js`: لعبة الشايب ولعبة الكذاب (القوانين والشاشات).
-- `server/more.js` و `src/more.js`: لعبة واحد وثلاثين. و«عندك؟» في `server/party.js` و `src/party.js`.
+- `server/more.js` و `src/more.js`: لعبة واحد وثلاثين. و«أعلى ولا أقل» في `server/party.js` و `src/party.js`.
 - `server/party.js` و `src/party.js`: الحكم والسبعات والذاكرة وطق.
 - `src/icons.js`: أيقونات الألعاب.
 - `server/index.js`: خادم الغرف (Cloudflare Worker + Durable Object). يرسل لكل لاعب الكروت اللي يحق له يشوفها بس.

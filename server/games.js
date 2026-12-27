@@ -4,7 +4,7 @@ export const KINDS = {
   m: { name: 'المستور', goal: 70, min: 2 },
   s: { name: 'الشايب', goal: 3, min: 2 },
   k: { name: 'الكذاب', goal: 70, min: 3 },
-  g: { name: 'عندك؟', goal: 999, min: 2 },
+  h: { name: 'أعلى ولا أقل', goal: 12, min: 2 },
   t: { name: 'واحد وثلاثين', goal: 3, min: 2 },
   c: { name: 'الحكم', goal: 999, min: 2 },
   n: { name: 'السبعات', goal: 15, min: 3 },
