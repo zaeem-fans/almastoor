@@ -23,15 +23,30 @@ function tableD(){
   <div class="grid6">${V.grid.map((c,i)=>c.by>=0&&!c.up?`<span class="c took" style="--p:${COL[c.by]}">${face(c).replace(/^<span[^>]*>|<\/span>$/g,'')}</span>`:face(c,{a:can.open&&!c.r?'open':'',i,cls:c.up?i===V.top1?'up1 flip':'up1':'',al:`كرت ${i+1}`})).join('')}</div>
   <div class="say2" aria-live="polite">${badge(V.turn)}<div>${ev?`<small>${rich(ev)}</small>`:''}<b>${rich(todo)}</b></div>${micBtn()}</div></div>`;
 }
+function tableG(){
+  const can=V.can,me=V.p[V.me],pick=can.ask&&U.m==='ask'?me.cards.find(c=>c.id===U.sel):null;
+  const h=fan(me.cards,can.ask?'want':'',pick?new Set(me.cards.filter(c=>c.r===pick.r).map(c=>c.id)):null);let [ev,todo]=waitFor();
+  if(can.ask){[ev]=line();todo=pick?`من تطلب ${pick.r}؟`:'اضغط الكرت اللي تبي مثله'}
+  const who=pick?`<div class="askw">${can.targets.map(i=>`<button data-a="askp" data-i="${i}" style="--p:${COL[i]}">${esc(V.p[i].n)}</button>`).join('')}</div>`:'';
+  return frame({from:-1,ev,todo,acts:who,mid:`<div class="pileg">${V.deckN?'<span class="c back stack" id="deck"></span>':''}<small>${V.deckN?`باقي ${V.deckN}`:'الكومة خلصت'}</small></div>`,
+    hand:{h:h.h+34+(pick?Math.ceil(can.targets.length/3)*52:0),html:`${h.html}<div class="sum31">مجموعاتك <b class="k">${me.books}</b></div>`}});
+}
 // الألعاب اللي يفوز فيها الأعلى
-const HI=k=>'cdq'.includes(k);
+const HI=k=>'cdqg'.includes(k);
 function resultsH(){
-  const n={c:5,d:3,q:3}[V.kind],o=[...V.p].sort((a,b)=>b.sum-a.sum),mt=Math.max(...V.p.map(x=>x.tot)),best=V.p.filter(x=>x.tot===mt),nm=l=>l.map(x=>esc(x.n)).join(' و'),good=o.filter(x=>x.sum===o[0].sum);
-  const w=l=>l.length>1?`تعادل: ${nm(l)}`:nm(l),what={c:'أكلة',d:'زوج',q:'كرت'}[V.kind];
+  const n={c:5,d:3,q:3,g:3}[V.kind],o=[...V.p].sort((a,b)=>b.sum-a.sum),mt=Math.max(...V.p.map(x=>x.tot)),best=V.p.filter(x=>x.tot===mt),nm=l=>l.map(x=>esc(x.n)).join(' و'),good=o.filter(x=>x.sum===o[0].sum);
+  const w=l=>l.length>1?`تعادل: ${nm(l)}`:nm(l),what={c:'أكلة',d:'زوج',q:'كرت',g:'مجموعة'}[V.kind];
   return [V.over?w(best)+(best.length>1?'':' فاز بالقيم!'):w(good)+(good.length>1?'':` فاز بالجولة ${V.round}`),V.over?`أعلى مجموع: ${mt}`:`الجولة ${V.round} من ${n}، والأعلى في النهاية يفوز`,
     o.map(x=>`<div class="res ${good.includes(x)?'win':''}"><div><strong>${pill(V.p.indexOf(x))}</strong><b class="n">${x.sum} <small>${what}</small></b></div></div>`).join('')];
 }
 Object.assign(RULES,{
+g:`<h2>قوانين عندك؟</h2>
+<p><b>الهدف:</b> تجمع أكثر مجموعات، والمجموعة أربع كروت بنفس الرقم.</p>
+<p><b>دورك:</b> اضغط كرت من كروتك، واختر لاعب تطلب منه نفس الرقم. إذا عنده يعطيك كل اللي معه منه، وتلعب مرة ثانية.</p>
+<p><b>ما عنده؟</b> تسحب كرت من الكومة. إذا طلع نفس الرقم اللي طلبته تلعب مرة ثانية، وإذا لا يروح دورك.</p>
+<p><b>احفظ:</b> اسمع طلبات الباقين، وتعرف وين الكروت.</p>
+<p><b>العدد:</b> من 2 إلى 10. لين 3 لاعبين لكل واحد 7 كروت، وأكثر 5.</p>
+<p><b>القيم:</b> 3 جولات، والأعلى يفوز. <b>الوقت:</b> 20 ثانية لكل دور.</p>`,
 c:`<h2>قوانين الحكم</h2>
 <p><b>الهدف:</b> تاخذ أكثر عدد من الأكلات.</p>
 <p><b>الحكم:</b> السبيت ♠ حكم ثابت في كل الجولات، ويغلب أي شكل ثاني.</p>

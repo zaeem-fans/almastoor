@@ -118,7 +118,7 @@ button:disabled{opacity:.5;cursor:default}
 .tab .note{margin:0 0 12px}
 #vis{margin:18px 0 0;min-height:20px;text-align:center;font-size:13px;line-height:20px;color:var(--soft)}#vis b{color:var(--ink)}
 .sec{font-size:25px;margin:20px 2px 10px}
-.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}.apps button{background:none;padding:0;border-radius:18px;display:grid;gap:7px;justify-items:center;align-content:start}.apps .app{width:min(100%,110px,13.5dvh)}.apps b{font-size:14px;font-weight:600;white-space:nowrap}
+.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 12px}.apps button{background:none;padding:0;border-radius:18px;display:grid;gap:7px;justify-items:center;align-content:start}.apps .app{width:min(100%,110px,13.5dvh)}.apps b{font-size:14px;font-weight:600;white-space:nowrap}
 .gp{width:100%;max-width:440px;margin:auto;text-align:center;display:grid;justify-items:center;gap:8px}.gp>.app{width:clamp(112px,20dvh,168px)}.gp h2{font-size:clamp(46px,14vw,62px);margin-top:10px}.gp p{margin:0;color:var(--soft)}.chip{background:var(--deep);border-radius:99px;padding:4px 14px;font-size:14px}
 .modes{width:100%;display:grid;gap:12px;margin-top:18px}.modes button{border-radius:22px;padding:14px 18px;display:flex;align-items:center;gap:16px;text-align:start;box-shadow:0 6px 14px #0004}.modes svg{width:56px;height:56px;flex:none}.modes b{display:block;font:400 28px/1.1 Lalezar,Tahoma,sans-serif}.modes small{font-size:14px;font-weight:400;opacity:.8}
 .sub .ico .app{width:clamp(76px,12dvh,104px);margin:auto}.sub h2{font-size:clamp(34px,10.5vw,48px)}
@@ -135,12 +135,12 @@ button:disabled{opacity:.5;cursor:default}
 .mem{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:8px;align-items:center}.ppl{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.ppl>div{position:relative;background:var(--deep);border-radius:12px;padding:5px 8px;display:flex;align-items:center;gap:7px;font-size:14px}.ppl .on{box-shadow:0 0 0 3px var(--p)}.ppl b{font:400 21px/1 Lalezar,Tahoma}.ppl .gone{opacity:.6}.ppl .mk{position:relative;translate:none;width:26px;height:26px}
 .grid6{display:grid;grid-template-columns:repeat(6,auto);gap:6px;justify-content:center;direction:ltr}.grid6 .c{--w:min(calc((min(100vw,560px) - 62px)/6),calc(((100dvh - 290px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/var(--r) - 6px)/1.42))}.grid6 .c.pick{outline:0}.grid6 .took{opacity:.42;box-shadow:0 0 0 3px var(--p)}.grid6 .flip{animation:flip .3s}.grid6 .up1{outline:3px solid var(--gold)}@keyframes flip{from{transform:scaleX(.1)}}
 .say2{display:grid;grid-template-columns:minmax(76px,auto) 1fr minmax(76px,auto);align-items:center;gap:8px;width:100%;max-width:480px;min-height:62px;text-align:center}.say2 small{display:block;color:var(--soft);font-size:13px}.say2 b{font-size:18px}.say2 .turn{margin:0}.say2>div{grid-column:2;grid-row:1}.say2 .turn{grid-column:1;grid-row:1}
-/* الثمانية وواحد وثلاثين */
+.askw{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}.acts .askw button{flex:0 1 30%;border:3px solid var(--p);min-height:44px;font-size:15px}
+.pileg{display:grid;justify-items:center;gap:6px}.pileg .c{--w:min(17cqw,72px)}
+/* واحد وثلاثين */
 .acts button{white-space:nowrap}.acts button:nth-child(3),.acts:has(button:nth-child(3)) button{padding-inline:6px;font-size:15px}
 .two{display:flex;gap:4cqw;align-items:center;direction:ltr}.two .c{--w:min(19cqw,84px)}.two .heap2{width:min(19cqw,84px);height:calc(min(19cqw,84px)*1.42)}
 .fan2 .c.dim{filter:brightness(.55)}
-.ask8{display:flex;align-items:center;gap:8px;background:var(--card);color:var(--black);border-radius:12px;padding:0 14px}.ask8 b{font:normal 30px/1.25 "Segoe UI Symbol","Noto Sans Symbols2",Arial,sans-serif}.ask8 small{font-weight:600}.ask8.r b,.suits .r{color:var(--red)}
-.suits{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;direction:ltr;max-width:440px;margin:6px auto}.suits button{background:var(--card);color:var(--black);font:normal 52px/1 "Segoe UI Symbol","Noto Sans Symbols2",Arial,sans-serif;min-height:92px;padding:0}
 .sum31{display:inline-block;margin-top:4px;font-weight:600}.sum31 b{display:inline-block;background:var(--card);color:var(--black);border-radius:8px;padding:0 10px;margin-inline-start:4px;direction:ltr}.sum31.r b{color:var(--red)}
 .gs .hero{height:clamp(84px,14dvh,150px)}.home.gs h2.sm{font-size:40px;margin:clamp(18px,3.2dvh,28px) 0 6px}.gs .games{gap:10px;grid-template-columns:1fr 1fr}.gs .games button{padding:8px 10px;border-radius:18px;gap:8px;align-content:center}.gs .games button:last-child:nth-child(odd){grid-column:1/-1}.gs .duo .c{--w:clamp(28px,4.4dvh,38px)}.gs .duo .c+.c{margin-right:-16px}.gs .games button>span:last-child{display:contents}.gs .games b{font-size:22px;white-space:nowrap}.gs .games small{grid-column:1/-1;font-size:12.5px;line-height:1.35}.gs{padding-bottom:26px}
 /* الشايب والكذاب */

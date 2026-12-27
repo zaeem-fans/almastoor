@@ -128,3 +128,50 @@ export class Slap extends Table {
     return { ...v, under: S.pile.slice(-6).map(pub), pileN: S.pile.length, deckN: S.deck.length, locked: S.lock.includes(seat), can: { tap: S.phase === 'go' && S.pile.length > 0 && !S.lock.includes(seat) } };
   }
 }
+
+/* ---------- عندك؟: اطلب من أي لاعب رقم معك منه. الأربع المتشابهة مجموعة، والأكثر مجموعات يفوز ---------- */
+export class Ask extends Turns {
+  done() { return this.S.round >= 3; }
+  deal(list, prev) {
+    const all = shuf(pack()), hands = all.splice(0, list.length * (list.length > 3 ? 5 : 7));
+    this.start(list, prev, hands, { deck: all, seen: {} }); const S = this.S;
+    S.deck.forEach(c => { c.id = ++S.ids; }); S.p.forEach((x, i) => { x.books = 0; this.books(i); }); S.ev = 'اطلب رقم معك منه|اللي يجمع مجموعات أكثر يفوز'; this.begin();
+  }
+  books(i) {
+    const x = this.S.p[i], out = [];
+    for (const r of RK) if (x.cards.filter(c => c.r === r).length === 4) { x.cards = x.cards.filter(c => c.r !== r); x.books = (x.books || 0) + 1; out.push(r); }
+    return out;
+  }
+  begin() { // اللي ما عنده كروت يسحب، وإذا خلصت الكومة يتعداه الدور
+    const S = this.S, n = S.p.length;
+    if (!S.deck.length && S.p.every(x => !x.cards.length)) return this.score(x => x.books || 0);
+    for (let k = 0; k < n; k++) { if (!this.cur.cards.length && S.deck.length) this.cur.cards.push(S.deck.pop()); if (this.cur.cards.length) break; S.turn = (S.turn + 1) % n; }
+    super.begin();
+  }
+  targets() { return this.S.p.map((x, i) => i !== this.S.turn && x.cards.length ? i : -1).filter(i => i >= 0); }
+  has(i, r) { return this.S.p[i].cards.some(c => c.r === r); }
+  ask(t, r, late) {
+    const S = this.S, me = S.turn, x = this.cur; (S.seen[me] ||= {})[r] = 1;
+    const got = S.p[t].cards.filter(c => c.r === r); let again = got.length > 0;
+    let ev = `${late ? 'خلص الوقت! ' : ''}${N(me)} طلب ${r} من ${N(t)}`;
+    if (again) { S.p[t].cards = S.p[t].cards.filter(c => c.r !== r); x.cards.push(...got); delete S.seen[t]?.[r]; ev += ` وأخذ ${got.length === 1 ? 'كرت' : got.length === 2 ? 'كرتين' : '3 كروت'}`; }
+    else { const c = S.deck.pop(); if (c) { x.cards.push(c); again = c.r === r; } ev += c ? again ? '، وسحب نفس الرقم!' : '، ما عنده فسحب' : '، ما عنده'; }
+    const made = this.books(me); if (made.length) { made.forEach(k => { delete S.seen[me][k]; }); ev += `، وكمّل مجموعة ${made.join(' و')}`; }
+    if (!again) S.turn = (me + 1) % S.p.length;
+    S.ev = `${ev}|${again ? `${N(me)} يلعب مرة ثانية` : `الدور على ${N(S.turn)}`}`; S.phase = 'pause'; this.later('begin', made.length ? 3200 : 2500); this.sync();
+  }
+  move(m) { if (m.a === 'ask' && this.targets().includes(m.i) && this.has(this.S.turn, m.r)) this.ask(m.i, m.r); }
+  auto1(late) { // يطلب من اللي طلب هالرقم قبل، وإلا تخمين
+    const S = this.S, t = this.targets(), ranks = shuf([...new Set(this.cur.cards.map(c => c.r))]);
+    if (!t.length) { const c = S.deck.pop(); if (c) this.cur.cards.push(c); this.books(S.turn); S.turn = (S.turn + 1) % S.p.length; S.phase = 'pause'; this.later('begin', 1500); return this.sync(); }
+    for (const r of ranks) for (const i of t) if (S.seen[i]?.[r] && Math.random() < .7) return this.ask(i, r, late);
+    const have = r => this.cur.cards.filter(c => c.r === r).length; ranks.sort((a, b) => have(b) - have(a));
+    this.ask(t[rnd(t.length)], ranks[Math.random() < .6 ? 0 : rnd(ranks.length)], late);
+  }
+  lateMove() { this.auto1(true); }
+  bot() { this.auto1(false); }
+  view(seat) {
+    const S = this.S, v = this.common(seat); v.p.forEach((x, i) => { x.books = S.p[i].books || 0; });
+    return { ...v, under: [], deckN: S.deck.length, can: this.mine(seat) ? { ask: true, targets: this.targets() } : {} };
+  }
+}
