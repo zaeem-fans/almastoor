@@ -92,10 +92,35 @@ function snd(k){
   }catch{}
 }
 
+/* ---------- النتايج المحفوظة على الجهاز: سطر لكل قيم، ويتحدث بعد كل جولة ---------- */
+const LOG='mst-log',logs=()=>{const l=store.get(LOG);return Array.isArray(l)?l:[]};
+let wipe=false;
+function record(v){
+  if(!v.hist?.length)return;
+  const l=logs(),room=R?.code||'',h=JSON.stringify(v.hist),prev=JSON.stringify(v.hist.slice(0,-1)),same=e=>e.k===v.kind&&e.room===room;
+  if(l.some(e=>same(e)&&e.h===h))return; // نفس الجولة وصلت مرة ثانية بعد تحديث الصفحة
+  const i=v.hist.length>1?l.findIndex(e=>same(e)&&!e.over&&e.h===prev):-1;if(i>=0)l.splice(i,1);
+  l.unshift({k:v.kind,room,h,t:Date.now(),r:v.hist.length,over:!!v.over,me:v.me,p:v.p.map(x=>({n:x.n,tot:x.tot}))});
+  store.set(LOG,l.slice(0,100));
+}
+const lead=e=>{const b=(HI(e.k)?Math.max:Math.min)(...e.p.map(x=>x.tot));return e.p.map((x,i)=>x.tot===b?i:-1).filter(i=>i>=0)};
+function logPage(){
+  const l=logs().filter(e=>KINDS[e.k]);
+  if(!l.length)return '<div class="set tab"><p class="lead">ما في نتايج لين الحين. أول ما تخلص جولة تنحفظ هني.</p></div>';
+  const done=l.filter(e=>e.over),wins={};
+  for(const e of done)for(const i of lead(e))wins[e.p[i].n]=(wins[e.p[i].n]||0)+1;
+  const top=Object.entries(wins).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  return `<div class="tab log">${top.length?`<div class="box"><h3>مين فاز أكثر</h3>${top.map(([n,c])=>`<div class="ln"><span>${esc(n)}</span><b>${c}</b></div>`).join('')}</div>`:''}
+  ${l.map(e=>{const w=lead(e);return `<div class="box"><div class="hd">${icon2(e.k)}<span><h3>${KINDS[e.k].name}</h3><small>${new Date(e.t).toLocaleString('ar-AE-u-nu-latn',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})} · ${e.room?'أونلاين':'ضد البوتات'} · ${e.over?'خلص القيم':'ما خلص القيم'} · ${e.r===1?'جولة وحدة':e.r===2?'جولتين':e.r+(e.r<11?' جولات':' جولة')}</small></span></div>
+  ${e.p.map((x,i)=>({x,i})).sort((a,b)=>(HI(e.k)?-1:1)*(a.x.tot-b.x.tot)).map(({x,i})=>`<div class="ln ${w.includes(i)?'first':''}"><span>${esc(x.n)}${w.includes(i)?`<i>${e.over?'الفايز':'المتصدر'}</i>`:''}</span><b>${x.tot}</b></div>`).join('')}</div>`}).join('')}
+  <button class="wipe" data-a="wipe">${wipe?'اضغط مرة ثانية للمسح':'امسح النتايج'}</button></div>`;
+}
+
 /* ---------- تحديث الطاولة: الصوت والحركة من الفرق بين الحالتين ---------- */
 function update(v){
   const o=V;V=v;if(!v.peek?.length)seen5.clear();
   if(!o||o.phase!==v.phase||o.turn!==v.turn||o.drawn?.id!==v.drawn?.id)U={m:'',sel:-1,from:-1};
+  if(v.phase==='end')record(v);
   const old=new Map();document.querySelectorAll('[data-c]').forEach(e=>old.set(e.dataset.c,[e.dataset.z,e.getBoundingClientRect()]));
   const deck=(v.src!=null?document.querySelector(`[data-s="${v.src}"]`):$('deck'))?.getBoundingClientRect();
   render();
@@ -128,7 +153,7 @@ const live_=()=>['turn','drawn','second','burn2','bot','claim'].includes(V.phase
 /* ---------- الرسم ---------- */
 const pill=i=>`<span class="pl" style="--p:${COL[i]}">${esc(V.p[i].n)}</span>`;
 const rich=t=>esc(t).replace(/§(\d)§/g,(_,i)=>V.p[i]?pill(+i):'');
-let scr='',was='';const TABS=['games','join','me'];
+let scr='',was='';const TABS=['games','log','join','me'];
 /* التحديث: كل ما ترجع للعبة يتأكد من النسخة، ويحدّث بروحه إذا ما كنت وسط جولة */
 const VER=$('tabs').dataset.v;let fresh_=false,asked=0;
 async function renew(){
@@ -165,7 +190,7 @@ function render(){
   if(f&&s==='home')$(f)?.focus();
   if(s!==scr){scr=s;M.scrollTop=0}
   const tab=s==='home'&&TABS.includes(page);document.body.classList.toggle('tabs',tab);$('tabs').hidden=!tab;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===page?'page':'false'));
-  if(tab){$('ttl').textContent={games:'ألعاب الورق',join:'ادخل غرفة',me:'حسابي'}[page]}
+  if(tab){$('ttl').textContent={games:'ألعاب الورق',log:'النتايج',join:'ادخل غرفة',me:'حسابي'}[page]}
   const at=s+page;if(at!==was){if(was&&s==='home'&&M.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)M.animate(tab&&was.startsWith('home')&&TABS.includes(was.slice(4))?[{opacity:.2},{opacity:1}]:[{transform:`translateX(${tab?40:-40}px)`,opacity:.2},{transform:'none',opacity:1}],{duration:220,easing:'cubic-bezier(.2,.8,.3,1)'});was=at;M.scrollTop=0}
   if(fresh_&&(s==='home'||s==='end')&&!busy)location.reload();
   $('bInst').hidden=!(s==='home'&&page==='games'&&ONLINE&&!APP);$('bRules').hidden=tab;$('bSnd').hidden=page==='me'&&tab;
@@ -177,8 +202,9 @@ const IC={ // أيقونتين الشاشة الأولى
 let page='games'; // games / home / on / bots
 function home(){
   const n=seats.length-1,err=note?`<p class="note" role="alert">${esc(note)}</p>`:'',name=`<label for="n0">اسمك</label><input id="n0" maxlength="14" value="${esc(seats[0].n)}" autocomplete="off">`;
-  if(busy&&['games','home','join','me'].includes(page))return '<div class="home wait"><h2>لحظة</h2><p>ندخلك الغرفة...</p></div>';
+  if(busy&&['games','log','home','join','me'].includes(page))return '<div class="home wait"><h2>لحظة</h2><p>ندخلك الغرفة...</p></div>';
   if(page==='games')return `<div class="tab"><div class="quick"><label for="code">رقم الغرفة</label><input id="code" inputmode="numeric" maxlength="5" placeholder="اكتبه وتدخل على طول" autocomplete="off" value="${esc(wantCode)}"></div>${err}<h2 class="sec">كل الألعاب</h2><div class="apps">${Object.keys(KINDS).map(k=>`<button data-a="game" data-k="${k}">${icon2(k)}<b>${KINDS[k].name}</b></button>`).join('')}</div><p id="vis">${visText()}</p></div>`;
+  if(page==='log')return logPage();
   if(page==='join')return `<div class="set tab"><p class="lead">اكتب رقم الغرفة اللي وصلك من ربعك، وتدخل على نفس اللعبة.</p>${err}<div class="box">${name}<label for="code">رقم الغرفة</label><input id="code" class="huge" inputmode="numeric" maxlength="5" placeholder="•••••" autocomplete="off" value="${esc(wantCode)}"></div><button class="go" data-a="join" ${busy?'disabled':''}>${busy?'لحظة...':'ادخل الغرفة'}</button></div>`;
   if(page==='me')return `<div class="set tab"><div class="box">${name}<small>هذا الاسم يطلع لربعك في الغرف</small></div><div class="rows"><button data-a="mute"><span>الأصوات</span><i class="sw ${mute?'':'on'}"></i></button>${ONLINE&&!APP?'<button data-a="inst"><span>ثبّت اللعبة على الجوال</span><i>‹</i></button>':''}<div><span>النسخة</span><i>${VER}</i></div></div></div>`;
   if(page==='on')return `<div class="set sub"><div class="ico">${icon2(kind)}</div><h2>${KINDS[kind].name} أونلاين</h2>${name}${err}
@@ -352,7 +378,7 @@ addEventListener('blur',()=>cover(true));addEventListener('pagehide',()=>cover(t
 document.addEventListener('visibilitychange',()=>cover(document.hidden));$('veil').addEventListener('click',()=>cover(false));
 addEventListener('keyup',e=>{if(e.key==='PrintScreen')cover(true)});
 const A={
-  see(){},
+  see(){},wipe(){if(wipe)store.set(LOG,[]);wipe=!wipe;render()},
   count(n){while(seats.length>n+1)seats.pop();while(seats.length<n+1)seats.push({n:BOTS.find(b=>!seats.some(s=>s.n===b))||'بوت',b:true});saveSeats();render()},
   start(){note='';local();V=null;G.deal(seats.map((s,i)=>({n:s.n.replace(/[§|]/g,'').trim()||(i?`بوت ${i}`:'أنت'),b:s.b})))},
   game(){},
@@ -391,7 +417,7 @@ $('bQuit').onclick=()=>{if(!V&&!L&&!W){page=page==='home'?'games':'home';note=''
 $('whoF').onsubmit=e=>{e.preventDefault();const v=$('whoN').value.trim();if(!v)return $('whoN').focus();seats[0].n=v;saveSeats();$('who').close();room(wantCode)};$('whoX').onclick=()=>$('who').close();
 $('bYes').onclick=()=>{$('sure').close();quit()};$('bNo').onclick=()=>$('sure').close();
 const icon=()=>{$('bSnd').setAttribute('aria-pressed',!mute);$('bSnd').setAttribute('aria-label',mute?'شغّل الصوت':'اقفل الصوت');$('waves').setAttribute('d',mute?'M16 9l6 6M22 9l-6 6':'M16 8.5a5 5 0 010 7M19 5.5a9 9 0 010 13')};
-document.querySelectorAll('#tabs button').forEach(b=>{b.querySelector('svg').innerHTML=TB[b.dataset.t];b.onclick=()=>{page=b.dataset.t;note='';render()}});
+document.querySelectorAll('#tabs button').forEach(b=>{b.querySelector('svg').innerHTML=TB[b.dataset.t];b.onclick=()=>{page=b.dataset.t;note='';wipe=false;render()}});
 $('bSnd').onclick=()=>{mute=!mute;store.set('mst-mute',mute);icon();snd('mine')};icon();
 addEventListener('pointerdown',()=>{if(AC&&AC.state!=='running')AC.resume()});
 $('bRules').onclick=()=>{$('rm').hidden=kind!=='m';$('rx').innerHTML=RULES[kind]||'';$('rules').showModal();$('rules').scrollTop=0};
