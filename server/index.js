@@ -125,6 +125,8 @@ export class Room extends DurableObject {
   }
 }
 
+// الزيارات من أول يوم لين ما انضاف العداد (27 ديسمبر 2026)، تقريبية من سجل Cloudflare
+const BEFORE = 69;
 export class Visits extends DurableObject {
   ips = new Map();
   // عداد الزيارات: المجموع وزيارات اليوم بتوقيت الإمارات. الجوال يقول هل هذي زيارة جديدة (fresh)
@@ -132,7 +134,7 @@ export class Visits extends DurableObject {
     const day = new Date(Date.now() + 4 * 36e5).toISOString().slice(0, 10), v = await this.ctx.storage.get("visits") || { n: 0, day, d: 0 };
     if (v.day !== day) { v.day = day; v.d = 0; }
     if (fresh && !this.busy(ip)) { v.n++; v.d++; await this.ctx.storage.put("visits", v); }
-    return { n: v.n, d: v.d };
+    return { n: BEFORE + v.n, d: v.d };
   }
   // حد لكل شبكة في الساعة، عشان ما أحد ينفخ العداد
   busy(ip) {

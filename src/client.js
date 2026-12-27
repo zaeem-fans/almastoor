@@ -141,14 +141,14 @@ async function renew(){
 }
 /* عداد الزيارات: اللي يطلع ويرجع بعد نص ساعة ينحسب زيارة جديدة */
 let vis=null,visBusy=false;
-const visText=()=>vis?`الزيارات <b>${vis.n.toLocaleString('en')}</b> · اليوم <b>${vis.d.toLocaleString('en')}</b>`:'';
+const visText=()=>vis?`عدد الزيارات <b>${vis.n.toLocaleString('en')}</b>`:'';
 async function visit(){
   if(!ONLINE||document.hidden||visBusy)return;visBusy=true;
   const q=Date.now()-(store.get('mst-visit')||0)>18e5?1:0;
   for(const s of SERVERS)try{
     const r=await fetch(`${s.replace(/^ws/,'http')}/visits?new=${q}`,{method:'POST'});if(!r.ok)continue;
     const j=await r.json();if(!(j.n>0))continue;
-    vis={n:+j.n,d:+j.d||0};store.set('mst-visit',Date.now());const e=$('vis');if(e)e.innerHTML=visText();break;
+    vis={n:+j.n};store.set('mst-visit',Date.now());const e=$('vis');if(e)e.innerHTML=visText();break;
   }catch{}
   visBusy=false;
 }
