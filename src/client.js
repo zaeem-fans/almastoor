@@ -139,6 +139,20 @@ async function renew(){
     fresh_=true;render();
   }catch{}
 }
+/* عداد الزيارات: اللي يطلع ويرجع بعد نص ساعة ينحسب زيارة جديدة */
+let vis=null,visBusy=false;
+const visText=()=>vis?`الزيارات <b>${vis.n.toLocaleString('en')}</b> · اليوم <b>${vis.d.toLocaleString('en')}</b>`:'';
+async function visit(){
+  if(!ONLINE||document.hidden||visBusy)return;visBusy=true;
+  const q=Date.now()-(store.get('mst-visit')||0)>18e5?1:0;
+  for(const s of SERVERS)try{
+    const r=await fetch(`${s.replace(/^ws/,'http')}/visits?new=${q}`,{method:'POST'});if(!r.ok)continue;
+    const j=await r.json();if(!(j.n>0))continue;
+    vis={n:+j.n,d:+j.d||0};store.set('mst-visit',Date.now());const e=$('vis');if(e)e.innerHTML=visText();break;
+  }catch{}
+  visBusy=false;
+}
+addEventListener('visibilitychange',()=>{if(!document.hidden)visit();else if(vis)store.set('mst-visit',Date.now())});addEventListener('online',visit);visit();
 addEventListener('visibilitychange',renew);addEventListener('pageshow',renew);setInterval(renew,60000);
 function render(){
   M.style.removeProperty('--rest');
@@ -165,7 +179,7 @@ function home(){
   const n=seats.length-1,err=note?`<p class="note" role="alert">${esc(note)}</p>`:'',name=`<label for="n0">اسمك</label><input id="n0" maxlength="14" value="${esc(seats[0].n)}" autocomplete="off">`;
   if(busy&&['games','home','join','me'].includes(page))return '<div class="home wait"><h2>لحظة</h2><p>ندخلك الغرفة...</p></div>';
   if(page==='games')return `<div class="tab"><div class="quick"><label for="code">رقم الغرفة</label><input id="code" inputmode="numeric" maxlength="5" placeholder="اكتبه وتدخل على طول" autocomplete="off" value="${esc(wantCode)}"></div>${err}<button class="feat" data-a="game" data-k="m"><span class="fan" aria-hidden="true">${[{r:'10',s:'h'},{r:'K',s:'s'},{r:'JK',s:'R'},{}].map(c=>face(c)).join('')}</span><span class="ft">${icon2('m')}<span><b>المستور</b><small>${TAG.m}</small></span><i>العب</i></span></button>
-    <h2 class="sec">كل الألعاب</h2><div class="apps">${Object.keys(KINDS).filter(k=>k!=='m').map(k=>`<button data-a="game" data-k="${k}">${icon2(k)}<b>${KINDS[k].name}</b></button>`).join('')}</div></div>`;
+    <h2 class="sec">كل الألعاب</h2><div class="apps">${Object.keys(KINDS).filter(k=>k!=='m').map(k=>`<button data-a="game" data-k="${k}">${icon2(k)}<b>${KINDS[k].name}</b></button>`).join('')}</div><p id="vis">${visText()}</p></div>`;
   if(page==='join')return `<div class="set tab"><p class="lead">اكتب رقم الغرفة اللي وصلك من ربعك، وتدخل على نفس اللعبة.</p>${err}<div class="box">${name}<label for="code">رقم الغرفة</label><input id="code" class="huge" inputmode="numeric" maxlength="5" placeholder="•••••" autocomplete="off" value="${esc(wantCode)}"></div><button class="go" data-a="join" ${busy?'disabled':''}>${busy?'لحظة...':'ادخل الغرفة'}</button></div>`;
   if(page==='me')return `<div class="set tab"><div class="box">${name}<small>هذا الاسم يطلع لربعك في الغرف</small></div><div class="rows"><button data-a="mute"><span>الأصوات</span><i class="sw ${mute?'':'on'}"></i></button>${ONLINE&&!APP?'<button data-a="inst"><span>ثبّت اللعبة على الجوال</span><i>‹</i></button>':''}<div><span>النسخة</span><i>${VER}</i></div></div></div>`;
   if(page==='on')return `<div class="set sub"><div class="ico">${icon2(kind)}</div><h2>${KINDS[kind].name} أونلاين</h2>${name}${err}

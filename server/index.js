@@ -125,9 +125,33 @@ export class Room extends DurableObject {
   }
 }
 
+export class Visits extends DurableObject {
+  ips = new Map();
+  // عداد الزيارات: المجموع وزيارات اليوم بتوقيت الإمارات. الجوال يقول هل هذي زيارة جديدة (fresh)
+  async hit(fresh, ip) {
+    const day = new Date(Date.now() + 4 * 36e5).toISOString().slice(0, 10), v = await this.ctx.storage.get("visits") || { n: 0, day, d: 0 };
+    if (v.day !== day) { v.day = day; v.d = 0; }
+    if (fresh && !this.busy(ip)) { v.n++; v.d++; await this.ctx.storage.put("visits", v); }
+    return { n: v.n, d: v.d };
+  }
+  // حد لكل شبكة في الساعة، عشان ما أحد ينفخ العداد
+  busy(ip) {
+    const n = Date.now(); if (this.ips.size > 5000) this.ips.clear();
+    const x = this.ips.get(ip); if (!x || x.end < n) { this.ips.set(ip, { c: 1, end: n + 36e5 }); return false; }
+    return ++x.c > 60;
+  }
+}
+
 export default {
-  fetch(req, env) {
-    const url = new URL(req.url), m = url.pathname.match(/^\/ws\/(\d{5})$/);
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    if (url.pathname === "/visits" && req.method === "POST") {
+      const o = req.headers.get("Origin") || ""; let h = ""; try { h = new URL(o).hostname; } catch {}
+      if (!/^(.+\.)?(mstor|almastoor)\.pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(h)) return new Response("forbidden", { status: 403 });
+      const v = await env.VISITS.get(env.VISITS.idFromName("all")).hit(url.searchParams.get("new") === "1", req.headers.get("CF-Connecting-IP") || "?");
+      return Response.json(v, { headers: { "cache-control": "no-store", "access-control-allow-origin": o, vary: "Origin" } });
+    }
+    const m = url.pathname.match(/^\/ws\/(\d{5})$/);
     if (!m) return new Response("المستور: خادم الغرف شغال", { status: url.pathname === "/" ? 200 : 404, headers: { "content-type": "text/plain; charset=utf-8" } });
     if (req.headers.get("Upgrade") !== "websocket") return new Response("websocket only", { status: 426 });
     const from = req.headers.get("Origin"), h = from ? new URL(from).hostname : "";

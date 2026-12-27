@@ -75,7 +75,7 @@ button.c.pick:hover{transform:translateY(-5px)}
 <div class="sadu"></div>
 <header><button id="bQuit" hidden>خروج</button><h1 id="ttl">المستور</h1><div><button id="bSnd"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path id="waves"/></svg></button><button id="bBoard" hidden>الجدول</button><button id="bRules">القوانين</button><button id="bInst" class="go" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M5 20h14"/></svg>ثبّت اللعبة</button></div></header>
 <main id="m"></main>
-<nav id="tabs" data-v="27" aria-label="الأقسام" hidden><button data-t="games"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الألعاب</button><button data-t="join"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>ادخل غرفة</button><button data-t="me"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>حسابي</button></nav>
+<nav id="tabs" data-v="28" aria-label="الأقسام" hidden><button data-t="games"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الألعاب</button><button data-t="join"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>ادخل غرفة</button><button data-t="me"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>حسابي</button></nav>
 </div>
 
 <style>
@@ -137,6 +137,7 @@ button:disabled{opacity:.5;cursor:default}
 .quick{background:var(--deep);border-radius:20px;padding:8px 14px 8px 8px;display:flex;align-items:center;gap:12px;margin-bottom:12px}.quick label{font:400 21px/1 Lalezar,Tahoma,sans-serif;white-space:nowrap}.quick input{flex:1;border:0;border-radius:14px;background:var(--card);color:var(--black);min-height:48px;padding:0 10px}.quick #code{font:700 24px 'Readex Pro',Tahoma,sans-serif}.quick #code::placeholder{font-weight:400;font-size:14px}
 #who input{width:100%;font:600 18px 'Readex Pro',Tahoma,sans-serif;border:2px solid var(--deep);border-radius:12px;min-height:50px;padding:0 14px;background:#fff;color:var(--black)}#who .acts button{color:var(--ink)}#who .acts .go{color:#2b0610}
 .tab .note{margin:0 0 12px}
+#vis{margin:18px 0 0;min-height:20px;text-align:center;font-size:13px;line-height:20px;color:var(--soft)}#vis b{color:var(--ink)}
 .sec{font-size:25px;margin:20px 2px 10px}
 .apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 12px}.apps button{background:none;padding:0;border-radius:18px;display:grid;gap:7px;justify-items:center;align-content:start}.apps .app{width:min(100%,86px)}.apps b{font-size:13px;font-weight:600;white-space:nowrap}
 .gp{width:100%;max-width:440px;margin:auto;text-align:center;display:grid;justify-items:center;gap:8px}.gp>.app{width:clamp(112px,20dvh,168px)}.gp h2{font-size:clamp(46px,14vw,62px);margin-top:10px}.gp p{margin:0;color:var(--soft)}.chip{background:var(--deep);border-radius:99px;padding:4px 14px;font-size:14px}
@@ -1312,6 +1313,20 @@ async function renew(){
     fresh_=true;render();
   }catch{}
 }
+/* عداد الزيارات: اللي يطلع ويرجع بعد نص ساعة ينحسب زيارة جديدة */
+let vis=null,visBusy=false;
+const visText=()=>vis?`الزيارات <b>${vis.n.toLocaleString('en')}</b> · اليوم <b>${vis.d.toLocaleString('en')}</b>`:'';
+async function visit(){
+  if(!ONLINE||document.hidden||visBusy)return;visBusy=true;
+  const q=Date.now()-(store.get('mst-visit')||0)>18e5?1:0;
+  for(const s of SERVERS)try{
+    const r=await fetch(`${s.replace(/^ws/,'http')}/visits?new=${q}`,{method:'POST'});if(!r.ok)continue;
+    const j=await r.json();if(!(j.n>0))continue;
+    vis={n:+j.n,d:+j.d||0};store.set('mst-visit',Date.now());const e=$('vis');if(e)e.innerHTML=visText();break;
+  }catch{}
+  visBusy=false;
+}
+addEventListener('visibilitychange',()=>{if(!document.hidden)visit();else if(vis)store.set('mst-visit',Date.now())});addEventListener('online',visit);visit();
 addEventListener('visibilitychange',renew);addEventListener('pageshow',renew);setInterval(renew,60000);
 function render(){
   M.style.removeProperty('--rest');
@@ -1338,7 +1353,7 @@ function home(){
   const n=seats.length-1,err=note?`<p class="note" role="alert">${esc(note)}</p>`:'',name=`<label for="n0">اسمك</label><input id="n0" maxlength="14" value="${esc(seats[0].n)}" autocomplete="off">`;
   if(busy&&['games','home','join','me'].includes(page))return '<div class="home wait"><h2>لحظة</h2><p>ندخلك الغرفة...</p></div>';
   if(page==='games')return `<div class="tab"><div class="quick"><label for="code">رقم الغرفة</label><input id="code" inputmode="numeric" maxlength="5" placeholder="اكتبه وتدخل على طول" autocomplete="off" value="${esc(wantCode)}"></div>${err}<button class="feat" data-a="game" data-k="m"><span class="fan" aria-hidden="true">${[{r:'10',s:'h'},{r:'K',s:'s'},{r:'JK',s:'R'},{}].map(c=>face(c)).join('')}</span><span class="ft">${icon2('m')}<span><b>المستور</b><small>${TAG.m}</small></span><i>العب</i></span></button>
-    <h2 class="sec">كل الألعاب</h2><div class="apps">${Object.keys(KINDS).filter(k=>k!=='m').map(k=>`<button data-a="game" data-k="${k}">${icon2(k)}<b>${KINDS[k].name}</b></button>`).join('')}</div></div>`;
+    <h2 class="sec">كل الألعاب</h2><div class="apps">${Object.keys(KINDS).filter(k=>k!=='m').map(k=>`<button data-a="game" data-k="${k}">${icon2(k)}<b>${KINDS[k].name}</b></button>`).join('')}</div><p id="vis">${visText()}</p></div>`;
   if(page==='join')return `<div class="set tab"><p class="lead">اكتب رقم الغرفة اللي وصلك من ربعك، وتدخل على نفس اللعبة.</p>${err}<div class="box">${name}<label for="code">رقم الغرفة</label><input id="code" class="huge" inputmode="numeric" maxlength="5" placeholder="•••••" autocomplete="off" value="${esc(wantCode)}"></div><button class="go" data-a="join" ${busy?'disabled':''}>${busy?'لحظة...':'ادخل الغرفة'}</button></div>`;
   if(page==='me')return `<div class="set tab"><div class="box">${name}<small>هذا الاسم يطلع لربعك في الغرف</small></div><div class="rows"><button data-a="mute"><span>الأصوات</span><i class="sw ${mute?'':'on'}"></i></button>${ONLINE&&!APP?'<button data-a="inst"><span>ثبّت اللعبة على الجوال</span><i>‹</i></button>':''}<div><span>النسخة</span><i>${VER}</i></div></div></div>`;
   if(page==='on')return `<div class="set sub"><div class="ico">${icon2(kind)}</div><h2>${KINDS[kind].name} أونلاين</h2>${name}${err}

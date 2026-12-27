@@ -8,6 +8,7 @@
 - `server/party.js` و `src/party.js`: الحكم والسبعات والذاكرة وطق.
 - `src/icons.js`: أيقونات الألعاب.
 - `server/index.js`: خادم الغرف (Cloudflare Worker + Durable Object). يرسل لكل لاعب الكروت اللي يحق له يشوفها بس.
+- عداد الزيارات: `Visits` في `server/index.js`، ويطلع تحت في صفحة الألعاب.
 - `src/voice.js`: المحادثة الصوتية، اتصال مباشر (WebRTC) بين اللاعبين، والخادم يوصل التعارف بس.
 - `src/app.html` و `src/client.js`: الشكل والواجهة. بعد أي تعديل: `python3 src/build.py` يبني `index.html`.
 
