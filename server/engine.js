@@ -99,8 +99,8 @@ export class Game {
       }
       S.b2 = was; S.phase = 'burn2'; S.left = LIMIT; return this.sync();
     }
-    // غلط: الرقم يظل في الميدان، واللي بعده يقدر يحرقه
-    S.fresh = was; c.k = this.all(); S.show = c.id; S.phase = 'show'; S.ev = `${N(S.turn)} رمى بالغلط!|هذا ${label(c)} مو ${was}`; this.later('penalty', SLOW.show); this.sync();
+    // غلط: الرقم يظل في الميدان واللي بعده يقدر يحرقه، إلا إذا انحرق منه قبل الغلط: الثالث ما يحرق
+    S.fresh = two ? null : was; c.k = this.all(); S.show = c.id; S.phase = 'show'; S.ev = `${N(S.turn)} رمى بالغلط!|هذا ${label(c)} مو ${was}`; this.later('penalty', SLOW.show); this.sync();
   }
   burnMore() { const S = this.S; const i = this.cur.cards.findIndex(x => x.k.includes(S.turn) && x.r === S.b2); i < 0 ? this.enough() : this.burn(i); }
   enough() { this.S.b2 = null; this.end(); }
@@ -121,6 +121,7 @@ export class Game {
   reveal() {
     const S = this.S; S.phase = 'end'; S.next = null;
     S.p.forEach(x => { x.raw = x.sum = x.cards.reduce((a, c) => a + val(c), 0); });
+    const low = Math.min(...S.p.map(x => x.raw)); S.p.forEach(x => { if (x.raw === low) x.sum = 0; }); // الفايز بالجولة ينحسب له صفر
     const k = S.p[S.caller]; S.dbl = S.p.some(x => x.raw < k.raw); if (S.dbl) k.sum *= 2; // فيه أحد أقل من اللي أنهى الجولة
     S.p.forEach(x => x.tot += x.sum);
     S.hist.push({ s: S.p.map(x => x.sum), d: S.dbl ? S.caller : -1 }); decide(S, S.p.some(x => x.tot >= GOAL) && this.all(), false, x => x.sum); this.sync();
