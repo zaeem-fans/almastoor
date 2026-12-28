@@ -127,12 +127,54 @@ function logPage(){
   <button class="wipe" data-a="wipe">${wipe?'اضغط مرة ثانية للمسح':'امسح النتايج'}</button></div>`;
 }
 
+/* ---------- مطرقة النيون: تدق مرتين لما لاعب ينهي الجولة ---------- */
+let gv=null; // الطبقة المعروضة الحين
+const gvOff=()=>{if(!gv)return;clearTimeout(gv.t);cancelAnimationFrame(gv.f);gv.el.remove();gv=null};
+function knockSnd(){
+  if(mute)return;
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state!=='running')AC.resume();
+    const R=AC.sampleRate,b=AC.createBuffer(1,R*1.2|0,R),d=b.getChannelData(0);let ph=0,max=0;
+    for(let i=0;i<d.length;i++){
+      const t=i/R;let x=0;
+      for(const [f,a,tau] of[[330,.7,.18],[660,.5,.14],[1320,.3,.1],[1975,.15,.08]])x+=a*Math.sin(2*Math.PI*f*t)*Math.exp(-t/tau);
+      ph+=2*Math.PI*80*(1+1.2*Math.exp(-t/.03))/R;x+=.5*Math.sin(ph)*Math.exp(-t/.1)+.4*(Math.random()*2-1)*Math.exp(-t/.006);
+      d[i]=x*Math.min(1,i/40);max=Math.max(max,Math.abs(d[i]));
+    }
+    for(let i=0;i<d.length;i++)d[i]/=max;
+    for(const [at,v] of[[.6,.5],[1.25,.8]]){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=v;s.connect(g).connect(AC.destination);s.start(AC.currentTime+at)}
+  }catch{}
+}
+function gavel(name){
+  gvOff();
+  const cl=x=>Math.max(0,Math.min(1,x)),mix=(a,b,k)=>a+(b-a)*k;
+  const ang=t=>{for(const h of[.6,1.25]){if(t>=h-.4&&t<h-.12)return mix(h<1?-55:0,-55,cl((t-h+.4)/.28));if(t>=h-.12&&t<h)return mix(-55,0,((t-h+.12)/.12)**2);if(t>=h&&t<h+.25)return mix(0,-22,(t-h)/.25)}return t<.2?-55:t<1.25?-22:mix(-22,0,cl((t-1.5)/.2))};
+  const neon=(body,c)=>`<g fill="none" stroke="${c}" stroke-linejoin="round" stroke-linecap="round"><g stroke-width="14" opacity=".22">${body}</g><g stroke-width="5">${body}</g></g>`;
+  const head=neon('<rect x="148" y="292" width="94" height="108" rx="16"/><rect x="139" y="292" width="112" height="22" rx="10"/><rect x="139" y="378" width="112" height="22" rx="10"/><rect x="242" y="335" width="125" height="26" rx="12"/>','#ffd75e');
+  const txt=(y,s,c,size,glow)=>`<text x="195" y="${y}" text-anchor="middle" direction="rtl" font-family="Lalezar,Tahoma" font-size="${size}" fill="${c}" style="filter:drop-shadow(0 0 10px ${glow})">${s}</text>`;
+  const who=name==='أنت'?txt(560,'أنت','#fff',62,'#4fd8d0')+txt(615,'أنهيت الجولة','#ffd75e',38,'#ff9a4d'):txt(560,esc(name),'#fff',name.length>9?44:62,'#4fd8d0')+txt(615,'أنهى الجولة','#ffd75e',38,'#ff9a4d');
+  const el=document.createElement('div');el.id='gavel';el.setAttribute('role','status');el.setAttribute('aria-label',`${name} أنهى الجولة`);
+  el.innerHTML='<svg viewBox="0 100 390 600" aria-hidden="true"></svg>';el.onclick=gvOff;document.body.append(el);
+  const svg=el.firstChild,still=matchMedia('(prefers-reduced-motion:reduce)').matches,t0=performance.now();
+  const me=gv={el,t:setTimeout(gvOff,3200),f:0};
+  const draw=now=>{
+    if(gv!==me)return;
+    const t=still?2.2:(now-t0)/1000,h=t>=1.25?cl((t-1.25)/.35):t>=.6?cl((t-.6)/.35):-1,fl=t<.6?0:(t<.9&&Math.floor(t*22)%2?.35:1);
+    svg.innerHTML=`<g transform="rotate(${-ang(t)} 355 350)">${head}</g>${neon('<path d="M95 425h200M115 445h160"/>','#4fd8d0')}${h>=0&&h<1?`<g opacity="${1-h}">${neon(`<circle cx="195" cy="405" r="${50+190*h}"/>`,'#ff4d8d')}</g>`:''}<g opacity="${fl}"><rect x="38" y="490" width="314" height="150" rx="26" fill="none" stroke="#ff4d8d" stroke-width="12" opacity=".25"/><rect x="38" y="490" width="314" height="150" rx="26" fill="none" stroke="#ff4d8d" stroke-width="4"/>${who}</g>`;
+    el.style.opacity=cl((3.2-t)/.35);
+    if(!still&&t<3.2)me.f=requestAnimationFrame(draw);
+  };
+  draw(t0);knockSnd();
+}
+
 /* ---------- تحديث الطاولة: الصوت والحركة من الفرق بين الحالتين ---------- */
 function update(v){
   const o=V;V=v;if(!v.peek?.length)seen5.clear();
   if(v.tie&&v.phase!=='end'&&(!o||o.round!==v.round))toast(`الجولة الحاسمة بين ${v.tie.map(i=>v.p[i].n).join(' و')}`);
   if(!o||o.phase!==v.phase||o.turn!==v.turn||o.drawn?.id!==v.drawn?.id)U={m:'',sel:-1,from:-1};
   if(v.phase==='end')record(v);
+  if(o&&o.round===v.round&&o.hist.length===v.hist.length&&!(o.caller>=0)&&v.caller>=0&&v.phase!=='end')gavel(v.p[v.caller].n);
   const old=new Map();document.querySelectorAll('[data-c]').forEach(e=>old.set(e.dataset.c,[e.dataset.z,e.getBoundingClientRect()]));
   const deck=(v.src!=null?document.querySelector(`[data-s="${v.src}"]`):$('deck'))?.getBoundingClientRect();
   render();
@@ -193,6 +235,7 @@ addEventListener('visibilitychange',()=>{if(!document.hidden)visit();else if(vis
 addEventListener('visibilitychange',renew);addEventListener('pageshow',renew);setInterval(renew,60000);
 function render(){
   M.style.removeProperty('--rest');
+  if(!V)gvOff();
   const s=V?(V.phase==='end'?'end':'game'):L||W?'lobby':'home';document.body.className='s-'+s;if(s!=='home')page=R?'on':'bots';$('ttl').textContent=KINDS[kind].name;
   $('bQuit').hidden=s==='home';$('ttl').hidden=s==='home';$('bBoard').hidden=s!=='game';
   if(!R)$('net').hidden=true;
