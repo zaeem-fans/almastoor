@@ -112,10 +112,10 @@ function record(v){
   const l=logs(),room=R?.code||'',h=JSON.stringify(v.hist),prev=JSON.stringify(v.hist.slice(0,-1)),same=e=>e.k===v.kind&&e.room===room;
   if(l.some(e=>same(e)&&e.h===h))return; // نفس الجولة وصلت مرة ثانية بعد تحديث الصفحة
   const i=v.hist.length>1?l.findIndex(e=>same(e)&&!e.over&&e.h===prev):-1;if(i>=0)l.splice(i,1);
-  l.unshift({k:v.kind,room,h,t:Date.now(),r:v.hist.length,over:!!v.over,me:v.me,p:v.p.map(x=>({n:x.n,tot:x.tot}))});
+  l.unshift({k:v.kind,room,h,...(v.over&&v.winner!=null&&v.kind!=='s'&&v.kind!=='t'?{w:v.winner}:{}),t:Date.now(),r:v.hist.length,over:!!v.over,me:v.me,p:v.p.map(x=>({n:x.n,tot:x.tot}))});
   store.set(LOG,l.slice(0,100));
 }
-const lead=e=>{const b=(HI(e.k)?Math.max:Math.min)(...e.p.map(x=>x.tot));return e.p.map((x,i)=>x.tot===b?i:-1).filter(i=>i>=0)};
+const lead=e=>{if(e.w!=null)return [e.w];const b=(HI(e.k)?Math.max:Math.min)(...e.p.map(x=>x.tot));return e.p.map((x,i)=>x.tot===b?i:-1).filter(i=>i>=0)};
 function logPage(){
   const l=logs().filter(e=>KINDS[e.k]);
   if(!l.length)return '<div class="set tab"><p class="lead">ما في نتايج لين الحين. أول ما تخلص جولة تنحفظ هني.</p></div>';
@@ -131,6 +131,7 @@ function logPage(){
 /* ---------- تحديث الطاولة: الصوت والحركة من الفرق بين الحالتين ---------- */
 function update(v){
   const o=V;V=v;if(!v.peek?.length)seen5.clear();
+  if(v.tie&&v.phase!=='end'&&(!o||o.round!==v.round))toast(`الجولة الحاسمة بين ${v.tie.map(i=>v.p[i].n).join(' و')}`);
   if(!o||o.phase!==v.phase||o.turn!==v.turn||o.drawn?.id!==v.drawn?.id)U={m:'',sel:-1,from:-1};
   if(v.phase==='end')record(v);
   const old=new Map();document.querySelectorAll('[data-c]').forEach(e=>old.set(e.dataset.c,[e.dataset.z,e.getBoundingClientRect()]));
@@ -308,7 +309,7 @@ function table(){
   if(ph==='jr'){ev='طلع لك الجوكر الأحمر';todo='اضغط لاعب تزيده كرت'}
   if(ph==='jb'){ev='طلع لك الجوكر الأسود';todo=U.sel<0?'اضغط كرت من كروتك تعطيه غيرك':'اضغط اللاعب اللي بتعطيه'}
   if(ph==='burn'){ev='إذا غلطت ينزاد عليك كرت ويروح دورك';todo=`اضغط الكرت اللي تظن إنه ${can.burn}`}
-  if(ph==='burn2'){ev=`انحرق! باقي عندك ${me.cards.length}`;todo=`تحرق ${can.burn} ثاني؟`}
+  if(ph==='burn2'){ev=`انحرق! باقي عندك ${me.cards.length}`;todo=`تحرق ${can.burn} بعد؟`}
   if(ph==='take'){ev=`بتاخذ ${label(V.top)}`;todo='اضغط كرتك اللي بتبدّله فيه'}
   if(ph==='q'){ev='كرت واحد بس، حتى لو شفته من قبل';todo='اضغط مطوّل على كرت واحد'}
   if(ph==='jo'){ev='الخطوة 1 من 3';todo='اضغط الكرت اللي بتعطيه'}
@@ -325,7 +326,7 @@ function table(){
   }
   const go=(x,t,c='')=>`<button class="${c}" data-a="${x}">${t}</button>`;
   const acts=ph==='turn'?go('draw','اسحب','go')+(can.pick?go('pickup','خذ '+V.top.r):'')+(can.burn?go('tryburn','احرق '+can.burn):'')
-    :ph==='burn2'?go('enough','بس كرت واحد'):ph==='second'?go('second','اسحب الثاني','go'):['burn','jo','jt','q','take'].includes(ph)?go('back','رجوع')
+    :ph==='burn2'?go('enough','خلاص، بدون حرق'):ph==='second'?go('second','اسحب الثاني','go'):['burn','jo','jt','q','take'].includes(ph)?go('back','رجوع')
     :ph==='drawn'?(can.k?go('two','اسحب كرتين','go'):'')+(can.look?go('queen','شوف كرت','go'):'')+(can.jack?go('usej','بدّل مع لاعب','go'):'')+go('drop','ارمه'):'';
   return `<div class="ring big ${k>6?'crowd':''}" style="--hl:${seatW(k-1)};--n:${wide(k-1)}"><div class="felt"></div>${[[19.5,67,58],[80.5,67,-58]].map(([l,p,r])=>`<svg class="way" viewBox="0 0 24 24" style="left:${l}%;top:${p}%;rotate:${r}deg" aria-hidden="true"><path d="M8 5l8 7-8 7"/></svg>`).join('')}
   <div class="mid"><div class="now" style="--p:${mine?'var(--gold)':COL[V.turn]}">${now}</div>
@@ -337,7 +338,7 @@ function table(){
 }
 function board(){
   if(!V.hist.length)return '<p>ما خلصت ولا جولة لين الحين.</p>';
-  const GOAL=KINDS[V.kind].goal,min=Math.min(...V.p.map(x=>x.tot)),top=HI(V.kind)?Math.max(...V.p.map(x=>x.tot)):min,cls=x=>!HI(V.kind)&&x.tot>=GOAL?'out':x.tot===top?'top':'';
+  const GOAL=KINDS[V.kind].goal,min=Math.min(...V.p.map(x=>x.tot)),top=HI(V.kind)?Math.max(...V.p.map(x=>x.tot)):min,won=V.over&&V.kind!=='s'&&V.kind!=='t'?V.p[V.winner]:null,cls=x=>won?(x===won?'top':''):!HI(V.kind)&&x.tot>=GOAL?'out':x.tot===top?'top':'';
   if(V.p.length>6)return `<div class="wide"><table class="score long"><thead><tr><th>اللاعب</th><th>المجموع</th>${V.hist.map((h,k)=>`<th>ج${k+1}</th>`).join('')}</tr></thead><tbody>${V.p.map((x,i)=>`<tr><td>${pill(i)}</td><td class="sum ${cls(x)}">${x.tot}</td>${V.hist.map(h=>`<td>${h.s[i]??'–'}${h.d===i?'<small>×2</small>':''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   return `<table class="score"><thead><tr><th>الجولة</th>${V.p.map((x,i)=>`<th>${pill(i)}</th>`).join('')}</tr></thead>
   <tbody>${V.hist.map((h,k)=>`<tr><td>${k+1}</td>${h.s.map((x,i)=>`<td>${x??'–'}${h.d===i?'<small>×2</small>':''}</td>`).join('')}</tr>`).join('')}</tbody>
@@ -346,11 +347,12 @@ function board(){
 function results(){
   const GOAL=KINDS[V.kind].goal,old=V.kind==='s',ix=x=>V.p.indexOf(x),o=[...V.p].sort((a,b)=>a.sum-b.sum),names=(l,w)=>l.length>1?'تعادل: '+l.map(x=>esc(x.n)).join(' و'):esc(l[0].n)+w;
   const w=o.filter(x=>x.sum===o[0].sum),mt=Math.min(...V.p.map(x=>x.tot)),out=V.p.filter(x=>x.tot>=GOAL),boss=G||R?.info?.host,T=V.kind==='t'?resultsT():HI(V.kind)?resultsH():null;
-  return `<h2 class="fin-t">${T?T[0]:old?esc(V.p.find(x=>x.sum).n)+(V.over?' خسر القيم!':' طلع عنده الشايب!'):V.over?names(V.p.filter(x=>x.tot===mt),' فاز بالقيم!'):names(w,` فاز بالجولة ${V.round}`)}</h2>
-  <p class="fin-s">${T?T[1]:old?(V.over?'طلع عنده الشايب 3 مرات':'أول واحد يطلع عنده الشايب 3 مرات يخسر القيم'):V.over?`انتهى القيم، لأن ${out.map(x=>pill(ix(x))).join(' و')} وصل ${GOAL}`:`القيم ينتهي إذا وصل أي لاعب ${GOAL}`}</p>
+  const lose=V.kind==='s'||V.kind==='t',tie=!V.over&&V.tie?V.tie.map(i=>esc(V.p[i].n)).join(' و'):'',champ=V.over&&V.winner!=null?V.p[V.winner]:null;
+  return `<h2 class="fin-t">${tie?'تعادل! جولة حاسمة':champ&&!lose?esc(champ.n)+' فاز بالقيم!':champ&&lose&&V.tie?esc(champ.n)+' خسر القيم!':T?T[0]:old?esc(V.p.find(x=>x.sum).n)+(V.over?' خسر القيم!':' طلع عنده الشايب!'):V.over?names(V.p.filter(x=>x.tot===mt),' فاز بالقيم!'):names(w,` فاز بالجولة ${V.round}`)}</h2>
+  <p class="fin-s">${tie?`بين ${tie}. ${lose?'الأضعف فيها يخسر القيم':'الأحسن فيها يفوز بالقيم'}، وإذا تعادلوا تنعاد`:champ&&V.tie?'حسمتها الجولة الحاسمة':T?T[1]:old?(V.over?'طلع عنده الشايب 3 مرات':'أول واحد يطلع عنده الشايب 3 مرات يخسر القيم'):V.over?`انتهى القيم، لأن ${out.map(x=>pill(ix(x))).join(' و')} وصل ${GOAL}`:`القيم ينتهي إذا وصل أي لاعب ${GOAL}`}</p>
   ${R?.info?.wait?.length?`<p class="fin-s">يدخل معكم الجولة الجاية: ${R.info.wait.map(esc).join(' و')}</p>`:''}
   <div class="paper">${board()}</div>${micBtn('wide-b')}
-  <div class="acts" style="margin:0 0 20px">${boss?`<button class="go" data-a="next">${V.over?'قيم جديد':'الجولة التالية'}</button><button data-a="${G?'quit':'lobby'}">تغيير اللاعبين</button>`:`<p>ننتظر ${esc(R?.info?.hostName||'صاحب الغرفة')} يبدأ ${V.over?'قيم جديد':'الجولة التالية'}...</p>`}</div>
+  <div class="acts" style="margin:0 0 20px">${boss?`<button class="go" data-a="next">${V.over?'قيم جديد':tie?'الجولة الحاسمة':'الجولة التالية'}</button><button data-a="${G?'quit':'lobby'}">تغيير اللاعبين</button>`:`<p>ننتظر ${esc(R?.info?.hostName||'صاحب الغرفة')} يبدأ ${V.over?'قيم جديد':'الجولة التالية'}...</p>`}</div>
   ${T?T[2]:(old?o.filter(x=>x.sum):o).map(x=>`<div class="res ${old?'bad':w.includes(x)?'win':''}"><div><strong>${pill(ix(x))}${V.p[V.caller]===x?' (أنهى الجولة)':''}</strong><b class="n">${old?'':x.sum}</b></div><p>${x.cards.map(c=>face({...c,id:0})).join('')||'بدون كروت'}</p>${V.dbl&&V.p[V.caller]===x?`<span class="dbl">أنهى الجولة وفيه أقل منه، فتضاعف: ${x.raw} × 2 = ${x.sum}</span>`:''}</div>`).join('')}`;
 }
 

@@ -1,5 +1,5 @@
 // ألعاب الورق الثانية: الشايب والكذاب. نفس واجهة Game في engine.js، فتشتغل في المتصفح وعلى الخادم
-import { LIMIT, SLOW, RK, N, rnd, shuf, pack, label } from "./engine.js";
+import { LIMIT, SLOW, RK, N, rnd, shuf, pack, label, decide } from "./engine.js";
 export const KINDS = {
   m: { name: 'المستور', goal: 70, min: 2 },
   s: { name: 'الشايب', goal: 3, min: 2 },
@@ -26,16 +26,21 @@ export class Table {
     this.stop();
     const p = list.map(x => ({ n: x.n, b: !!x.b, away: !!x.away, tot: x.tot || 0, cards: [] })), round = prev ? prev.round + 1 : 1;
     shuf(deck).forEach((c, i) => { c.id = i + 1; p[i % p.length].cards.push(c); });
-    this.S = { ids: deck.length, p, round, hist: prev ? prev.hist : [], turn: (round - 1) % p.length, phase: 'pause', left: LIMIT, auto: false, ev: '', pile: [], src: null, next: null, ...more };
+    this.S = { ids: deck.length, p, round, hist: prev ? prev.hist : [], turn: (round - 1) % p.length, tie: prev?.tie || null, winner: null, phase: 'pause', left: LIMIT, auto: false, ev: '', pile: [], src: null, next: null, ...more };
   }
   score(sum) {
     const S = this.S; S.phase = 'end'; S.next = null; S.p.forEach((x, i) => { x.sum = x.raw = sum(x, i); x.tot += x.sum; });
-    S.hist.push({ s: S.p.map(x => x.sum), d: -1 }); S.over = this.done ? this.done() : S.p.some(x => x.tot >= this.goal); this.sync();
+    S.hist.push({ s: S.p.map(x => x.sum), d: -1 });
+    const done = this.done ? this.done() : S.p.some(x => x.tot >= this.goal), all = S.p.map((_, i) => i);
+    // الشايب و31 فيها خاسر: إذا وصل أكثر من واحد، الجولة الحاسمة تحدد الخاسر
+    if (this.losers) decide(S, done && all.filter(i => S.p[i].tot >= this.goal), false, x => x.val ?? -x.sum);
+    else decide(S, done && all, this.high, x => x.sum);
+    this.sync();
   }
   common(seat) {
     const S = this.S, end = S.phase === 'end';
     return {
-      me: seat, phase: S.phase, round: S.round, hist: S.hist, turn: S.turn, caller: -1, left: S.left, auto: S.auto, ev: S.ev, over: !!S.over, dbl: false, src: S.src, top: null, drawn: null, show: 0, peek: [], can: {},
+      me: seat, phase: S.phase, round: S.round, hist: S.hist, turn: S.turn, caller: -1, left: S.left, auto: S.auto, ev: S.ev, over: !!S.over, tie: S.tie, winner: S.winner, dbl: false, src: S.src, top: null, drawn: null, show: 0, peek: [], can: {},
       p: S.p.map((x, i) => ({ n: x.n, b: x.b, away: x.away, tot: x.tot, cnt: x.cards.length, cards: i === seat || end ? [...x.cards].sort((a, b) => order(a) - order(b)).map(c => ({ id: c.id, r: c.r, s: c.s })) : [], ...(end ? { sum: x.sum, raw: x.raw } : {}) }))
     };
   }
@@ -44,6 +49,7 @@ export class Table {
 /* ---------- الشايب: تسحب من اللي قبلك وترمي الأزواج، واللي يبقى عنده الشايب يخسر ---------- */
 export class Shayeb extends Table {
   get goal() { return KINDS.s.goal; }
+  get losers() { return true; }
   deal(list, prev) {
     this.start(list, prev, pack().filter(c => c.r !== 'K' || c.s === 's'), { from: 0, got: null });
     const S = this.S; S.p.forEach((_, i) => this.pairs(i)); S.ev = 'انرمت الأزواج من كل لاعب|وفي شايب واحد بينكم!'; S.turn = this.live(S.turn, 0);
@@ -89,7 +95,7 @@ export class Kathab extends Table {
     if (!S.rank) { S.rank = rank; S.said = 0; } S.said += g.length; S.passes = 0; S.last = { seat: S.turn, cards: g }; S.src = S.turn; S.trust = []; S.phase = 'claim'; S.left = 5;
     S.ev = `${late ? 'خلص الوقت! ' : ''}${N(S.turn)} رمى ${g.length === 1 ? 'كرت' : g.length === 2 ? 'كرتين' : g.length + ' كروت'}|ويقول إنها ${S.rank}`;
     // البوت يشك إذا عنده كروت تثبت الكذبة، أو يحس فيها
-    const max = 4 * S.packs, d = shuf(S.p.map((_, i) => i).filter(i => i !== S.turn && this.isBot(i))).find(i => { const h = S.p[i].cards.filter(c => c.r === S.rank).length; return h + S.said > max || Math.random() < .03 + .05 * (g.length - 1) + (me.cards.length ? 0 : .35) + (h + S.said >= max ? .2 : 0); });
+    const max = 4 * S.packs, d = shuf(S.p.map((_, i) => i).filter(i => i !== S.turn && this.isBot(i))).find(i => { const h = S.p[i].cards.filter(c => c.r === S.rank).length; return (h + S.said > max && Math.random() < .5) || Math.random() < .02 + .02 * (g.length - 1) + (me.cards.length ? 0 : .2); });
     S.who = d ?? -1; this.later(d != null ? 'botDoubt' : 'settle', d != null ? 1500 + rnd(2600) : 5000); this.sync();
   }
   botDoubt() { this.doubt(this.S.who); }

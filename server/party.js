@@ -12,9 +12,10 @@ class Turns extends Table {
   act(seat, m) { if (m && this.mine(seat)) this.move(m); }
 }
 
-/* ---------- الحكم: السبيت حكم ثابت في كل الجولات، وكل أكلة بنقطة. القيم 5 جولات ---------- */
+/* ---------- الحكم: السبيت حكم ثابت في كل الجولات، وكل أكلة بنقطة. القيم 7 جولات ---------- */
 export class Hokm extends Turns {
-  done() { return this.S.round >= 5; }
+  get high() { return true; }
+  done() { return this.S.round >= 7; }
   deal(list, prev) {
     const n = list.length, size = Math.min(10, Math.floor(52 / n)); this.start(list, prev, shuf(pack()).splice(0, n * size), { trick: [], best: -1 });
     this.S.p.forEach(x => { x.won = 0; }); this.S.ev = `مع كل واحد ${size} كروت، والحكم ${SYM.s}`; this.begin();
@@ -34,6 +35,7 @@ export class Hokm extends Turns {
   lateMove() { this.play(this.sorted()[0], true); }
   bot() {
     const S = this.S, can = this.sorted(), top = S.trick.find(x => x.seat === S.best)?.c, win = can.filter(c => !top || this.beats(c, top)), last = S.trick.length === S.p.length - 1;
+    if (Math.random() < .5) return this.play(can[rnd(can.length)]);
     if (!top) return this.play(can.filter(c => c.s !== 's' && power(c) > 12)[0] || can[rnd(Math.ceil(can.length / 2))]);
     this.play(win.length ? (last || win[0].s === 's' && top.s !== 's' ? win[0] : win.filter(c => c.s === top.s).at(-1) || win[0]) : can[0]);
   }
@@ -65,7 +67,8 @@ export class Sevens extends Turns {
   lateMove() { this.play(this.cur.cards.find(c => this.ok(c)), true); }
   bot() { // يفتح الطريق لكروته، ويأخر الكرت اللي ينفع غيره بس
     const l = this.cur.cards, w = c => { const v = nth(c); return l.filter(x => x.s === c.s && x !== c && (v === 7 || (v > 7 ? nth(x) > v : nth(x) < v))).length * 3 + (v === 1 || v === 13 ? 2 : 0) + Math.random(); };
-    this.play(l.filter(c => this.ok(c)).sort((a, b) => w(b) - w(a))[0]);
+    const can = l.filter(c => this.ok(c));
+    this.play(Math.random() < .65 ? can[rnd(can.length)] : can.sort((a, b) => w(b) - w(a))[0]);
   }
   view(seat) {
     const S = this.S, id = (s, v) => S.pile.find(c => c.s === s && nth(c) === v);
@@ -75,14 +78,15 @@ export class Sevens extends Turns {
 
 /* ---------- الذاكرة: افتح كرتين، وإذا تشابهوا أخذتهم ولعبت مرة ثانية ---------- */
 export class Memory extends Turns {
-  done() { return this.S.round >= 3; }
+  get high() { return true; }
+  done() { return this.S.round >= 7; }
   deal(list, prev) {
     this.start(list, prev, [], {}); const S = this.S, half = shuf(RK.flatMap(r => [['h', 'd'], ['s', 'c']].map(q => q.map(s => ({ r, s }))))).slice(0, list.length > 4 ? 18 : 12).flat();
     S.grid = shuf(half).map(c => ({ ...c, by: -1 })); S.open = []; S.seen = {}; S.p.forEach(x => { x.got = 0; }); S.ev = 'كل كرت له واحد مثله بنفس الرقم واللون'; this.begin();
   }
   same(i, j) { const a = this.S.grid[i], b = this.S.grid[j], r = c => 'hd'.includes(c.s); return i !== j && a.r === b.r && r(a) === r(b); }
   flip(i, late) {
-    const S = this.S; S.open.push(i); if (Math.random() < .62) S.seen[i] = 1; const [a, b] = S.open;
+    const S = this.S; S.open.push(i); if (Math.random() < .25) S.seen[i] = 1; const [a, b] = S.open;
     if (S.open.length < 2) { S.ev = `${late ? 'خلص الوقت! ' : ''}${N(S.turn)} فتح ${tag(S.grid[i])}`; if (S.auto) { this.later('bot', 1500); return this.sync(); } S.left = Math.max(S.left, 8); return this.sync(); }
     const hit = this.same(a, b); if (hit) { S.grid[a].by = S.grid[b].by = S.turn; this.cur.got++; }
     S.ev = hit ? `${N(S.turn)} لقى زوج ${S.grid[a].r}!|يلعب مرة ثانية` : `${N(S.turn)} ما لقى الزوج|احفظوا مكانهم`; S.phase = 'pause'; this.later('shut', hit ? 1700 : 2600); this.sync();
@@ -105,7 +109,8 @@ export class Memory extends Turns {
 
 /* ---------- طق: الكروت تنكشف وحدة وحدة، وأول واحد يطق لما يتشابه آخر كرتين ياخذ الكومة ---------- */
 export class Slap extends Table {
-  done() { return this.S.round >= 3; }
+  get high() { return true; }
+  done() { return this.S.round >= 7; }
   deal(list, prev) {
     this.start(list, prev, [], { hot: false, lock: [], who: -1, n: 0 }); const S = this.S; S.turn = -1; S.phase = 'go';
     S.deck = shuf([...pack(), ...pack()].filter(c => ['A', 'K', 'Q', 'J', '10', '7'].includes(c.r))); S.deck.forEach(c => { c.id = ++S.ids; }); S.p.forEach(x => { x.got = 0; }); S.ev = 'جهّز إصبعك!|إذا جا كرتين نفس الرقم، طق'; this.later('flip', 3200); this.sync();
@@ -113,8 +118,8 @@ export class Slap extends Table {
   flip() {
     const S = this.S, c = S.deck.pop(); if (!c) return this.score(x => x.got);
     S.hot = S.pile.at(-1)?.r === c.r; S.pile.push(c); S.lock = []; S.phase = 'go'; S.ev = ''; S.n++;
-    const b = S.hot && Math.random() < .85 ? shuf(S.p.map((_, i) => i).filter(i => S.p[i].b)) : []; S.who = b[0] ?? -1;
-    S.who >= 0 ? this.later('botTap', 750 + rnd(1300)) : this.later('flip', S.hot ? 3000 : 1150 + rnd(700)); this.sync();
+    const b = S.hot && Math.random() < .5 ? shuf(S.p.map((_, i) => i).filter(i => S.p[i].b)) : []; S.who = b[0] ?? -1;
+    S.who >= 0 ? this.later('botTap', 1500 + rnd(1300)) : this.later('flip', S.hot ? 3000 : 1150 + rnd(700)); this.sync();
   }
   botTap() { this.tap(this.S.who); }
   tap(i) { const S = this.S, k = S.pile.length; S.p[i].got += k; S.pile = []; S.hot = false; S.ev = `${N(i)} طقها!|وأخذ ${k === 2 ? 'كرتين' : k < 11 ? k + ' كروت' : k + ' كرت'}`; S.phase = 'pause'; this.later('flip', 2300); this.sync(); }
@@ -132,6 +137,7 @@ export class Slap extends Table {
 /* ---------- أعلى ولا أقل: خمّن الكرت الجاي. كل صح نقطة معلّقة، احفظها قبل ما تغلط. أول واحد يوصل 12 يفوز ---------- */
 export class HighLow extends Turns {
   get goal() { return KINDS.h.goal; }
+  get high() { return true; }
   done() { return true; }
   deal(list, prev) {
     this.start(list, prev, [], {}); const S = this.S; S.deck = shuf(pack()); S.deck.forEach(c => { c.id = ++S.ids; }); S.pile = [S.deck.pop()]; S.pot = 0;
@@ -152,7 +158,7 @@ export class HighLow extends Turns {
   keep() { const S = this.S, n = S.pot; this.cur.pts += n; this.pass(`${N(S.turn)} حفظ ${n}|صار عنده ${this.cur.pts}`, 1800); }
   move(m) { if (m.a === 'hi' || m.a === 'lo') this.guess(m.a === 'hi'); else if (m.a === 'keep' && this.S.pot) this.keep(); }
   lateMove() { this.S.pot ? this.keep() : this.guess(power(this.S.pile.at(-1)) <= 8, true); }
-  bot() { const S = this.S, v = power(S.pile.at(-1)), mid = v > 5 && v < 11; if (S.pot >= 4 || (S.pot >= 2 && (mid || Math.random() < .35))) return this.keep(); this.guess(v <= 8); }
+  bot() { const S = this.S, v = power(S.pile.at(-1)), mid = v > 5 && v < 11; if (S.pot >= 4 || (S.pot >= 2 && (mid || Math.random() < .35))) return this.keep(); this.guess(Math.random() < .3 ? v > 8 : v <= 8); }
   view(seat) {
     const S = this.S, v = this.common(seat); v.p.forEach((x, i) => { x.pts = S.p[i].pts; });
     return { ...v, under: S.pile.slice(-6).map(pub), pot: S.pot, can: this.mine(seat) ? { guess: true, keep: S.pot > 0 } : {} };

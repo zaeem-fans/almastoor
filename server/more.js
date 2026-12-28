@@ -25,6 +25,7 @@ export const hand31 = l => { // [المجموع، الشكل]. ثلاث متشا
 };
 export class Thirty extends Piles {
   get goal() { return KINDS.t.goal; }
+  get losers() { return true; }
   deal(list, prev) {
     this.open(list, prev, 1, 3, { caller: -1, count: 0, got: 0, shut: 0, hit: -1 }); const S = this.S; S.pile = [S.deck.pop()]; S.ev = `أول كرت في الميدان ${tag(this.top)}`; this.begin();
   }
@@ -56,10 +57,10 @@ export class Thirty extends Piles {
     if (S.phase === 'turn') { S.auto = true; this.grab(false); S.auto = false; this.stop(); S.next = null; return this.toss(S.got, true); } this.toss(this.worst()[1], true);
   }
   bot() {
-    const S = this.S, l = this.cur.cards; if (l.length === 4) return this.toss(this.worst()[1]);
+    const S = this.S, l = this.cur.cards; if (l.length === 4) { const any = l.filter(c => c.id !== S.shut); return this.toss(Math.random() < .35 ? any[rnd(any.length)].id : this.worst()[1]); }
     const now = hand31(l)[0], wt = Math.max(...l.map(c => hand31([...l.filter(x => x !== c), this.top])[0]));
-    if (this.canCall() && now >= 27 - Math.min(5, Math.floor(S.count / S.p.length / 2)) && Math.random() < .8) return this.call();
-    this.grab(wt >= now + 4 || wt === 31 || (S.caller >= 0 && wt > now));
+    if (this.canCall() && now >= 21 && Math.random() < .5) return this.call(); // يستعجل وينهي ومجموعه قليل
+    this.grab(Math.random() < .5 && (wt >= now + 4 || wt === 31));
   }
   view(seat) {
     const S = this.S, c = this.common(seat), me = seat === S.turn && !S.auto, h = S.p[seat].cards; if (S.phase === 'end') c.p.forEach((x, i) => { x.val = S.p[i].val; });

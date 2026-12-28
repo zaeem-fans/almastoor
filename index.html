@@ -75,7 +75,7 @@ button.c.pick:hover{transform:translateY(-5px)}
 <div class="sadu"></div>
 <header><button id="bQuit" hidden>خروج</button><h1 id="ttl">المستور</h1><div><button id="bMus"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button><button id="bSnd"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path id="waves"/></svg></button><button id="bBoard" hidden>الجدول</button><button id="bRules">القوانين</button><button id="bInst" class="go" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M5 20h14"/></svg>ثبّت</button></div></header>
 <main id="m"></main>
-<nav id="tabs" data-v="36" aria-label="الأقسام" hidden><button data-t="games"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الألعاب</button><button data-t="log"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>النتايج</button><button data-t="join"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>ادخل غرفة</button><button data-t="me"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>حسابي</button></nav>
+<nav id="tabs" data-v="37" aria-label="الأقسام" hidden><button data-t="games"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الألعاب</button><button data-t="log"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>النتايج</button><button data-t="join"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>ادخل غرفة</button><button data-t="me"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>حسابي</button></nav>
 </div>
 
 <style>
@@ -280,11 +280,11 @@ dialog p{margin:8px 0}
 <p><b>المايك:</b> في الأونلاين، اضغط «المايك» جنب اسمك وتكلم، والكل في الغرفة يسمعك. اللي يتكلم ينور إطاره بالأخضر. وإذا تبي تكتم أحد عندك، اضغط علامة المايك اللي عنده.</p>
 <p><b>الوقت:</b> لكل لاعب 20 ثانية في دوره. إذا خلص وقتك ينرمي الكرت المسحوب وينتقل الدور.</p>
 <p><b>نهاية الجولة:</b> بعد ما يلعب كل واحد 3 أدوار، يطلع في دورك زر «إنهاء الجولة». إذا ضغطته تلعب دورك عادي، وبعدك كل لاعب يلعب دور أخير، وتنتهي الجولة عند اللي قبلك وتنكشف الكروت. وإذا طلع أي لاعب مجموعه أقل منك، يتضاعف مجموعك: 10 تصير 20.</p>
-<p><b>نهاية القيم:</b> بعد كل جولة تنكتب النقاط في الجدول. أول ما يوصل لاعب 70 ينتهي القيم، واللي مجموعه أقل واحد يفوز.</p>
+<p><b>نهاية القيم:</b> بعد كل جولة تنكتب النقاط في الجدول. أول ما يوصل لاعب 70 ينتهي القيم، واللي مجموعه أقل واحد يفوز. وإذا تعادلوا على الأول تنلعب جولة حاسمة بينهم، واللي مجموعه فيها أقل يفوز.</p>
 <h2 style="font-size:26px;margin-top:18px">الكروت الخاصة</h2>
 <div id="sp"></div>
 <h2 style="font-size:26px;margin-top:18px">الحرق</h2>
-<p>اللي قبلك رمى 7 وعندك 7؟ احرقه وينقص كروتك، ومكانه يبقى فاضي. وإذا عندك 7 ثاني تقدر تحرقه بعده في نفس الدور. وبعدها ينتقل الدور للي بعدك بدون ما تسحب. عادي تجرّب كرت ما شفته، بس إذا غلطت ينكشف للكل وينزاد عليك كرت ويروح دورك، واللي بعدك يقدر يحرق نفس الرقم.</p>
+<p>اللي قبلك رمى 7 وعندك 7؟ احرقه وينقص كروتك، ومكانه يبقى فاضي. وتقدر تحرق ورا بعض لين 4 كروت 7 في نفس الدور. وبعدها ينتقل الدور للي بعدك بدون ما تسحب. عادي تجرّب كرت ما شفته، بس إذا غلطت ينكشف للكل وينزاد عليك كرت ويروح دورك، واللي بعدك يقدر يحرق نفس الرقم، أو ياخذ الكرت اللي في الميدان بدل ما يسحب.</p>
 <p><b>النقاط:</b> الصفراء على كرت شفته، والبيضاء على كرت انكشف للكل.</p>
 <h2 style="font-size:26px;margin-top:18px">قيمة الكروت</h2>
 <div class="vals" id="vals"></div>
@@ -295,7 +295,7 @@ dialog p{margin:8px 0}
 <script>
 {
 // محرك اللعبة: نفسه يشتغل في المتصفح (ضد البوتات) وعلى الخادم (غرف الأونلاين)
-const LIMIT = 20, GOAL = 70;
+const LIMIT = 20, GOAL = 70, MAXBURN = 4;
 const SLOW = { turn: 2400, draw: 3600, act: 4400, show: 4600 };
 const RK = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
 const red = c => c.s === 'h' || c.s === 'd' || c.s === 'R';
@@ -306,6 +306,13 @@ const rnd = n => Math.floor(Math.random() * n);
 const shuf = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pack = () => [...'hdsc'].flatMap(s => RK.map(r => ({ r, s, k: [] })));
 const N = i => `§${i}§`;
+
+// نهاية القيم. التعادل على الفوز يفتح جولة حاسمة يتنافس فيها المتعادلين بس، وتتكرر لين يبقى واحد
+function decide(S, done, hi, val) {
+  const cand = S.tie || (done ? done : null); S.over = false; S.winner = null; if (!cand) return;
+  const by = S.tie ? i => val(S.p[i]) : i => S.p[i].tot, best = (hi ? Math.max : Math.min)(...cand.map(by)), w = cand.filter(i => by(i) === best);
+  if (w.length > 1) S.tie = w; else { S.over = true; S.winner = w[0]; }
+}
 
 class Game {
   // sync: ينادى بعد كل تغيير. online: وقت محدد لحفظ الكروت
@@ -328,7 +335,7 @@ class Game {
     shuf(d);
     const round = prev ? prev.round + 1 : 1;
     const S = this.S = {
-      ids: 0, p, deck: d, disc: [], round, hist: prev ? prev.hist : [], turn: (round - 1) % p.length, count: 0, caller: -1, phase: 'peek', left: LIMIT,
+      ids: 0, p, deck: d, disc: [], round, hist: prev ? prev.hist : [], turn: (round - 1) % p.length, count: 0, tie: prev?.tie || null, winner: null, caller: -1, phase: 'peek', left: LIMIT,
       auto: false, drawn: null, kk: false, more: false, again: false, looked: 0, fresh: null, pick: 0, show: 0, wrong: false, ev: '', next: null
     };
     for (const c of shuf([...d, ...p.flatMap(x => x.cards)])) c.id = this.newId();
@@ -378,12 +385,12 @@ class Game {
   drop(late) { const S = this.S, c = S.drawn; this.toss(c); S.ev = late ? `خلص وقت ${N(S.turn)}!|انرمى ${label(c)}` : `${N(S.turn)} رمى ${label(c)}`; this.end(); }
   pickup(i) { const S = this.S, c = S.disc.pop(), o = this.cur.cards[i]; c.k = this.all(); c.n = o.n; this.cur.cards[i] = c; this.toss(o); S.pick = o.id; S.ev = `${N(S.turn)} أخذ ${label(c)} من الميدان، وطلع من يده ${label(o)}`; this.end(); }
   burn(i) {
-    const S = this.S, p = this.cur, c = p.cards[i], two = S.phase === 'burn2' || !!S.b2, was = two ? S.b2 : S.fresh; S.pick = 0; S.b2 = null;
+    const S = this.S, p = this.cur, c = p.cards[i], two = S.phase === 'burn2' || !!S.b2, was = two ? S.b2 : S.fresh, k = two ? (S.nb || 1) + 1 : 1; S.pick = 0; S.b2 = null;
     if (c.r === was) { 
-      S.fresh = null; p.cards.splice(i, 1); S.disc.push(c); S.ev = `${N(S.turn)} حرق ${two ? 'الثاني' : 'كرت رقم ' + c.n}: ${label(c)}!|باقي عنده ${p.cards.length}`;
-      if (two || !p.cards.length) return this.end();
-      if (S.auto) { // البوت يحرق الثاني إذا يعرف إن عنده نفس الرقم
-        if (!p.cards.some(x => x.k.includes(S.turn) && x.r === was && val(x) > 0)) return this.end();
+      S.fresh = null; p.cards.splice(i, 1); S.disc.push(c); S.ev = `${N(S.turn)} حرق ${two ? ['الثاني', 'الثالث', 'الرابع'][k - 2] : 'كرت رقم ' + c.n}: ${label(c)}!|باقي عنده ${p.cards.length}`;
+      S.nb = k; if (k >= MAXBURN || !p.cards.length) return this.end();
+      if (S.auto) { // البوت يكمل الحرق أحياناً بس، وإذا يعرف إن عنده نفس الرقم
+        if (Math.random() > .4 || !p.cards.some(x => x.k.includes(S.turn) && x.r === was && val(x) > 0)) return this.end();
         S.b2 = was; this.later('burnMore', SLOW.act); return this.sync();
       }
       S.b2 = was; S.phase = 'burn2'; S.left = LIMIT; return this.sync();
@@ -393,7 +400,7 @@ class Game {
   }
   burnMore() { const S = this.S; const i = this.cur.cards.findIndex(x => x.k.includes(S.turn) && x.r === S.b2); i < 0 ? this.enough() : this.burn(i); }
   enough() { this.S.b2 = null; this.end(); }
-  penalty() { const S = this.S, c = this.take(true); S.show = 0; c.k = []; this.add(S.turn, c); S.ev = `انزاد على ${N(S.turn)} كرت|وانتقل الدور للي بعده`; this.end(); }
+  penalty() { const S = this.S, c = this.take(true); S.show = 0; c.k = []; this.add(S.turn, c); S.pick = S.disc.at(-1)?.id || 0; S.ev = `انزاد على ${N(S.turn)} كرت|وانتقل الدور للي بعده`; this.end(); }
   jack(i, j, h) { const S = this.S, A = this.cur.cards, B = S.p[j].cards; [A[i], B[h]] = [B[h], A[i]]; [A[i].n, B[h].n] = [B[h].n, A[i].n]; this.toss(S.drawn); S.ev = `${N(S.turn)} بدّل كرته ${A[i].n} مع كرت ${B[h].n} عند ${N(j)}`; this.end(); }
   red(j) { const S = this.S, c = this.take(true); c.k = []; this.add(j, c); this.toss(S.drawn); S.ev = `جوكر أحمر! ${N(S.turn)} زاد ${N(j)} كرت من التوزيعة`; this.end(); }
   black(i, j) { const S = this.S, c = this.cur.cards.splice(i, 1)[0]; this.add(j, c); this.toss(S.drawn); S.ev = `جوكر أسود! ${N(S.turn)} عطى ${N(j)} كرت من كروته`; this.end(); }
@@ -412,7 +419,7 @@ class Game {
     S.p.forEach(x => { x.raw = x.sum = x.cards.reduce((a, c) => a + val(c), 0); });
     const k = S.p[S.caller]; S.dbl = S.p.some(x => x.raw < k.raw); if (S.dbl) k.sum *= 2; // فيه أحد أقل من اللي أنهى الجولة
     S.p.forEach(x => x.tot += x.sum);
-    S.hist.push({ s: S.p.map(x => x.sum), d: S.dbl ? S.caller : -1 }); S.over = S.p.some(x => x.tot >= GOAL); this.sync();
+    S.hist.push({ s: S.p.map(x => x.sum), d: S.dbl ? S.caller : -1 }); decide(S, S.p.some(x => x.tot >= GOAL) && this.all(), false, x => x.sum); this.sync();
   }
 
   /* ---------- طلب من لاعب: يتأكد إنه دوره وإن الحركة مسموحة ---------- */
@@ -473,24 +480,24 @@ class Game {
     if (!S.drawn) {
       if (S.fresh) {
         const b = p.cards.findIndex(c => c.k.includes(me) && c.r === S.fresh && val(c) > 0);
-        if (b >= 0) return this.burn(b);
-        if (unk.length && S.caller < 0 && Math.random() < .15) return this.burn(p.cards.indexOf(unk[0])); // يجرّب حظه
+        if (b >= 0 && Math.random() < .5) return this.burn(b); // ينسى نص المرات
+        if (unk.length && S.caller < 0 && Math.random() < .12) return this.burn(p.cards.indexOf(unk[0])); // يجرّب حظه
       }
-      if (this.canCall() && unk.length < 2 && sum <= 7 + S.count / S.p.length * .3) return this.call();
-      if (this.canPick()) { const v = val(S.disc.at(-1)), b = best(); if (v <= 4 && est(p.cards[b]) - v > 2) return this.pickup(b); }
+      if (this.canCall() && unk.length < 3 && sum <= 12 + S.count / S.p.length * .5 && Math.random() < .5) return this.call(); // يستعجل وينهي ومجموعه عالي
+      if (this.canPick()) { const v = val(S.disc.at(-1)), b = best(); if (v <= 4 && est(p.cards[b]) - v > 2 && Math.random() < .4) return this.pickup(b); }
       S.fresh = null; S.pick = 0; S.drawn = this.take(); this.later('bot', SLOW.draw); return this.sync();
     }
     if (this.canK()) { this.later('bot', SLOW.act); return this.two(); }
-    const c = S.drawn, i = best();
+    const c = S.drawn, sloppy = Math.random() < .35, i = sloppy && p.cards.length ? rnd(p.cards.length) : best(); // مرات يلخبط بين كروته
     const foes = shuf(this.all().filter(j => j !== me)).sort((a, b) => S.p[a].cards.length - S.p[b].cards.length);
-    const tgt = S.caller >= 0 && S.caller !== me ? S.caller : foes[0];
+    const tgt = shuf([...foes])[0]; // ما يقصد المتصدر
     if (joker(c)) return red(c) ? this.red(tgt) : p.cards.length ? this.black(i, tgt) : this.drop();
     if (c.r === 'Q' && unk.length) { shuf(unk)[0].k.push(me); this.toss(c); S.ev = `${N(me)} طلع له Q وشاف كرت واحد من كروته`; return this.end(); }
-    if (this.canJack()) {
+    if (this.canJack() && Math.random() < .4) {
       const o = []; S.p.forEach((x, j) => j !== me && x.cards.forEach((y, h) => o.push([est(y) + Math.random() * .1, j, h]))); o.sort((a, b) => a[0] - b[0]);
       if (est(p.cards[i]) - o[0][0] > 1.5) return this.jack(i, o[0][1], o[0][2]);
     }
-    if (i >= 0 && val(c) < est(p.cards[i]) - (p.cards[i].k.includes(me) ? 0 : 1)) this.swap(i); else this.drop();
+    if (i >= 0 && val(c) < est(p.cards[i]) - (p.cards[i].k.includes(me) ? 0 : 1) && Math.random() < .75) this.swap(i); else this.drop();
   }
 
   /* ---------- اللي يشوفه لاعب واحد: كروت غيره بدون قيمها ---------- */
@@ -498,7 +505,7 @@ class Game {
     this.S.p.forEach(x => x.cards.forEach((c, h) => { c.n ??= h + 1; })); // قيم انحفظ قبل الترقيم
     const S = this.S, end = S.phase === 'end', mine = S.turn === seat && !S.auto, up = c => ({ id: c.id, r: c.r, s: c.s });
     return {
-      me: seat, phase: S.phase, round: S.round, hist: S.hist, turn: S.turn, caller: S.caller, left: S.left, auto: S.auto, ev: S.ev, kk: S.kk, more: S.more, over: !!S.over, dbl: !!S.dbl,
+      me: seat, phase: S.phase, round: S.round, hist: S.hist, turn: S.turn, caller: S.caller, left: S.left, auto: S.auto, ev: S.ev, kk: S.kk, more: S.more, over: !!S.over, tie: S.tie, winner: S.winner, dbl: !!S.dbl,
       p: S.p.map((x, i) => ({
         n: x.n, b: x.b, away: x.away, ok: x.ok, tot: x.tot, ...(end ? { sum: x.sum, raw: x.raw } : {}),
         cards: x.cards.map((c, h) => ({ ...(end || c.id === S.show || (i === seat && x.peek.includes(h)) ? up(c) : { id: c.id }), n: c.n, pub: S.p.every((_, j) => c.k.includes(j)), seen: i === seat && c.k.includes(seat) }))
@@ -536,16 +543,21 @@ class Table {
     this.stop();
     const p = list.map(x => ({ n: x.n, b: !!x.b, away: !!x.away, tot: x.tot || 0, cards: [] })), round = prev ? prev.round + 1 : 1;
     shuf(deck).forEach((c, i) => { c.id = i + 1; p[i % p.length].cards.push(c); });
-    this.S = { ids: deck.length, p, round, hist: prev ? prev.hist : [], turn: (round - 1) % p.length, phase: 'pause', left: LIMIT, auto: false, ev: '', pile: [], src: null, next: null, ...more };
+    this.S = { ids: deck.length, p, round, hist: prev ? prev.hist : [], turn: (round - 1) % p.length, tie: prev?.tie || null, winner: null, phase: 'pause', left: LIMIT, auto: false, ev: '', pile: [], src: null, next: null, ...more };
   }
   score(sum) {
     const S = this.S; S.phase = 'end'; S.next = null; S.p.forEach((x, i) => { x.sum = x.raw = sum(x, i); x.tot += x.sum; });
-    S.hist.push({ s: S.p.map(x => x.sum), d: -1 }); S.over = this.done ? this.done() : S.p.some(x => x.tot >= this.goal); this.sync();
+    S.hist.push({ s: S.p.map(x => x.sum), d: -1 });
+    const done = this.done ? this.done() : S.p.some(x => x.tot >= this.goal), all = S.p.map((_, i) => i);
+    // الشايب و31 فيها خاسر: إذا وصل أكثر من واحد، الجولة الحاسمة تحدد الخاسر
+    if (this.losers) decide(S, done && all.filter(i => S.p[i].tot >= this.goal), false, x => x.val ?? -x.sum);
+    else decide(S, done && all, this.high, x => x.sum);
+    this.sync();
   }
   common(seat) {
     const S = this.S, end = S.phase === 'end';
     return {
-      me: seat, phase: S.phase, round: S.round, hist: S.hist, turn: S.turn, caller: -1, left: S.left, auto: S.auto, ev: S.ev, over: !!S.over, dbl: false, src: S.src, top: null, drawn: null, show: 0, peek: [], can: {},
+      me: seat, phase: S.phase, round: S.round, hist: S.hist, turn: S.turn, caller: -1, left: S.left, auto: S.auto, ev: S.ev, over: !!S.over, tie: S.tie, winner: S.winner, dbl: false, src: S.src, top: null, drawn: null, show: 0, peek: [], can: {},
       p: S.p.map((x, i) => ({ n: x.n, b: x.b, away: x.away, tot: x.tot, cnt: x.cards.length, cards: i === seat || end ? [...x.cards].sort((a, b) => order(a) - order(b)).map(c => ({ id: c.id, r: c.r, s: c.s })) : [], ...(end ? { sum: x.sum, raw: x.raw } : {}) }))
     };
   }
@@ -554,6 +566,7 @@ class Table {
 /* ---------- الشايب: تسحب من اللي قبلك وترمي الأزواج، واللي يبقى عنده الشايب يخسر ---------- */
 class Shayeb extends Table {
   get goal() { return KINDS.s.goal; }
+  get losers() { return true; }
   deal(list, prev) {
     this.start(list, prev, pack().filter(c => c.r !== 'K' || c.s === 's'), { from: 0, got: null });
     const S = this.S; S.p.forEach((_, i) => this.pairs(i)); S.ev = 'انرمت الأزواج من كل لاعب|وفي شايب واحد بينكم!'; S.turn = this.live(S.turn, 0);
@@ -599,7 +612,7 @@ class Kathab extends Table {
     if (!S.rank) { S.rank = rank; S.said = 0; } S.said += g.length; S.passes = 0; S.last = { seat: S.turn, cards: g }; S.src = S.turn; S.trust = []; S.phase = 'claim'; S.left = 5;
     S.ev = `${late ? 'خلص الوقت! ' : ''}${N(S.turn)} رمى ${g.length === 1 ? 'كرت' : g.length === 2 ? 'كرتين' : g.length + ' كروت'}|ويقول إنها ${S.rank}`;
     // البوت يشك إذا عنده كروت تثبت الكذبة، أو يحس فيها
-    const max = 4 * S.packs, d = shuf(S.p.map((_, i) => i).filter(i => i !== S.turn && this.isBot(i))).find(i => { const h = S.p[i].cards.filter(c => c.r === S.rank).length; return h + S.said > max || Math.random() < .03 + .05 * (g.length - 1) + (me.cards.length ? 0 : .35) + (h + S.said >= max ? .2 : 0); });
+    const max = 4 * S.packs, d = shuf(S.p.map((_, i) => i).filter(i => i !== S.turn && this.isBot(i))).find(i => { const h = S.p[i].cards.filter(c => c.r === S.rank).length; return (h + S.said > max && Math.random() < .5) || Math.random() < .02 + .02 * (g.length - 1) + (me.cards.length ? 0 : .2); });
     S.who = d ?? -1; this.later(d != null ? 'botDoubt' : 'settle', d != null ? 1500 + rnd(2600) : 5000); this.sync();
   }
   botDoubt() { this.doubt(this.S.who); }
@@ -678,6 +691,7 @@ const hand31 = l => { // [المجموع، الشكل]. ثلاث متشابها�
 };
 class Thirty extends Piles {
   get goal() { return KINDS.t.goal; }
+  get losers() { return true; }
   deal(list, prev) {
     this.open(list, prev, 1, 3, { caller: -1, count: 0, got: 0, shut: 0, hit: -1 }); const S = this.S; S.pile = [S.deck.pop()]; S.ev = `أول كرت في الميدان ${tag(this.top)}`; this.begin();
   }
@@ -709,10 +723,10 @@ class Thirty extends Piles {
     if (S.phase === 'turn') { S.auto = true; this.grab(false); S.auto = false; this.stop(); S.next = null; return this.toss(S.got, true); } this.toss(this.worst()[1], true);
   }
   bot() {
-    const S = this.S, l = this.cur.cards; if (l.length === 4) return this.toss(this.worst()[1]);
+    const S = this.S, l = this.cur.cards; if (l.length === 4) { const any = l.filter(c => c.id !== S.shut); return this.toss(Math.random() < .35 ? any[rnd(any.length)].id : this.worst()[1]); }
     const now = hand31(l)[0], wt = Math.max(...l.map(c => hand31([...l.filter(x => x !== c), this.top])[0]));
-    if (this.canCall() && now >= 27 - Math.min(5, Math.floor(S.count / S.p.length / 2)) && Math.random() < .8) return this.call();
-    this.grab(wt >= now + 4 || wt === 31 || (S.caller >= 0 && wt > now));
+    if (this.canCall() && now >= 21 && Math.random() < .5) return this.call(); // يستعجل وينهي ومجموعه قليل
+    this.grab(Math.random() < .5 && (wt >= now + 4 || wt === 31));
   }
   view(seat) {
     const S = this.S, c = this.common(seat), me = seat === S.turn && !S.auto, h = S.p[seat].cards; if (S.phase === 'end') c.p.forEach((x, i) => { x.val = S.p[i].val; });
@@ -730,9 +744,10 @@ class Turns extends Table {
   act(seat, m) { if (m && this.mine(seat)) this.move(m); }
 }
 
-/* ---------- الحكم: السبيت حكم ثابت في كل الجولات، وكل أكلة بنقطة. القيم 5 جولات ---------- */
+/* ---------- الحكم: السبيت حكم ثابت في كل الجولات، وكل أكلة بنقطة. القيم 7 جولات ---------- */
 class Hokm extends Turns {
-  done() { return this.S.round >= 5; }
+  get high() { return true; }
+  done() { return this.S.round >= 7; }
   deal(list, prev) {
     const n = list.length, size = Math.min(10, Math.floor(52 / n)); this.start(list, prev, shuf(pack()).splice(0, n * size), { trick: [], best: -1 });
     this.S.p.forEach(x => { x.won = 0; }); this.S.ev = `مع كل واحد ${size} كروت، والحكم ${SYM.s}`; this.begin();
@@ -752,6 +767,7 @@ class Hokm extends Turns {
   lateMove() { this.play(this.sorted()[0], true); }
   bot() {
     const S = this.S, can = this.sorted(), top = S.trick.find(x => x.seat === S.best)?.c, win = can.filter(c => !top || this.beats(c, top)), last = S.trick.length === S.p.length - 1;
+    if (Math.random() < .5) return this.play(can[rnd(can.length)]);
     if (!top) return this.play(can.filter(c => c.s !== 's' && power(c) > 12)[0] || can[rnd(Math.ceil(can.length / 2))]);
     this.play(win.length ? (last || win[0].s === 's' && top.s !== 's' ? win[0] : win.filter(c => c.s === top.s).at(-1) || win[0]) : can[0]);
   }
@@ -783,7 +799,8 @@ class Sevens extends Turns {
   lateMove() { this.play(this.cur.cards.find(c => this.ok(c)), true); }
   bot() { // يفتح الطريق لكروته، ويأخر الكرت اللي ينفع غيره بس
     const l = this.cur.cards, w = c => { const v = nth(c); return l.filter(x => x.s === c.s && x !== c && (v === 7 || (v > 7 ? nth(x) > v : nth(x) < v))).length * 3 + (v === 1 || v === 13 ? 2 : 0) + Math.random(); };
-    this.play(l.filter(c => this.ok(c)).sort((a, b) => w(b) - w(a))[0]);
+    const can = l.filter(c => this.ok(c));
+    this.play(Math.random() < .65 ? can[rnd(can.length)] : can.sort((a, b) => w(b) - w(a))[0]);
   }
   view(seat) {
     const S = this.S, id = (s, v) => S.pile.find(c => c.s === s && nth(c) === v);
@@ -793,14 +810,15 @@ class Sevens extends Turns {
 
 /* ---------- الذاكرة: افتح كرتين، وإذا تشابهوا أخذتهم ولعبت مرة ثانية ---------- */
 class Memory extends Turns {
-  done() { return this.S.round >= 3; }
+  get high() { return true; }
+  done() { return this.S.round >= 7; }
   deal(list, prev) {
     this.start(list, prev, [], {}); const S = this.S, half = shuf(RK.flatMap(r => [['h', 'd'], ['s', 'c']].map(q => q.map(s => ({ r, s }))))).slice(0, list.length > 4 ? 18 : 12).flat();
     S.grid = shuf(half).map(c => ({ ...c, by: -1 })); S.open = []; S.seen = {}; S.p.forEach(x => { x.got = 0; }); S.ev = 'كل كرت له واحد مثله بنفس الرقم واللون'; this.begin();
   }
   same(i, j) { const a = this.S.grid[i], b = this.S.grid[j], r = c => 'hd'.includes(c.s); return i !== j && a.r === b.r && r(a) === r(b); }
   flip(i, late) {
-    const S = this.S; S.open.push(i); if (Math.random() < .62) S.seen[i] = 1; const [a, b] = S.open;
+    const S = this.S; S.open.push(i); if (Math.random() < .25) S.seen[i] = 1; const [a, b] = S.open;
     if (S.open.length < 2) { S.ev = `${late ? 'خلص الوقت! ' : ''}${N(S.turn)} فتح ${tag(S.grid[i])}`; if (S.auto) { this.later('bot', 1500); return this.sync(); } S.left = Math.max(S.left, 8); return this.sync(); }
     const hit = this.same(a, b); if (hit) { S.grid[a].by = S.grid[b].by = S.turn; this.cur.got++; }
     S.ev = hit ? `${N(S.turn)} لقى زوج ${S.grid[a].r}!|يلعب مرة ثانية` : `${N(S.turn)} ما لقى الزوج|احفظوا مكانهم`; S.phase = 'pause'; this.later('shut', hit ? 1700 : 2600); this.sync();
@@ -823,7 +841,8 @@ class Memory extends Turns {
 
 /* ---------- طق: الكروت تنكشف وحدة وحدة، وأول واحد يطق لما يتشابه آخر كرتين ياخذ الكومة ---------- */
 class Slap extends Table {
-  done() { return this.S.round >= 3; }
+  get high() { return true; }
+  done() { return this.S.round >= 7; }
   deal(list, prev) {
     this.start(list, prev, [], { hot: false, lock: [], who: -1, n: 0 }); const S = this.S; S.turn = -1; S.phase = 'go';
     S.deck = shuf([...pack(), ...pack()].filter(c => ['A', 'K', 'Q', 'J', '10', '7'].includes(c.r))); S.deck.forEach(c => { c.id = ++S.ids; }); S.p.forEach(x => { x.got = 0; }); S.ev = 'جهّز إصبعك!|إذا جا كرتين نفس الرقم، طق'; this.later('flip', 3200); this.sync();
@@ -831,8 +850,8 @@ class Slap extends Table {
   flip() {
     const S = this.S, c = S.deck.pop(); if (!c) return this.score(x => x.got);
     S.hot = S.pile.at(-1)?.r === c.r; S.pile.push(c); S.lock = []; S.phase = 'go'; S.ev = ''; S.n++;
-    const b = S.hot && Math.random() < .85 ? shuf(S.p.map((_, i) => i).filter(i => S.p[i].b)) : []; S.who = b[0] ?? -1;
-    S.who >= 0 ? this.later('botTap', 750 + rnd(1300)) : this.later('flip', S.hot ? 3000 : 1150 + rnd(700)); this.sync();
+    const b = S.hot && Math.random() < .5 ? shuf(S.p.map((_, i) => i).filter(i => S.p[i].b)) : []; S.who = b[0] ?? -1;
+    S.who >= 0 ? this.later('botTap', 1500 + rnd(1300)) : this.later('flip', S.hot ? 3000 : 1150 + rnd(700)); this.sync();
   }
   botTap() { this.tap(this.S.who); }
   tap(i) { const S = this.S, k = S.pile.length; S.p[i].got += k; S.pile = []; S.hot = false; S.ev = `${N(i)} طقها!|وأخذ ${k === 2 ? 'كرتين' : k < 11 ? k + ' كروت' : k + ' كرت'}`; S.phase = 'pause'; this.later('flip', 2300); this.sync(); }
@@ -850,6 +869,7 @@ class Slap extends Table {
 /* ---------- أعلى ولا أقل: خمّن الكرت الجاي. كل صح نقطة معلّقة، احفظها قبل ما تغلط. أول واحد يوصل 12 يفوز ---------- */
 class HighLow extends Turns {
   get goal() { return KINDS.h.goal; }
+  get high() { return true; }
   done() { return true; }
   deal(list, prev) {
     this.start(list, prev, [], {}); const S = this.S; S.deck = shuf(pack()); S.deck.forEach(c => { c.id = ++S.ids; }); S.pile = [S.deck.pop()]; S.pot = 0;
@@ -870,7 +890,7 @@ class HighLow extends Turns {
   keep() { const S = this.S, n = S.pot; this.cur.pts += n; this.pass(`${N(S.turn)} حفظ ${n}|صار عنده ${this.cur.pts}`, 1800); }
   move(m) { if (m.a === 'hi' || m.a === 'lo') this.guess(m.a === 'hi'); else if (m.a === 'keep' && this.S.pot) this.keep(); }
   lateMove() { this.S.pot ? this.keep() : this.guess(power(this.S.pile.at(-1)) <= 8, true); }
-  bot() { const S = this.S, v = power(S.pile.at(-1)), mid = v > 5 && v < 11; if (S.pot >= 4 || (S.pot >= 2 && (mid || Math.random() < .35))) return this.keep(); this.guess(v <= 8); }
+  bot() { const S = this.S, v = power(S.pile.at(-1)), mid = v > 5 && v < 11; if (S.pot >= 4 || (S.pot >= 2 && (mid || Math.random() < .35))) return this.keep(); this.guess(Math.random() < .3 ? v > 8 : v <= 8); }
   view(seat) {
     const S = this.S, v = this.common(seat); v.p.forEach((x, i) => { x.pts = S.p[i].pts; });
     return { ...v, under: S.pile.slice(-6).map(pub), pot: S.pot, can: this.mine(seat) ? { guess: true, keep: S.pot > 0 } : {} };
@@ -1094,7 +1114,7 @@ k:`<h2>قوانين الكذاب</h2>
 <p><b>كذاب!</b> بعد كل رمية معكم 5 ثواني تكشفونه. إذا كان يكذب ياخذ كل كروت الميدان، وإذا كان صادق ياخذها اللي شك فيه.</p>
 <p><b>اللي يكسب الشك</b> يبدأ برقم جديد. وإذا الكل قال باس، تنشال الكروت ويبدأ آخر واحد رمى.</p>
 <p><b>آخر كرت:</b> إذا رميت آخر كروتك، لازم ما أحد يكشفك عشان تفوز.</p>
-<p><b>النقاط:</b> كل كرت يبقى عندك بنقطة. إذا وصل لاعب 70 ينتهي القيم، واللي مجموعه أقل واحد يفوز.</p>
+<p><b>النقاط:</b> كل كرت يبقى عندك بنقطة. إذا وصل لاعب 70 ينتهي القيم، واللي مجموعه أقل واحد يفوز. وإذا تعادلوا على الأول تنلعب جولة حاسمة.</p>
 <p><b>العدد:</b> من 3 إلى 10 لاعبين، وإذا زدتوا عن 6 تنلعب بشدّتين.</p>
 <p><b>الوقت:</b> 20 ثانية لكل دور.</p>`};
 
@@ -1125,7 +1145,7 @@ t:`<h2>قوانين واحد وثلاثين</h2>
 <p><b>إنهاء الجولة:</b> بعد ما يلعب كل واحد دور، تقدر تنهي الجولة بدل ما تسحب. لكل واحد من الباقين دور أخير، وبعدها تنكشف الكروت.</p>
 <p><b>الخسارة:</b> أقل مجموع تنحسب عليه خسارة. وإذا كان هو اللي أنهى الجولة، تنحسب عليه خسارتين.</p>
 <p><b>31:</b> أول ما يجيبها أحد تنتهي الجولة، والباقين كلهم تنحسب عليهم خسارة.</p>
-<p><b>نهاية القيم:</b> أول واحد يوصل 3 خسارات يخسر القيم.</p>
+<p><b>نهاية القيم:</b> أول واحد يوصل 3 خسارات يخسر القيم. وإذا وصلوا مع بعض تنلعب جولة حاسمة تحدد الخاسر.</p>
 <p><b>العدد:</b> من 2 إلى 10. <b>الوقت:</b> 20 ثانية لكل دور.</p>`});
 /* ---------- أيقونات الألعاب: كل لعبة لها رسمة ولون ---------- */
 const card=(x,y,r,c='#fffdf8',w=38,h=54)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#0003" transform="rotate(${r} ${x+w/2} ${y+h/2}) translate(0 4)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${c}" transform="rotate(${r} ${x+w/2} ${y+h/2})"/>`;
@@ -1179,9 +1199,9 @@ function tableH(){
 // الألعاب اللي يفوز فيها الأعلى
 const HI=k=>'cdqh'.includes(k);
 function resultsH(){
-  const n={c:5,d:3,q:3}[V.kind],o=[...V.p].sort((a,b)=>b.sum-a.sum),mt=Math.max(...V.p.map(x=>x.tot)),best=V.p.filter(x=>x.tot===mt),nm=l=>l.map(x=>esc(x.n)).join(' و'),good=o.filter(x=>x.sum===o[0].sum);
+  const n=7,o=[...V.p].sort((a,b)=>b.sum-a.sum),mt=Math.max(...V.p.map(x=>x.tot)),best=V.p.filter(x=>x.tot===mt),nm=l=>l.map(x=>esc(x.n)).join(' و'),good=o.filter(x=>x.sum===o[0].sum);
   const w=l=>l.length>1?`تعادل: ${nm(l)}`:nm(l),what={c:'أكلة',d:'زوج',q:'كرت',h:'نقطة'}[V.kind];
-  return [V.over?w(best)+(best.length>1?'':' فاز بالقيم!'):w(good)+(good.length>1?'':` فاز بالجولة ${V.round}`),V.over?`أعلى مجموع: ${mt}`:`الجولة ${V.round} من ${n}، والأعلى في النهاية يفوز`,
+  return [V.over?w(best)+(best.length>1?'':' فاز بالقيم!'):w(good)+(good.length>1?'':` فاز بالجولة ${V.round}`),V.over?`أعلى مجموع: ${mt}`:V.round>n?'الجولة الحاسمة':`الجولة ${V.round} من ${n}، والأعلى في النهاية يفوز`,
     o.map(x=>`<div class="res ${good.includes(x)?'win':''}"><div><strong>${pill(V.p.indexOf(x))}</strong><b class="n">${x.sum} <small>${what}</small></b></div></div>`).join('')];
 }
 Object.assign(RULES,{
@@ -1196,7 +1216,7 @@ c:`<h2>قوانين الحكم</h2>
 <p><b>الحكم:</b> السبيت ♠ حكم ثابت في كل الجولات، ويغلب أي شكل ثاني.</p>
 <p><b>اللعب:</b> كل واحد يرمي كرت. لازم ترمي نفس شكل أول كرت، وإذا ما عندك ارمِ أي كرت أو ارمِ حكم.</p>
 <p><b>من ياخذ الأكلة؟</b> أعلى كرت من شكل أول كرت. وإذا انرمى حكم، أعلى حكم ياخذها. الترتيب: A ثم K ثم Q ثم J ثم 10 ونازل. واللي ياخذها يبدأ اللي بعدها.</p>
-<p><b>النقاط:</b> كل أكلة بنقطة. القيم 5 جولات، والأعلى يفوز.</p>
+<p><b>النقاط:</b> كل أكلة بنقطة. القيم 7 جولات، والأعلى يفوز. وإذا تعادلوا على الأول تنلعب جولة حاسمة.</p>
 <p><b>العدد:</b> من 2 إلى 10. <b>الوقت:</b> 20 ثانية لكل دور.</p>`,
 n:`<h2>قوانين السبعات</h2>
 <p><b>الهدف:</b> أول واحد تخلص كروته يفوز بالجولة.</p>
@@ -1204,20 +1224,20 @@ n:`<h2>قوانين السبعات</h2>
 <p><b>دورك:</b> حط سبعة تفتح شكل جديد، أو كمّل على شكل مفتوح بالترتيب: طالع 8 ثم 9 لين K، أو نازل 6 ثم 5 لين A.</p>
 <p><b>باس:</b> إذا ما عندك شي ينحط يروح دورك بروحه. وإذا عندك لازم تحط.</p>
 <p><b>خبث:</b> إذا معك كرت غيرك ينتظره، أخّره على قد ما تقدر!</p>
-<p><b>النقاط:</b> كل كرت يبقى عندك بنقطة. إذا وصل لاعب ${KINDS.n.goal} ينتهي القيم، والأقل يفوز.</p>
+<p><b>النقاط:</b> كل كرت يبقى عندك بنقطة. إذا وصل لاعب ${KINDS.n.goal} ينتهي القيم، والأقل يفوز. وإذا تعادلوا على الأول تنلعب جولة حاسمة.</p>
 <p><b>العدد:</b> من 3 إلى 10. <b>الوقت:</b> 20 ثانية لكل دور.</p>`,
 d:`<h2>قوانين الذاكرة</h2>
 <p><b>الهدف:</b> تجمع أكثر أزواج.</p>
 <p><b>دورك:</b> افتح كرتين. إذا كانوا نفس الرقم ونفس اللون تاخذهم وتلعب مرة ثانية. وإذا لا، يتغطون ويروح دورك.</p>
 <p><b>احفظ:</b> أي كرت ينفتح يشوفه الكل، فاحفظ مكانه.</p>
 <p><b>العدد:</b> من 2 إلى 10. لين 4 لاعبين 24 كرت، وأكثر 36 كرت.</p>
-<p><b>القيم:</b> 3 جولات، والأعلى يفوز. <b>الوقت:</b> 20 ثانية.</p>`,
+<p><b>القيم:</b> 7 جولات، والأعلى يفوز، وإذا تعادلوا على الأول تنلعب جولة حاسمة. <b>الوقت:</b> 20 ثانية.</p>`,
 q:`<h2>قوانين طق</h2>
 <p><b>الهدف:</b> تجمع أكثر كروت بسرعة إصبعك.</p>
 <p><b>اللعب:</b> ما فيها دور. الكروت تنكشف في النص وحدة ورا الثانية.</p>
 <p><b>طق!</b> أول ما يتشابه رقم آخر كرتين، اضغط الزر. الأسرع ياخذ الكومة كلها.</p>
 <p><b>لا تستعجل:</b> إذا طقيت وهم مو متشابهين يروح عليك كرتين، وتنتظر الكرت اللي بعده.</p>
-<p><b>القيم:</b> 3 جولات، والأعلى يفوز. <b>العدد:</b> من 2 إلى 10.</p>`});
+<p><b>القيم:</b> 7 جولات، والأعلى يفوز، وإذا تعادلوا على الأول تنلعب جولة حاسمة. <b>العدد:</b> من 2 إلى 10.</p>`});
 /* ---------- الصوت ---------- */
 let mute=store.get('mst-mute')===true,AC=null;
 /* ---------- الموسيقى: لحن أصلي هادي بإيقاع سوينغ بطيء (جلسة ورق)، يتولد في الجوال بدون ملفات ---------- */
@@ -1286,10 +1306,10 @@ function record(v){
   const l=logs(),room=R?.code||'',h=JSON.stringify(v.hist),prev=JSON.stringify(v.hist.slice(0,-1)),same=e=>e.k===v.kind&&e.room===room;
   if(l.some(e=>same(e)&&e.h===h))return; // نفس الجولة وصلت مرة ثانية بعد تحديث الصفحة
   const i=v.hist.length>1?l.findIndex(e=>same(e)&&!e.over&&e.h===prev):-1;if(i>=0)l.splice(i,1);
-  l.unshift({k:v.kind,room,h,t:Date.now(),r:v.hist.length,over:!!v.over,me:v.me,p:v.p.map(x=>({n:x.n,tot:x.tot}))});
+  l.unshift({k:v.kind,room,h,...(v.over&&v.winner!=null&&v.kind!=='s'&&v.kind!=='t'?{w:v.winner}:{}),t:Date.now(),r:v.hist.length,over:!!v.over,me:v.me,p:v.p.map(x=>({n:x.n,tot:x.tot}))});
   store.set(LOG,l.slice(0,100));
 }
-const lead=e=>{const b=(HI(e.k)?Math.max:Math.min)(...e.p.map(x=>x.tot));return e.p.map((x,i)=>x.tot===b?i:-1).filter(i=>i>=0)};
+const lead=e=>{if(e.w!=null)return [e.w];const b=(HI(e.k)?Math.max:Math.min)(...e.p.map(x=>x.tot));return e.p.map((x,i)=>x.tot===b?i:-1).filter(i=>i>=0)};
 function logPage(){
   const l=logs().filter(e=>KINDS[e.k]);
   if(!l.length)return '<div class="set tab"><p class="lead">ما في نتايج لين الحين. أول ما تخلص جولة تنحفظ هني.</p></div>';
@@ -1305,6 +1325,7 @@ function logPage(){
 /* ---------- تحديث الطاولة: الصوت والحركة من الفرق بين الحالتين ---------- */
 function update(v){
   const o=V;V=v;if(!v.peek?.length)seen5.clear();
+  if(v.tie&&v.phase!=='end'&&(!o||o.round!==v.round))toast(`الجولة الحاسمة بين ${v.tie.map(i=>v.p[i].n).join(' و')}`);
   if(!o||o.phase!==v.phase||o.turn!==v.turn||o.drawn?.id!==v.drawn?.id)U={m:'',sel:-1,from:-1};
   if(v.phase==='end')record(v);
   const old=new Map();document.querySelectorAll('[data-c]').forEach(e=>old.set(e.dataset.c,[e.dataset.z,e.getBoundingClientRect()]));
@@ -1482,7 +1503,7 @@ function table(){
   if(ph==='jr'){ev='طلع لك الجوكر الأحمر';todo='اضغط لاعب تزيده كرت'}
   if(ph==='jb'){ev='طلع لك الجوكر الأسود';todo=U.sel<0?'اضغط كرت من كروتك تعطيه غيرك':'اضغط اللاعب اللي بتعطيه'}
   if(ph==='burn'){ev='إذا غلطت ينزاد عليك كرت ويروح دورك';todo=`اضغط الكرت اللي تظن إنه ${can.burn}`}
-  if(ph==='burn2'){ev=`انحرق! باقي عندك ${me.cards.length}`;todo=`تحرق ${can.burn} ثاني؟`}
+  if(ph==='burn2'){ev=`انحرق! باقي عندك ${me.cards.length}`;todo=`تحرق ${can.burn} بعد؟`}
   if(ph==='take'){ev=`بتاخذ ${label(V.top)}`;todo='اضغط كرتك اللي بتبدّله فيه'}
   if(ph==='q'){ev='كرت واحد بس، حتى لو شفته من قبل';todo='اضغط مطوّل على كرت واحد'}
   if(ph==='jo'){ev='الخطوة 1 من 3';todo='اضغط الكرت اللي بتعطيه'}
@@ -1499,7 +1520,7 @@ function table(){
   }
   const go=(x,t,c='')=>`<button class="${c}" data-a="${x}">${t}</button>`;
   const acts=ph==='turn'?go('draw','اسحب','go')+(can.pick?go('pickup','خذ '+V.top.r):'')+(can.burn?go('tryburn','احرق '+can.burn):'')
-    :ph==='burn2'?go('enough','بس كرت واحد'):ph==='second'?go('second','اسحب الثاني','go'):['burn','jo','jt','q','take'].includes(ph)?go('back','رجوع')
+    :ph==='burn2'?go('enough','خلاص، بدون حرق'):ph==='second'?go('second','اسحب الثاني','go'):['burn','jo','jt','q','take'].includes(ph)?go('back','رجوع')
     :ph==='drawn'?(can.k?go('two','اسحب كرتين','go'):'')+(can.look?go('queen','شوف كرت','go'):'')+(can.jack?go('usej','بدّل مع لاعب','go'):'')+go('drop','ارمه'):'';
   return `<div class="ring big ${k>6?'crowd':''}" style="--hl:${seatW(k-1)};--n:${wide(k-1)}"><div class="felt"></div>${[[19.5,67,58],[80.5,67,-58]].map(([l,p,r])=>`<svg class="way" viewBox="0 0 24 24" style="left:${l}%;top:${p}%;rotate:${r}deg" aria-hidden="true"><path d="M8 5l8 7-8 7"/></svg>`).join('')}
   <div class="mid"><div class="now" style="--p:${mine?'var(--gold)':COL[V.turn]}">${now}</div>
@@ -1511,7 +1532,7 @@ function table(){
 }
 function board(){
   if(!V.hist.length)return '<p>ما خلصت ولا جولة لين الحين.</p>';
-  const GOAL=KINDS[V.kind].goal,min=Math.min(...V.p.map(x=>x.tot)),top=HI(V.kind)?Math.max(...V.p.map(x=>x.tot)):min,cls=x=>!HI(V.kind)&&x.tot>=GOAL?'out':x.tot===top?'top':'';
+  const GOAL=KINDS[V.kind].goal,min=Math.min(...V.p.map(x=>x.tot)),top=HI(V.kind)?Math.max(...V.p.map(x=>x.tot)):min,won=V.over&&V.kind!=='s'&&V.kind!=='t'?V.p[V.winner]:null,cls=x=>won?(x===won?'top':''):!HI(V.kind)&&x.tot>=GOAL?'out':x.tot===top?'top':'';
   if(V.p.length>6)return `<div class="wide"><table class="score long"><thead><tr><th>اللاعب</th><th>المجموع</th>${V.hist.map((h,k)=>`<th>ج${k+1}</th>`).join('')}</tr></thead><tbody>${V.p.map((x,i)=>`<tr><td>${pill(i)}</td><td class="sum ${cls(x)}">${x.tot}</td>${V.hist.map(h=>`<td>${h.s[i]??'–'}${h.d===i?'<small>×2</small>':''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   return `<table class="score"><thead><tr><th>الجولة</th>${V.p.map((x,i)=>`<th>${pill(i)}</th>`).join('')}</tr></thead>
   <tbody>${V.hist.map((h,k)=>`<tr><td>${k+1}</td>${h.s.map((x,i)=>`<td>${x??'–'}${h.d===i?'<small>×2</small>':''}</td>`).join('')}</tr>`).join('')}</tbody>
@@ -1520,11 +1541,12 @@ function board(){
 function results(){
   const GOAL=KINDS[V.kind].goal,old=V.kind==='s',ix=x=>V.p.indexOf(x),o=[...V.p].sort((a,b)=>a.sum-b.sum),names=(l,w)=>l.length>1?'تعادل: '+l.map(x=>esc(x.n)).join(' و'):esc(l[0].n)+w;
   const w=o.filter(x=>x.sum===o[0].sum),mt=Math.min(...V.p.map(x=>x.tot)),out=V.p.filter(x=>x.tot>=GOAL),boss=G||R?.info?.host,T=V.kind==='t'?resultsT():HI(V.kind)?resultsH():null;
-  return `<h2 class="fin-t">${T?T[0]:old?esc(V.p.find(x=>x.sum).n)+(V.over?' خسر القيم!':' طلع عنده الشايب!'):V.over?names(V.p.filter(x=>x.tot===mt),' فاز بالقيم!'):names(w,` فاز بالجولة ${V.round}`)}</h2>
-  <p class="fin-s">${T?T[1]:old?(V.over?'طلع عنده الشايب 3 مرات':'أول واحد يطلع عنده الشايب 3 مرات يخسر القيم'):V.over?`انتهى القيم، لأن ${out.map(x=>pill(ix(x))).join(' و')} وصل ${GOAL}`:`القيم ينتهي إذا وصل أي لاعب ${GOAL}`}</p>
+  const lose=V.kind==='s'||V.kind==='t',tie=!V.over&&V.tie?V.tie.map(i=>esc(V.p[i].n)).join(' و'):'',champ=V.over&&V.winner!=null?V.p[V.winner]:null;
+  return `<h2 class="fin-t">${tie?'تعادل! جولة حاسمة':champ&&!lose?esc(champ.n)+' فاز بالقيم!':champ&&lose&&V.tie?esc(champ.n)+' خسر القيم!':T?T[0]:old?esc(V.p.find(x=>x.sum).n)+(V.over?' خسر القيم!':' طلع عنده الشايب!'):V.over?names(V.p.filter(x=>x.tot===mt),' فاز بالقيم!'):names(w,` فاز بالجولة ${V.round}`)}</h2>
+  <p class="fin-s">${tie?`بين ${tie}. ${lose?'الأضعف فيها يخسر القيم':'الأحسن فيها يفوز بالقيم'}، وإذا تعادلوا تنعاد`:champ&&V.tie?'حسمتها الجولة الحاسمة':T?T[1]:old?(V.over?'طلع عنده الشايب 3 مرات':'أول واحد يطلع عنده الشايب 3 مرات يخسر القيم'):V.over?`انتهى القيم، لأن ${out.map(x=>pill(ix(x))).join(' و')} وصل ${GOAL}`:`القيم ينتهي إذا وصل أي لاعب ${GOAL}`}</p>
   ${R?.info?.wait?.length?`<p class="fin-s">يدخل معكم الجولة الجاية: ${R.info.wait.map(esc).join(' و')}</p>`:''}
   <div class="paper">${board()}</div>${micBtn('wide-b')}
-  <div class="acts" style="margin:0 0 20px">${boss?`<button class="go" data-a="next">${V.over?'قيم جديد':'الجولة التالية'}</button><button data-a="${G?'quit':'lobby'}">تغيير اللاعبين</button>`:`<p>ننتظر ${esc(R?.info?.hostName||'صاحب الغرفة')} يبدأ ${V.over?'قيم جديد':'الجولة التالية'}...</p>`}</div>
+  <div class="acts" style="margin:0 0 20px">${boss?`<button class="go" data-a="next">${V.over?'قيم جديد':tie?'الجولة الحاسمة':'الجولة التالية'}</button><button data-a="${G?'quit':'lobby'}">تغيير اللاعبين</button>`:`<p>ننتظر ${esc(R?.info?.hostName||'صاحب الغرفة')} يبدأ ${V.over?'قيم جديد':'الجولة التالية'}...</p>`}</div>
   ${T?T[2]:(old?o.filter(x=>x.sum):o).map(x=>`<div class="res ${old?'bad':w.includes(x)?'win':''}"><div><strong>${pill(ix(x))}${V.p[V.caller]===x?' (أنهى الجولة)':''}</strong><b class="n">${old?'':x.sum}</b></div><p>${x.cards.map(c=>face({...c,id:0})).join('')||'بدون كروت'}</p>${V.dbl&&V.p[V.caller]===x?`<span class="dbl">أنهى الجولة وفيه أقل منه، فتضاعف: ${x.raw} × 2 = ${x.sum}</span>`:''}</div>`).join('')}`;
 }
 
