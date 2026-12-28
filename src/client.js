@@ -73,13 +73,13 @@ addEventListener('online',()=>R?.wake());
 let mute=store.get('mst-mute')===true,AC=null;
 //MUSIC
 let music=store.get('mst-music')!==false,MB=null,mi=0,mt=0;
-function tune(){ // تشتغل وتوقف حسب الحال. توقف إذا في مايك مفتوح بالغرفة أو فيديو الشرح أو التطبيق بالخلفية
-  const on=music&&!mute&&!document.hidden&&AC?.state==='running'&&!$('film').open&&!(R&&(VC.mic||VC.list.some(x=>x.mic)));
+function tune(){ // تشتغل وتوقف حسب الحال. ما تشتغل في الغرف أبداً، وتوقف مع فيديو الشرح أو التطبيق بالخلفية
+  const on=music&&!mute&&!document.hidden&&AC?.state==='running'&&!$('film').open&&!R;
   if(!on){if(MB){MB.disconnect();MB=null}return}
   if(!MB){MB=AC.createGain();MB.gain.value=.3;MB.connect(AC.destination);mi=0;mt=AC.currentTime+.1}
-  const table=!!V&&V.phase!=='end',step=table?.29:.34;
+  const table=!!V&&V.phase!=='end';
   if(mt<AC.currentTime)mt=AC.currentTime+.05;
-  while(mt<AC.currentTime+.4){beat(AC,MB,mi++,mt,table);mt+=step}
+  while(mt<AC.currentTime+.4){beat(AC,MB,mi,mt,table);mt+=mi++%2?.32:.46} // سوينغ: طويلة ثم قصيرة
 }
 setInterval(()=>{try{tune()}catch{}},120);
 const wake=()=>{try{if(music&&!mute)AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC&&AC.state!=='running')AC.resume()}catch{}};
@@ -205,7 +205,7 @@ function render(){
   if(tab){$('ttl').textContent={games:'ألعاب الورق',log:'النتايج',join:'ادخل غرفة',me:'حسابي'}[page]}
   const at=s+page;if(at!==was){if(was&&s==='home'&&M.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)M.animate(tab&&was.startsWith('home')&&TABS.includes(was.slice(4))?[{opacity:.2},{opacity:1}]:[{transform:`translateX(${tab?40:-40}px)`,opacity:.2},{transform:'none',opacity:1}],{duration:220,easing:'cubic-bezier(.2,.8,.3,1)'});was=at;M.scrollTop=0}
   if(fresh_&&(s==='home'||s==='end')&&!busy)location.reload();
-  $('bInst').hidden=!(s==='home'&&page==='games'&&ONLINE&&!APP);$('bRules').hidden=tab;$('bSnd').hidden=$('bMus').hidden=page==='me'&&tab;
+  $('bInst').hidden=!(s==='home'&&page==='games'&&ONLINE&&!APP);$('bRules').hidden=tab;$('bSnd').hidden=page==='me'&&tab;$('bMus').hidden=$('bSnd').hidden||!!R;
   $('bQuit').textContent=s==='home'?'رجوع':'خروج';if(s==='home'){$('bQuit').hidden=tab;$('ttl').hidden=!tab}
 }
 const IC={ // أيقونتين الشاشة الأولى
