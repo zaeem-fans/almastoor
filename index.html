@@ -76,7 +76,7 @@ button.c.pick:hover{transform:translateY(-5px)}
 <div class="sadu"></div>
 <header><button id="bQuit" hidden>خروج</button><h1 id="ttl">المستور</h1><div><button id="bMus"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button><button id="bSnd"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path id="waves"/></svg></button><button id="bBoard" hidden>الجدول</button><button id="bRules">القوانين</button><button id="bInst" class="go" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M5 20h14"/></svg>ثبّت</button></div></header>
 <main id="m"></main>
-<nav id="tabs" data-v="41" aria-label="الأقسام" hidden><button data-t="games"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الألعاب</button><button data-t="log"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>النتايج</button><button data-t="join"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>ادخل غرفة</button><button data-t="me"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>حسابي</button></nav>
+<nav id="tabs" data-v="42" aria-label="الأقسام" hidden><button data-t="games"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الألعاب</button><button data-t="log"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>النتايج</button><button data-t="join"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>ادخل غرفة</button><button data-t="me"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>حسابي</button></nav>
 </div>
 
 <style>
@@ -290,7 +290,7 @@ dialog p{margin:8px 0}
 <p><b>النقاط:</b> الصفراء على كرت شفته، والبيضاء على كرت انكشف للكل.</p>
 <h2 style="font-size:26px;margin-top:18px">قيمة الكروت</h2>
 <div class="vals" id="vals"></div>
-<p>10 الحمراء (قيمتها صفر) عددها 4 في كل شدّة بدل 2، عشان حظك فيها أكبر.</p>
+<p>اللعب دايماً بشدّتين، مهما كان عدد اللاعبين. و10 الحمراء (قيمتها صفر) مضاعفة، عددها 8، عشان حظك فيها أكبر.</p>
 </div>
 <button class="go" id="bClose">فهمت</button>
 </dialog>
@@ -330,7 +330,7 @@ class Game {
   /* ---------- بداية الجولة ---------- */
   deal(list, prev) {
     this.stop();
-    const packs = list.length > 6 ? 2 : 1, d = []; // أكثر من 6 لاعبين: شدّتين
+    const packs = 2, d = []; // شدّتين دايماً، مهما كان عدد اللاعبين
     for (let q = 0; q < packs; q++) d.push(...pack(), { r: '10', s: 'h', k: [] }, { r: '10', s: 'd', k: [] }); // 10 الحمراء (صفر) مضاعفة: 4 في كل شدّة
     shuf(d);
     const p = list.map(x => ({ n: x.n, b: !!x.b, away: !!x.away, tot: x.tot || 0, cards: d.splice(0, 4).map((c, i) => (c.n = i + 1, c)), ok: false, peek: [] }));
