@@ -119,12 +119,11 @@ const lead=e=>{if(e.w!=null)return [e.w];const b=(HI(e.k)?Math.max:Math.min)(...
 function logPage(){
   const l=logs().filter(e=>KINDS[e.k]);
   if(!l.length)return '<div class="set tab"><p class="lead">ما في نتايج لين الحين. أول ما تخلص جولة تنحفظ هني.</p></div>';
-  const done=l.filter(e=>e.over),wins={};
-  for(const e of done)for(const i of lead(e))wins[e.p[i].n]=(wins[e.p[i].n]||0)+1;
-  const top=Object.entries(wins).sort((a,b)=>b[1]-a[1]).slice(0,10);
-  return `<div class="tab log">${top.length?`<div class="box"><h3>مين فاز أكثر</h3>${top.map(([n,c])=>`<div class="ln"><span>${esc(n)}</span><b>${c}</b></div>`).join('')}</div>`:''}
-  ${l.map(e=>{const w=lead(e);return `<div class="box"><div class="hd">${icon2(e.k)}<span><h3>${KINDS[e.k].name}</h3><small>${new Date(e.t).toLocaleString('ar-AE-u-nu-latn',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})} · ${e.room?'أونلاين':'ضد البوتات'} · ${e.over?'خلص القيم':'ما خلص القيم'} · ${e.r===1?'جولة وحدة':e.r===2?'جولتين':e.r+(e.r<11?' جولات':' جولة')}</small></span></div>
-  ${e.p.map((x,i)=>({x,i})).sort((a,b)=>(HI(e.k)?-1:1)*(a.x.tot-b.x.tot)).map(({x,i})=>`<div class="ln ${w.includes(i)?'first':''}"><span>${esc(x.n)}${w.includes(i)?`<i>${e.over?'الفايز':'المتصدر'}</i>`:''}</span><b>${x.tot}</b></div>`).join('')}</div>`}).join('')}
+  // نتيجتي أنا بس: اسم اللعبة، وبعدها مركزي، وبعدها نتيجتي
+  const rank=e=>{const me=e.p[e.me];if(e.w!=null&&e.w===e.me)return 1;return 1+e.p.filter((x,i)=>i!==e.me&&(HI(e.k)?x.tot>me.tot:x.tot<me.tot||i===e.w)).length};
+  const PLACE=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
+  return `<div class="tab log">${l.filter(e=>e.p[e.me]).map(e=>{const r=rank(e);return `<div class="box"><div class="hd">${icon2(e.k)}<span><h3>${KINDS[e.k].name}</h3><small>${new Date(e.t).toLocaleString('ar-AE-u-nu-latn',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})} · ${e.room?'أونلاين':'ضد البوتات'}${e.over?'':' · ما خلص القيم'}</small></span></div>
+  <div class="ln ${r===1?'first':''}"><span>المركز</span><b>${PLACE[r-1]||r}</b></div><div class="ln"><span>نتيجتي</span><b>${e.p[e.me].tot}</b></div></div>`}).join('')}
   <button class="wipe" data-a="wipe">${wipe?'اضغط مرة ثانية للمسح':'امسح النتايج'}</button></div>`;
 }
 
