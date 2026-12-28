@@ -71,6 +71,18 @@ addEventListener('online',()=>R?.wake());
 //PARTY
 /* ---------- الصوت ---------- */
 let mute=store.get('mst-mute')===true,AC=null;
+//MUSIC
+let music=store.get('mst-music')!==false,MB=null,mi=0,mt=0;
+function tune(){ // تشتغل وتوقف حسب الحال. توقف إذا في مايك مفتوح بالغرفة أو فيديو الشرح أو التطبيق بالخلفية
+  const on=music&&!mute&&!document.hidden&&AC?.state==='running'&&!$('film').open&&!(R&&(VC.mic||VC.list.some(x=>x.mic)));
+  if(!on){if(MB){MB.disconnect();MB=null}return}
+  if(!MB){MB=AC.createGain();MB.gain.value=.3;MB.connect(AC.destination);mi=0;mt=AC.currentTime+.1}
+  const table=!!V&&V.phase!=='end',step=table?.29:.34;
+  if(mt<AC.currentTime)mt=AC.currentTime+.05;
+  while(mt<AC.currentTime+.4){beat(AC,MB,mi++,mt,table);mt+=step}
+}
+setInterval(()=>{try{tune()}catch{}},120);
+const wake=()=>{try{if(music&&!mute)AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC&&AC.state!=='running')AC.resume()}catch{}};
 function snd(k){
   if(mute)return;
   try{
@@ -193,7 +205,7 @@ function render(){
   if(tab){$('ttl').textContent={games:'ألعاب الورق',log:'النتايج',join:'ادخل غرفة',me:'حسابي'}[page]}
   const at=s+page;if(at!==was){if(was&&s==='home'&&M.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)M.animate(tab&&was.startsWith('home')&&TABS.includes(was.slice(4))?[{opacity:.2},{opacity:1}]:[{transform:`translateX(${tab?40:-40}px)`,opacity:.2},{transform:'none',opacity:1}],{duration:220,easing:'cubic-bezier(.2,.8,.3,1)'});was=at;M.scrollTop=0}
   if(fresh_&&(s==='home'||s==='end')&&!busy)location.reload();
-  $('bInst').hidden=!(s==='home'&&page==='games'&&ONLINE&&!APP);$('bRules').hidden=tab;$('bSnd').hidden=page==='me'&&tab;
+  $('bInst').hidden=!(s==='home'&&page==='games'&&ONLINE&&!APP);$('bRules').hidden=tab;$('bSnd').hidden=$('bMus').hidden=page==='me'&&tab;
   $('bQuit').textContent=s==='home'?'رجوع':'خروج';if(s==='home'){$('bQuit').hidden=tab;$('ttl').hidden=!tab}
 }
 const IC={ // أيقونتين الشاشة الأولى
@@ -206,7 +218,7 @@ function home(){
   if(page==='games')return `<div class="tab"><div class="quick"><label for="code">رقم الغرفة</label><input id="code" inputmode="numeric" maxlength="5" placeholder="اكتبه وتدخل على طول" autocomplete="off" value="${esc(wantCode)}"></div>${err}<h2 class="sec">كل الألعاب</h2><div class="apps">${Object.keys(KINDS).map(k=>`<button data-a="game" data-k="${k}">${icon2(k)}<b>${KINDS[k].name}</b></button>`).join('')}</div><p id="vis">${visText()}</p></div>`;
   if(page==='log')return logPage();
   if(page==='join')return `<div class="set tab"><p class="lead">اكتب رقم الغرفة اللي وصلك من ربعك، وتدخل على نفس اللعبة.</p>${err}<div class="box">${name}<label for="code">رقم الغرفة</label><input id="code" class="huge" inputmode="numeric" maxlength="5" placeholder="•••••" autocomplete="off" value="${esc(wantCode)}"></div><button class="go" data-a="join" ${busy?'disabled':''}>${busy?'لحظة...':'ادخل الغرفة'}</button></div>`;
-  if(page==='me')return `<div class="set tab"><div class="box">${name}<small>هذا الاسم يطلع لربعك في الغرف</small></div><div class="rows"><button data-a="mute"><span>الأصوات</span><i class="sw ${mute?'':'on'}"></i></button>${ONLINE&&!APP?'<button data-a="inst"><span>ثبّت اللعبة على الجوال</span><i>‹</i></button>':''}<div><span>النسخة</span><i>${VER}</i></div></div></div>`;
+  if(page==='me')return `<div class="set tab"><div class="box">${name}<small>هذا الاسم يطلع لربعك في الغرف</small></div><div class="rows"><button data-a="mute"><span>الأصوات</span><i class="sw ${mute?'':'on'}"></i></button><button data-a="music"><span>الموسيقى</span><i class="sw ${music&&!mute?'on':''}"></i></button>${ONLINE&&!APP?'<button data-a="inst"><span>ثبّت اللعبة على الجوال</span><i>‹</i></button>':''}<div><span>النسخة</span><i>${VER}</i></div></div></div>`;
   if(page==='on')return `<div class="set sub"><div class="ico">${icon2(kind)}</div><h2>${KINDS[kind].name} أونلاين</h2>${name}${err}
     <button class="go" data-a="create" ${busy?'disabled':''}>${busy?'لحظة...':'أنشئ غرفة'}</button>
     <p class="or">أو ادخل غرفة ربعك</p>
@@ -378,7 +390,7 @@ addEventListener('blur',()=>cover(true));addEventListener('pagehide',()=>cover(t
 document.addEventListener('visibilitychange',()=>cover(document.hidden));$('veil').addEventListener('click',()=>cover(false));
 addEventListener('keyup',e=>{if(e.key==='PrintScreen')cover(true)});
 const A={
-  see(){},hi(){act({a:'hi'})},lo(){act({a:'lo'})},keep(){act({a:'keep'})},wipe(){if(wipe)store.set(LOG,[]);wipe=!wipe;render()},
+  see(){},music(){$('bMus').onclick();render()},hi(){act({a:'hi'})},lo(){act({a:'lo'})},keep(){act({a:'keep'})},wipe(){if(wipe)store.set(LOG,[]);wipe=!wipe;render()},
   count(n){while(seats.length>n+1)seats.pop();while(seats.length<n+1)seats.push({n:BOTS.find(b=>!seats.some(s=>s.n===b))||'بوت',b:true});saveSeats();render()},
   start(){note='';local();V=null;G.deal(seats.map((s,i)=>({n:s.n.replace(/[§|]/g,'').trim()||(i?`بوت ${i}`:'أنت'),b:s.b})))},
   game(){},
@@ -418,7 +430,10 @@ $('bYes').onclick=()=>{$('sure').close();quit()};$('bNo').onclick=()=>$('sure').
 const icon=()=>{$('bSnd').setAttribute('aria-pressed',!mute);$('bSnd').setAttribute('aria-label',mute?'شغّل الصوت':'اقفل الصوت');$('waves').setAttribute('d',mute?'M16 9l6 6M22 9l-6 6':'M16 8.5a5 5 0 010 7M19 5.5a9 9 0 010 13')};
 document.querySelectorAll('#tabs button').forEach(b=>{b.querySelector('svg').innerHTML=TB[b.dataset.t];b.onclick=()=>{page=b.dataset.t;note='';wipe=false;render()}});
 $('bSnd').onclick=()=>{mute=!mute;store.set('mst-mute',mute);icon();snd('mine')};icon();
-addEventListener('pointerdown',()=>{if(AC&&AC.state!=='running')AC.resume()});
+addEventListener('pointerdown',wake);addEventListener('click',wake);
+const tabbed=()=>document.body.classList.contains('tabs');
+const note_=()=>{$('bMus').setAttribute('aria-pressed',music);$('bMus').setAttribute('aria-label',music?'اقفل الموسيقى':'شغّل الموسيقى')};
+$('bMus').onclick=()=>{if(mute){mute=false;music=true;store.set('mst-mute',false);icon()}else music=!music;store.set('mst-music',music);note_();wake();if(tabbed())render()};note_();
 $('bRules').onclick=()=>{$('rm').hidden=kind!=='m';$('rx').innerHTML=RULES[kind]||'';$('rules').showModal();$('rules').scrollTop=0};
 $('bBoard').onclick=()=>{$('bt').innerHTML=board();$('board').showModal()};
 $('bC2').onclick=()=>$('board').close();$('bClose').onclick=()=>$('rules').close();$('bVid').onclick=()=>{$('rules').close();A.video()};$('film').addEventListener('close',()=>$('vid').pause());$('bV2').onclick=()=>$('film').close();$('bInst').onclick=install;$('bI2').onclick=()=>$('inst').close();
