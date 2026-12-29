@@ -74,7 +74,7 @@ button.c.pick:hover{transform:translateY(-5px)}
 <div class="sadu"></div>
 <header><button id="bQuit" hidden>خروج</button><h1 id="ttl">المستور</h1><div><button id="bMus"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button><button id="bSnd"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path id="waves"/></svg></button><button id="bBoard" hidden>الجدول</button><button id="bRules">القوانين</button><button id="bInst" class="go" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M5 20h14"/></svg>ثبّت</button></div></header>
 <main id="m"></main>
-<nav id="tabs" data-v="56" aria-label="الأقسام" hidden><button data-t="games"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الألعاب</button><button data-t="log"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>النتايج</button><button data-t="join"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>ادخل غرفة</button><button data-t="me"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>حسابي</button></nav>
+<nav id="tabs" data-v="57" aria-label="الأقسام" hidden><button data-t="games"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الألعاب</button><button data-t="log"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>النتايج</button><button data-t="join"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>ادخل غرفة</button><button data-t="me"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>حسابي</button></nav>
 </div>
 
 <style>
@@ -1140,8 +1140,8 @@ d:`<h2>قوانين الذاكرة</h2>
 <p><b>احفظ:</b> أي كرت ينفتح يشوفه الكل، فاحفظ مكانه.</p>
 <p><b>العدد:</b> من 2 إلى 10. لين 4 لاعبين 24 كرت، وأكثر 36 كرت.</p>
 <p><b>القيم:</b> 7 جولات، والأعلى يفوز، وإذا تعادلوا على الأول تنلعب جولة حاسمة. <b>الوقت:</b> 20 ثانية.</p>`});
-/* ---------- شاشة الجاكارو: رقعة صليب السدو ---------- */
-const JC=['#7a1f2b','#1f1a17','#0f7a6c','#c2571a'],JNAME=['أحمر','أسود','أخضر','برتقالي'];
+/* ---------- شاشة الجاكارو: رقعة الأسود الملكي والذهب ---------- */
+const JC=['#c0152f','#1c1c22','#0f8f74','#d9661a'],JNAME=['أحمر','أسود','أخضر','برتقالي'];
 const JV=[[170,22],[220,22],[220,120],[318,120],[318,220],[220,220],[220,318],[120,318],[120,220],[22,220],[22,120],[120,120],[120,22],[170,22]];
 const JP=(()=>{const L=[0];for(let i=1;i<JV.length;i++)L.push(L[i-1]+Math.hypot(JV[i][0]-JV[i-1][0],JV[i][1]-JV[i-1][1]));const T=L[L.length-1];
   return Array.from({length:72},(_,k)=>{const d=k*T/72;let i=1;while(i<L.length-1&&L[i]<d)i++;const t=(d-L[i-1])/(L[i]-L[i-1]);return[JV[i-1][0]+(JV[i][0]-JV[i-1][0])*t,JV[i-1][1]+(JV[i][1]-JV[i-1][1])*t]})})();
@@ -1153,22 +1153,24 @@ const jTurn=([x,y],me)=>{const q=(2-me+4)%4;for(let i=0;i<q;i++)[x,y]=[340-y,x];
 const jXY=(id,d,me)=>{const o=id>>2,i=id&3;if(d<0){const h=jHome(o);const p=jTurn(h,me);return[p[0]+JSPOT[i][0],p[1]+JSPOT[i][1]]}return jTurn(d>72?jSafeXY(o,d-72):JP[(o*18+d)%72],me)};
 const jc=(p,r,f,s,w=2)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="${f}"${s?` stroke="${s}" stroke-width="${w}"`:''}/>`;
 let jSeq=-1;
+const JMB=[['#ff8a8a','#7a0016'],['#9a9aa8','#0a0a10'],['#62efd0','#03503f'],['#ffbe66','#8a3600']],JRIM=['#c0152f','#c9c9d2','#0f8f74','#d9661a'],JEXITC='#fff6e0';
+const jDefs='<defs><linearGradient id="jbg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2e2a32"/><stop offset=".33" stop-color="#141117"/><stop offset=".66" stop-color="#221e26"/><stop offset="1" stop-color="#0a090c"/></linearGradient><linearGradient id="jgold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="340" y2="340"><stop stop-color="#fff0b0"/><stop offset=".25" stop-color="#d9a93a"/><stop offset=".5" stop-color="#96681a"/><stop offset=".75" stop-color="#f3d072"/><stop offset="1" stop-color="#84591a"/></linearGradient>'+JMB.map(([a,b],i)=>`<radialGradient id="jm${i}" cx=".35" cy=".3" r=".85"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`).join('')+'</defs>';
 function jBoard(pickable,sel){
   const me=V.me,line=JV.map(p=>jTurn(p,me).join(',')).join(' ');
-  let s='<rect width="340" height="340" rx="16" fill="#e8d5ae"/>';
-  for(const[x,y]of[[8,8],[290,8],[8,290],[290,290]])for(let i=0;i<3;i++)s+=`<path d="M${x+i*14} ${y+14}l7-12 7 12z" fill="#7a1f2b"/><path d="M${x+i*14} ${y+28}l7 12 7-12z" fill="#1f1a17"/>`;
-  s+=`<polyline points="${line}" fill="none" stroke="#7a1f2b" stroke-width="18" stroke-linejoin="round"/>`;
-  JP.forEach(p=>s+=jc(jTurn(p,me),4.8,'#f6ead0'));
+  let s=jDefs+'<rect width="340" height="340" rx="22" fill="url(#jbg)"/><rect x="6" y="6" width="328" height="328" rx="18" fill="none" stroke="url(#jgold)" stroke-width="3"/>';
+  for(const[x,y]of[[40,40],[300,40],[40,300],[300,300]])s+=`<path d="M${x} ${y-16}l16 16-16 16-16-16z" fill="none" stroke="url(#jgold)" stroke-width="2"/>`+jc([x,y],4,'url(#jgold)');
+  s+=`<polyline points="${line}" fill="none" stroke="url(#jgold)" stroke-width="19" stroke-linejoin="round"/>`;
+  JP.forEach(p=>s+=jc(jTurn(p,me),5,'#050406','#5a5058',1));
   const top=V.under[0];
-  s+=jc([170,170],26,'#1f1a17')+(top?`<rect x="155" y="149" width="30" height="42" rx="4" fill="#fffdf8"/><text x="170" y="170" text-anchor="middle" font-size="17" font-weight="700" fill="${red(top)?'#c62828':'#17131a'}">${top.r}</text><text x="170" y="186" text-anchor="middle" font-size="15" fill="${red(top)?'#c62828':'#17131a'}">${SU[top.s]}</text>`:'<path d="M170 160l8 10-8 10-8-10z" fill="#e8d5ae"/>');
+  s+=jc([170,170],27,'#0a090c','url(#jgold)',2.5)+(top?`<rect x="155" y="149" width="30" height="42" rx="4" fill="#fffdf8"/><text x="170" y="170" text-anchor="middle" font-size="17" font-weight="700" fill="${red(top)?'#c62828':'#17131a'}">${top.r}</text><text x="170" y="186" text-anchor="middle" font-size="15" fill="${red(top)?'#c62828':'#17131a'}">${SU[top.s]}</text>`:'<path d="M170 156l11 14-11 14-11-14z" fill="url(#jgold)"/>');
   for(let o=0;o<4;o++){
-    s+=jc(jTurn(JP[o*18+3],me),7.5,JC[o],'#fff');
-    for(let k=1;k<=4;k++)s+=jc(jTurn(jSafeXY(o,k),me),6.2,'#f6ead0',JC[o]);
-    s+=jc(jTurn(jHome(o),me),23,'#f6ead0',JC[o],V.turn===o?5:2);
+    s+=jc(jTurn(JP[o*18+3],me),7.8,JEXITC,'#3a2506',1.6);
+    for(let k=1;k<=4;k++)s+=jc(jTurn(jSafeXY(o,k),me),6.4,'#050406',JRIM[o]);
+    s+=jc(jTurn(jHome(o),me),23,'#19161d',JRIM[o],V.turn===o?5:2.5);
   }
   for(let o=0;o<4;o++)for(let i=0;i<4;i++){
-    const id=o*4+i,p=jXY(id,V.m[o][i],me),can=pickable.has(id),on=sel.has(id);
-    s+=`<g data-m="${id}" ${can?`data-a="jm" data-i="${id}" role="button" tabindex="0" aria-label="حجر ${JNAME[o]} ${i+1}" style="cursor:pointer"`:''}>${can?jc(p,11,'transparent','#ffb300',2.6):''}${jc(p,on?9:7,JC[o],'#fff',on?3:1.8)}${can?jc(p,13,'transparent'):''}</g>`;
+    const id=o*4+i,p=jXY(id,V.m[o][i],me),can=pickable.has(id),on=sel.has(id),r=on?9:7;
+    s+=`<g data-m="${id}" ${can?`data-a="jm" data-i="${id}" role="button" tabindex="0" aria-label="حجر ${JNAME[o]} ${i+1}" style="cursor:pointer"`:''}>${can?jc(p,11.5,'transparent','#5cf2ff',2.6):''}${jc(p,r,`url(#jm${o})`,'#fff',on?3:1.3)}${jc([p[0]-r*.3,p[1]-r*.36],r*.24,'#ffffffd9')}${can?jc(p,13,'transparent'):''}</g>`;
   }
   return `<svg class="jboard" viewBox="0 0 340 340" role="img" aria-label="رقعة الجاكارو">${s}</svg>`;
 }
@@ -1239,7 +1241,7 @@ RULES.j=`<h2>قوانين الجاكارو</h2>
 <p><b>10:</b> تمشي 10، أو تحرق كرت عشوائي من اللاعب اللي بعدك.</p>
 <p><b>5:</b> تمشي 5 بحجرك، أو بأي حجر في الميدان، إلا اللي واقف على نقطة طلوعه.</p>
 <p><b>4:</b> ترجع 4 خطوات ورا. <b>Q:</b> 12. <b>الباقي:</b> برقمه.</p>
-<p><b>الأكل:</b> إذا وقفت على حجر يرجع بيته. واللي على نقطة طلوعه (الدائرة الملونة) ما ينأكل ولا ينتخطى ولا يتبدّل.</p>
+<p><b>الأكل:</b> إذا وقفت على حجر يرجع بيته. واللي على نقطة طلوعه (الدائرة البيضاء) ما ينأكل ولا ينتخطى ولا يتبدّل.</p>
 <p><b>الأمان:</b> تدخله بالعدد المضبوط، وما تنط فوق حجرك فيه.</p>
 <p><b>إذا خلصت أحجارك:</b> تحرّك أحجار فريقك. <b>الوقت:</b> 30 ثانية.</p>
 <p><b>ممنوع:</b> تقول لخويك وش عندك من ورق، أو تلمّح له بالحركة.</p>`;

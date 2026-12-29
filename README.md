@@ -5,7 +5,7 @@
 - `server/engine.js`: قوانين اللعبة، نفسها للمتصفح وللخادم.
 - `server/games.js` و `src/games.js`: لعبة الشايب ولعبة الكذاب (القوانين والشاشات).
 - `server/party.js` و `src/party.js`: الحكم والذاكرة.
-- `server/jackaroo.js` و `src/jackaroo.js`: الجاكارو (رقعة صليب السدو).
+- `server/jackaroo.js` و `src/jackaroo.js`: الجاكارو (رقعة صليب أسود وذهب).
 - `src/icons.js`: أيقونات الألعاب.
 - `server/index.js`: خادم الغرف (Cloudflare Worker + Durable Object). يرسل لكل لاعب الكروت اللي يحق له يشوفها بس.
 - عداد الزيارات: `Visits` في `server/index.js`، ويطلع تحت في صفحة الألعاب.
