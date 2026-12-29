@@ -35,7 +35,7 @@ export class Game {
     for (let q = 0; q < packs; q++) d.push(...pack(), { r: '10', s: 'h', k: [] }, { r: '10', s: 'd', k: [] }); // 10 الحمراء (صفر) مضاعفة: 4 في كل شدّة
     shuf(d);
     const p = list.map(x => ({ n: x.n, b: !!x.b, away: !!x.away, tot: x.tot || 0, cards: d.splice(0, 4).map((c, i) => (c.n = i + 1, c)), ok: false, peek: [] }));
-    for (let q = 0; q < packs; q++) d.push({ r: 'JK', s: 'R', k: [] }, { r: 'JK', s: 'B', k: [] });
+    d.push({ r: 'JK', s: 'R', k: [] }, { r: 'JK', s: 'B', k: [] }); // جوكرين بس
     shuf(d);
     const round = prev ? prev.round + 1 : 1;
     const S = this.S = {
