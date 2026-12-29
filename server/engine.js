@@ -86,7 +86,7 @@ export class Game {
 
   /* ---------- الحركات ---------- */
   swap(i) { const S = this.S, c = S.drawn, o = this.cur.cards[i]; c.k = [S.turn]; c.n = o.n; this.cur.cards[i] = c; this.toss(o); S.pick = o.id; S.ev = `${N(S.turn)} بدّل كرت رقم ${o.n}، وطلع ${label(o)}`; this.end(); }
-  drop(late) { const S = this.S, c = S.drawn; this.toss(c); S.ev = late ? `خلص وقت ${N(S.turn)}!|انرمى ${label(c)}` : `${N(S.turn)} رمى ${label(c)}`; this.end(); }
+  drop(late) { const S = this.S, c = S.drawn; this.toss(c); if (!joker(c)) S.pick = c.id; S.ev = late ? `خلص وقت ${N(S.turn)}!|انرمى ${label(c)}` : `${N(S.turn)} رمى ${label(c)}`; this.end(); }
   pickup(i) { const S = this.S, c = S.disc.pop(), o = this.cur.cards[i]; c.k = this.all(); c.n = o.n; this.cur.cards[i] = c; this.toss(o); S.pick = o.id; S.ev = `${N(S.turn)} أخذ ${label(c)} من الميدان، وطلع من يده ${label(o)}`; this.end(); }
   burn(i) {
     const S = this.S, p = this.cur, c = p.cards[i], two = S.phase === 'burn2' || !!S.b2, was = two ? S.b2 : S.fresh, k = two ? (S.nb || 1) + 1 : 1; S.pick = 0; S.b2 = null;
