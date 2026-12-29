@@ -12,6 +12,7 @@ const jXY=(id,d,me)=>{const o=id>>2,i=id&3;if(d<0){const h=jHome(o);const p=jTur
 const jc=(p,r,f,s,w=2)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="${f}"${s?` stroke="${s}" stroke-width="${w}"`:''}/>`;
 let jSeq=-1;
 const JMB=[['#ff8a8a','#7a0016'],['#9a9aa8','#0a0a10'],['#62efd0','#03503f'],['#ffbe66','#8a3600']],JRIM=['#c0152f','#c9c9d2','#0f8f74','#d9661a'],JEXITC='#fff6e0';
+const JBOX=['#a8122a','#4b4b5c','#0c735e','#b4540d'];
 const jDefs='<defs><linearGradient id="jbg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2e2a32"/><stop offset=".33" stop-color="#141117"/><stop offset=".66" stop-color="#221e26"/><stop offset="1" stop-color="#0a090c"/></linearGradient><linearGradient id="jgold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="340" y2="340"><stop stop-color="#fff0b0"/><stop offset=".25" stop-color="#d9a93a"/><stop offset=".5" stop-color="#96681a"/><stop offset=".75" stop-color="#f3d072"/><stop offset="1" stop-color="#84591a"/></linearGradient>'+JMB.map(([a,b],i)=>`<radialGradient id="jm${i}" cx=".35" cy=".3" r=".85"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`).join('')+'</defs>';
 function jBoard(pickable,sel){
   const me=V.me,line=JV.map(p=>jTurn(p,me).join(',')).join(' ');
@@ -64,7 +65,7 @@ function tableJ(){
   }else if(V.phase==='bot'||V.phase==='turn'){ev=V.ev.replace('|',' ');todo=`دور §${V.turn}§`}
   if(can.moves&&V.ctrl!==V.me)ev='خلصت أحجارك، تحرّك أحجار فريقك';
   const h=fan(me.cards,can.moves?'jcard':'',new Set([U.sel]),can.moves?can.ids:null,true);
-  const chips=[0,1,2,3].map(q=>(V.me+q)%4).map(i=>`<div class="jp c${(i-V.me+4)%4} ${V.turn===i?'on':''} ${V.p[i].away?'gone':''}" data-s="${i}" style="--p:${JRIM[i]}"><b>${esc(V.p[i].n)}</b><small>${i===V.me?'أنت':(i+V.me)%2===0?'فريقك':'خصم'} · ${V.p[i].cnt} كرت</small>${i===V.me?'':mark(i)}</div>`).join('');
+  const chips=[0,1,2,3].map(q=>(V.me+q)%4).map(i=>`<div class="jp c${(i-V.me+4)%4} ${V.turn===i?'on':''} ${V.p[i].away?'gone':''}" data-s="${i}" style="--p:${JRIM[i]};--c:${JBOX[i]}"><b>${esc(V.p[i].n)}</b><small>${i===V.me?'أنت':(i+V.me)%2===0?'فريقك':'خصم'} · ${V.p[i].cnt} كرت</small>${i===V.me?'':mark(i)}</div>`).join('');
   jGlide();
   return `<div class="jk"><div class="jwrap">${jBoard(pickable,sel)}${chips}</div>
   <div class="say2" aria-live="polite">${badge(V.turn)}<div>${ev?`<small>${rich(ev)}</small>`:''}<b>${rich(todo)}</b></div>${micBtn()}</div>${h.html}<div class="acts">${acts}</div></div>`;
