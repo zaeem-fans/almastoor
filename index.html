@@ -76,7 +76,7 @@ button.c.pick:hover{transform:translateY(-5px)}
 <div class="sadu"></div>
 <header><button id="bQuit" hidden>خروج</button><h1 id="ttl">المستور</h1><div><button id="bMus"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button><button id="bSnd"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path id="waves"/></svg></button><button id="bBoard" hidden>الجدول</button><button id="bRules">القوانين</button><button id="bInst" class="go" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M5 20h14"/></svg>ثبّت</button></div></header>
 <main id="m"></main>
-<nav id="tabs" data-v="43" aria-label="الأقسام" hidden><button data-t="games"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الألعاب</button><button data-t="log"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>النتايج</button><button data-t="join"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>ادخل غرفة</button><button data-t="me"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>حسابي</button></nav>
+<nav id="tabs" data-v="44" aria-label="الأقسام" hidden><button data-t="games"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الألعاب</button><button data-t="log"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>النتايج</button><button data-t="join"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>ادخل غرفة</button><button data-t="me"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>حسابي</button></nav>
 </div>
 
 <style>
@@ -286,7 +286,7 @@ dialog p{margin:8px 0}
 <h2 style="font-size:26px;margin-top:18px">الكروت الخاصة</h2>
 <div id="sp"></div>
 <h2 style="font-size:26px;margin-top:18px">الحرق</h2>
-<p>اللي قبلك رمى 7 وعندك 7؟ احرقه وينقص كروتك، ومكانه يبقى فاضي. وتقدر تحرق ورا بعض لين 4 كروت 7 في نفس الدور. وبعدها ينتقل الدور للي بعدك بدون ما تسحب. عادي تجرّب كرت ما شفته، بس إذا غلطت ينكشف للكل وينزاد عليك كرت ويروح دورك، واللي بعدك يقدر يحرق نفس الرقم (إلا إذا حرقت منه قبل لا تغلط)، أو ياخذ الكرت اللي في الميدان بدل ما يسحب.</p>
+<p>اللي قبلك رمى 7 وعندك 7؟ احرقه وينقص كروتك، ومكانه يبقى فاضي. وتقدر تحرق ورا بعض لين 4 كروت 7 في نفس الدور. وبعدها ينتقل الدور للي بعدك بدون ما تسحب، وإذا عنده 7 يحرق في دوره هو بعد، واللي بعده كذلك، لين أحد يسحب. عادي تجرّب كرت ما شفته، بس إذا غلطت ينكشف للكل وينزاد عليك كرت ويروح دورك، واللي بعدك يقدر يحرق نفس الرقم (إلا إذا حرقت منه قبل لا تغلط)، أو ياخذ الكرت اللي في الميدان بدل ما يسحب.</p>
 <p><b>النقاط:</b> الصفراء على كرت شفته، والبيضاء على كرت انكشف للكل.</p>
 <h2 style="font-size:26px;margin-top:18px">قيمة الكروت</h2>
 <div class="vals" id="vals"></div>
@@ -390,7 +390,7 @@ class Game {
   burn(i) {
     const S = this.S, p = this.cur, c = p.cards[i], two = S.phase === 'burn2' || !!S.b2, was = two ? S.b2 : S.fresh, k = two ? (S.nb || 1) + 1 : 1; S.pick = 0; S.b2 = null;
     if (c.r === was) { 
-      S.fresh = null; p.cards.splice(i, 1); S.disc.push(c); S.ev = `${N(S.turn)} حرق ${two ? ['الثاني', 'الثالث', 'الرابع'][k - 2] : 'كرت رقم ' + c.n}: ${label(c)}!|باقي عنده ${p.cards.length}`;
+      S.fresh = was; p.cards.splice(i, 1); // الرقم يظل مفتوح: اللي بعده يحرقه في دوره S.disc.push(c); S.ev = `${N(S.turn)} حرق ${two ? ['الثاني', 'الثالث', 'الرابع'][k - 2] : 'كرت رقم ' + c.n}: ${label(c)}!|باقي عنده ${p.cards.length}`;
       S.nb = k; if (k >= MAXBURN || !p.cards.length) return this.end();
       if (S.auto) { // البوت يكمل الحرق أحياناً بس، وإذا يعرف إن عنده نفس الرقم
         if (Math.random() > .4 || !p.cards.some(x => x.k.includes(S.turn) && x.r === was && val(x) > 0)) return this.end();
