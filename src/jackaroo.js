@@ -45,10 +45,9 @@ function tableJ(){
   const go=(x,t,cls='go')=>`<button class="${cls}" data-a="jgo" data-i="${list.indexOf(x)}">${t}</button>`;
   if(can.moves){
     ev=V.ev.replace('|',' ');todo='دورك، اختر كرت';
-    if(list.length){
-      const drop=list[0].k==='drop';
-      if(drop){todo='ما عندك حركة';acts=go(list[0],'ارمِ الكرت')}
-      else if(U.n){sel.add(U.from);first.filter(x=>x.k==='split'&&x.n===U.n).forEach(x=>pickable.add(x.b));todo=`اختر الحجر اللي يمشي ${7-U.n}`;acts='<button data-a="jback">رجوع</button>'}
+    if(can.moves[0]?.k==='drop'){todo='ما عندك حركة';acts='<button class="go" data-a="jdrop">احرق كل ورقك</button>'}
+    else if(list.length){
+      if(U.n){sel.add(U.from);first.filter(x=>x.k==='split'&&x.n===U.n).forEach(x=>pickable.add(x.b));todo=`اختر الحجر اللي يمشي ${7-U.n}`;acts='<button data-a="jback">رجوع</button>'}
       else if(U.from>=0){
         sel.add(U.from);const sw=first.filter(x=>x.k==='swap');
         if(sw.length){sw.forEach(x=>pickable.add(x.b));todo='اختر الحجر اللي تبدّل معه'}
@@ -71,6 +70,7 @@ function tableJ(){
 }
 const jSend=x=>act({a:'jk',c:x.c,k:x.k,m:x.a,b:x.b,n:x.n});
 const jActs={
+  jdrop(){jSend(V.can.moves[0])},
   jcard(i){ui('j',{sel:i})},jback(){ui('j',{sel:U.sel})},
   jn(n){U.n=n;render()},
   jgo(k){const x=jList()[k];if(x)jSend(x)},
@@ -90,7 +90,7 @@ function resultsJ(){
 RULES.j=`<h2>قوانين الجاكارو</h2>
 <p><b>اللاعبين:</b> 4، كل اثنين متقابلين فريق. إذا ناقصين تكمّل البوتات.</p>
 <p><b>الهدف:</b> فريقك يدخّل أحجاره الثمانية خانات الأمان قبل الفريق الثاني.</p>
-<p><b>دورك:</b> اختر كرت، وبعدين الحجر. إذا عندك حركة لازم تلعبها، وإذا ما عندك ترمي كرت.</p>
+<p><b>دورك:</b> اختر كرت، وبعدين الحجر. إذا عندك حركة لازم تلعبها، وإذا ما تقدر تحرك بأي كرت تحرق ورقك كله.</p>
 <p><b>A:</b> تطلّع حجر، أو تمشي 1 أو 11. <b>K:</b> تطلّع حجر.</p>
 <p><b>J:</b> تبدّل مكان حجرك مع حجر لاعب ثاني. <b>7:</b> تمشيها لحجر واحد أو تقسمها على حجرين.</p>
 <p><b>10:</b> تمشي 10، أو تحرق كرت عشوائي من اللاعب اللي بعدك.</p>

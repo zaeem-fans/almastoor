@@ -76,7 +76,7 @@ button.c.pick:hover{transform:translateY(-5px)}
 <div class="sadu"></div>
 <header><button id="bQuit" hidden>خروج</button><h1 id="ttl">المستور</h1><div><button id="bMus"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button><button id="bSnd"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path id="waves"/></svg></button><button id="bBoard" hidden>الجدول</button><button id="bRules">القوانين</button><button id="bInst" class="go" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M5 20h14"/></svg>ثبّت</button></div></header>
 <main id="m"></main>
-<nav id="tabs" data-v="49" aria-label="الأقسام" hidden><button data-t="games"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الألعاب</button><button data-t="log"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>النتايج</button><button data-t="join"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>ادخل غرفة</button><button data-t="me"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>حسابي</button></nav>
+<nav id="tabs" data-v="50" aria-label="الأقسام" hidden><button data-t="games"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الألعاب</button><button data-t="log"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>النتايج</button><button data-t="join"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>ادخل غرفة</button><button data-t="me"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>حسابي</button></nav>
 </div>
 
 <style>
@@ -833,10 +833,11 @@ class Jackaroo extends Table {
     const S = this.S, l = this.cur.cards, c = l.splice(l.findIndex(y => y.id === x.c), 1)[0], before = S.m;
     const v = (S.turn + 1) % 4, burnt = x.k === 'burn' ? S.p[v].cards.splice(rnd(S.p[v].cards.length), 1)[0] : null;
     if (burnt) S.pile.push(burnt);
+    if (x.k === 'drop') S.pile.push(...l.splice(0));
     S.m = x.after; S.pile.push(c); S.src = S.turn; S.seq++;
     S.moved = []; for (let o = 0; o < 4; o++) for (let i = 0; i < 4; i++) if (before[o][i] !== S.m[o][i]) S.moved.push({ id: o * 4 + i, from: before[o][i] });
     const ate = S.moved.filter(q => S.m[q.id >> 2][q.id & 3] < 0).map(q => N(q.id >> 2));
-    S.ev = `${late ? 'خلص الوقت! ' : ''}${N(S.turn)} ${x.k === 'drop' ? 'ما عنده حركة، رمى' : 'لعب'} ${tag(c)}${ate.length ? `|أكل حجر ${ate.join(' و')}!` : x.k === 'out' ? '|طلّع حجر' : x.k === 'swap' ? '|بدّل مكانين' : x.k === 'split' ? `|قسمها ${x.n} و ${7 - x.n}` : ''}`;
+    S.ev = `${late ? 'خلص الوقت! ' : ''}${N(S.turn)}${x.k === 'drop' ? ': ما فيه حركة، انحرق كل الورق' : ' '}${x.k === 'drop' ? '' : `لعب ${tag(c)}`}${ate.length ? `|أكل حجر ${ate.join(' و')}!` : x.k === 'out' ? '|طلّع حجر' : x.k === 'swap' ? '|بدّل مكانين' : x.k === 'split' ? `|قسمها ${x.n} و ${7 - x.n}` : ''}`;
     if (burnt) S.ev = `${late ? 'خلص الوقت! ' : ''}${N(S.turn)} لعب ${tag(c)}|حرق ${tag(burnt)} من ${N(v)}`;
     const team = S.turn % 2; if (jDone(S.m[team]) && jDone(S.m[team + 2])) return this.win(team);
     S.phase = 'pause'; this.later('advance', 1700); this.sync();
@@ -1188,10 +1189,9 @@ function tableJ(){
   const go=(x,t,cls='go')=>`<button class="${cls}" data-a="jgo" data-i="${list.indexOf(x)}">${t}</button>`;
   if(can.moves){
     ev=V.ev.replace('|',' ');todo='دورك، اختر كرت';
-    if(list.length){
-      const drop=list[0].k==='drop';
-      if(drop){todo='ما عندك حركة';acts=go(list[0],'ارمِ الكرت')}
-      else if(U.n){sel.add(U.from);first.filter(x=>x.k==='split'&&x.n===U.n).forEach(x=>pickable.add(x.b));todo=`اختر الحجر اللي يمشي ${7-U.n}`;acts='<button data-a="jback">رجوع</button>'}
+    if(can.moves[0]?.k==='drop'){todo='ما عندك حركة';acts='<button class="go" data-a="jdrop">احرق كل ورقك</button>'}
+    else if(list.length){
+      if(U.n){sel.add(U.from);first.filter(x=>x.k==='split'&&x.n===U.n).forEach(x=>pickable.add(x.b));todo=`اختر الحجر اللي يمشي ${7-U.n}`;acts='<button data-a="jback">رجوع</button>'}
       else if(U.from>=0){
         sel.add(U.from);const sw=first.filter(x=>x.k==='swap');
         if(sw.length){sw.forEach(x=>pickable.add(x.b));todo='اختر الحجر اللي تبدّل معه'}
@@ -1214,6 +1214,7 @@ function tableJ(){
 }
 const jSend=x=>act({a:'jk',c:x.c,k:x.k,m:x.a,b:x.b,n:x.n});
 const jActs={
+  jdrop(){jSend(V.can.moves[0])},
   jcard(i){ui('j',{sel:i})},jback(){ui('j',{sel:U.sel})},
   jn(n){U.n=n;render()},
   jgo(k){const x=jList()[k];if(x)jSend(x)},
@@ -1233,7 +1234,7 @@ function resultsJ(){
 RULES.j=`<h2>قوانين الجاكارو</h2>
 <p><b>اللاعبين:</b> 4، كل اثنين متقابلين فريق. إذا ناقصين تكمّل البوتات.</p>
 <p><b>الهدف:</b> فريقك يدخّل أحجاره الثمانية خانات الأمان قبل الفريق الثاني.</p>
-<p><b>دورك:</b> اختر كرت، وبعدين الحجر. إذا عندك حركة لازم تلعبها، وإذا ما عندك ترمي كرت.</p>
+<p><b>دورك:</b> اختر كرت، وبعدين الحجر. إذا عندك حركة لازم تلعبها، وإذا ما تقدر تحرك بأي كرت تحرق ورقك كله.</p>
 <p><b>A:</b> تطلّع حجر، أو تمشي 1 أو 11. <b>K:</b> تطلّع حجر.</p>
 <p><b>J:</b> تبدّل مكان حجرك مع حجر لاعب ثاني. <b>7:</b> تمشيها لحجر واحد أو تقسمها على حجرين.</p>
 <p><b>10:</b> تمشي 10، أو تحرق كرت عشوائي من اللاعب اللي بعدك.</p>
