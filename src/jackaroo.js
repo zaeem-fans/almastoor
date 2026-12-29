@@ -64,9 +64,9 @@ function tableJ(){
   }else if(V.phase==='bot'||V.phase==='turn'){ev=V.ev.replace('|',' ');todo=`دور §${V.turn}§`}
   if(can.moves&&V.ctrl!==V.me)ev='خلصت أحجارك، تحرّك أحجار فريقك';
   const h=fan(me.cards,can.moves?'jcard':'',new Set([U.sel]),can.moves?can.ids:null,true);
-  const chips=[0,1,2,3].map(q=>(V.me+q)%4).map(i=>`<div class="jp ${V.turn===i?'on':''} ${V.p[i].away?'gone':''}" data-s="${i}" style="--p:${JC[i]}"><b>${esc(V.p[i].n)}</b><small>${i===V.me?'أنت':(i+V.me)%2===0?'فريقك':'خصم'} · ${V.p[i].cnt} كرت</small>${i===V.me?'':mark(i)}</div>`).join('');
+  const chips=[0,1,2,3].map(q=>(V.me+q)%4).map(i=>`<div class="jp c${(i-V.me+4)%4} ${V.turn===i?'on':''} ${V.p[i].away?'gone':''}" data-s="${i}" style="--p:${JRIM[i]}"><b>${esc(V.p[i].n)}</b><small>${i===V.me?'أنت':(i+V.me)%2===0?'فريقك':'خصم'} · ${V.p[i].cnt} كرت</small>${i===V.me?'':mark(i)}</div>`).join('');
   jGlide();
-  return `<div class="jk"><div class="jps">${chips}</div>${jBoard(pickable,sel)}
+  return `<div class="jk"><div class="jwrap">${jBoard(pickable,sel)}${chips}</div>
   <div class="say2" aria-live="polite">${badge(V.turn)}<div>${ev?`<small>${rich(ev)}</small>`:''}<b>${rich(todo)}</b></div>${micBtn()}</div>${h.html}<div class="acts">${acts}</div></div>`;
 }
 const jSend=x=>act({a:'jk',c:x.c,k:x.k,m:x.a,b:x.b,n:x.n});
