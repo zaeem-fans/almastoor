@@ -121,8 +121,8 @@ export class Game {
   reveal() {
     const S = this.S; S.phase = 'end'; S.next = null;
     S.p.forEach(x => { x.raw = x.sum = x.cards.reduce((a, c) => a + val(c), 0); });
-    const low = Math.min(...S.p.map(x => x.raw)); S.p.forEach(x => { if (x.raw === low) x.sum = 0; }); // الفايز بالجولة ينحسب له صفر
-    const k = S.p[S.caller]; S.dbl = S.p.some(x => x.raw < k.raw); if (S.dbl) k.sum *= 2; // فيه أحد أقل من اللي أنهى الجولة
+    const low = Math.min(...S.p.map(x => x.raw)), k = S.p[S.caller]; S.p.forEach(x => { if (x.raw === low || x.raw < k.raw) x.sum = 0; }); // صفر لأقل مجموع، ولكل من هو أقل من اللي أنهى الجولة
+    S.dbl = S.p.some(x => x.raw < k.raw); if (S.dbl) k.sum *= 2; // فيه أحد أقل من اللي أنهى الجولة
     S.p.forEach(x => x.tot += x.sum);
     S.hist.push({ s: S.p.map(x => x.sum), d: S.dbl ? S.caller : -1 }); decide(S, S.p.some(x => x.tot >= GOAL) && this.all(), false, x => x.sum); this.sync();
   }
