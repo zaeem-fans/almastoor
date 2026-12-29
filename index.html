@@ -76,7 +76,7 @@ button.c.pick:hover{transform:translateY(-5px)}
 <div class="sadu"></div>
 <header><button id="bQuit" hidden>خروج</button><h1 id="ttl">المستور</h1><div><button id="bMus"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button><button id="bSnd"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path id="waves"/></svg></button><button id="bBoard" hidden>الجدول</button><button id="bRules">القوانين</button><button id="bInst" class="go" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M5 20h14"/></svg>ثبّت</button></div></header>
 <main id="m"></main>
-<nav id="tabs" data-v="45" aria-label="الأقسام" hidden><button data-t="games"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الألعاب</button><button data-t="log"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>النتايج</button><button data-t="join"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>ادخل غرفة</button><button data-t="me"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>حسابي</button></nav>
+<nav id="tabs" data-v="46" aria-label="الأقسام" hidden><button data-t="games"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الألعاب</button><button data-t="log"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>النتايج</button><button data-t="join"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>ادخل غرفة</button><button data-t="me"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>حسابي</button></nav>
 </div>
 
 <style>
@@ -139,11 +139,12 @@ button:disabled{opacity:.5;cursor:default}
 .tab .note{margin:0 0 12px}
 #vis{margin:18px 0 0;min-height:20px;text-align:center;font-size:13px;line-height:20px;color:var(--soft)}#vis b{color:var(--ink)}
 .sec{font-size:25px;margin:20px 2px 10px}
-.apps{position:relative;width:100%;max-width:min(370px,54dvh);aspect-ratio:1/1.04;margin:14px auto 0;container-type:inline-size}
+.apps{position:relative;width:100%;max-width:min(370px,54dvh);aspect-ratio:1/1.1;margin:14px auto 0;container-type:inline-size}
 .apps button{position:absolute;width:24cqw;left:calc(50% + var(--x)*38% - 12cqw);top:calc(50% + var(--y)*39% - 12.5cqw);background:none;padding:0;border-radius:18px;display:grid;gap:1.6cqw;justify-items:center;align-content:start}
-.apps .app{width:19.5cqw}.apps b{font-size:max(11px,3.6cqw);font-weight:600;white-space:nowrap}
+.apps .app{width:17.5cqw}.apps b{font-size:max(11px,3.6cqw);font-weight:600;white-space:nowrap}
 .apps button:first-child{width:32cqw;left:34cqw;top:calc(50% - 17.3cqw);gap:2.6cqw}.apps button:first-child .app{width:28cqw;box-shadow:0 0 0 1.4cqw var(--gold)}
-.apps button:nth-child(2){--x:0.0;--y:-1.0}.apps button:nth-child(3){--x:-0.707;--y:-0.707}.apps button:nth-child(4){--x:-1.0;--y:0.0}.apps button:nth-child(5){--x:-0.707;--y:0.707}.apps button:nth-child(6){--x:0.0;--y:1.0}.apps button:nth-child(7){--x:0.707;--y:0.707}.apps button:nth-child(8){--x:1.0;--y:0.0}.apps button:nth-child(9){--x:0.707;--y:-0.707}
+.apps button:nth-child(2){--x:0.000;--y:-1.000}.apps button:nth-child(3){--x:0.643;--y:-0.766}.apps button:nth-child(4){--x:0.985;--y:-0.174}.apps button:nth-child(5){--x:0.866;--y:0.500}.apps button:nth-child(6){--x:0.342;--y:0.940}.apps button:nth-child(7){--x:-0.342;--y:0.940}.apps button:nth-child(8){--x:-0.866;--y:0.500}.apps button:nth-child(9){--x:-0.985;--y:-0.174}.apps button:nth-child(10){--x:-0.643;--y:-0.766}
+.jk .pl{background:var(--p);color:#fff}.jk{display:flex;flex-direction:column;align-items:center;gap:6px}.jps{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:100%;max-width:480px}.jp{position:relative;background:var(--deep);border-radius:12px;padding:3px 2px;text-align:center;border-bottom:5px solid var(--p);outline:1px solid #fff3}.jp.on{outline:3px solid var(--gold)}.jp.gone{opacity:.55}.jp b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jp small{display:block;font-size:11px;color:var(--soft)}.jboard{width:min(100%,480px,calc(100dvh - 372px));min-width:260px;aspect-ratio:1;direction:ltr}.jk .fan2{flex:none}.jk .acts{min-height:46px;margin:0;flex-wrap:wrap;justify-content:center}
 .gp{width:100%;max-width:440px;margin:auto;text-align:center;display:grid;justify-items:center;gap:8px}.gp>.app{width:clamp(112px,20dvh,168px)}.gp h2{font-size:clamp(46px,14vw,62px);margin-top:10px}.gp p{margin:0;color:var(--soft)}.chip{background:var(--deep);border-radius:99px;padding:4px 14px;font-size:14px}
 .modes{width:100%;display:grid;gap:12px;margin-top:18px}.modes button{border-radius:22px;padding:14px 18px;display:flex;align-items:center;gap:16px;text-align:start;box-shadow:0 6px 14px #0004}.modes svg{width:56px;height:56px;flex:none}.modes b{display:block;font:400 28px/1.1 Lalezar,Tahoma,sans-serif}.modes small{font-size:14px;font-weight:400;opacity:.8}
 .sub .ico .app{width:clamp(76px,12dvh,104px);margin:auto}.sub h2{font-size:clamp(34px,10.5vw,48px)}
@@ -530,7 +531,8 @@ const KINDS = {
   c: { name: 'الحكم', goal: 999, min: 2 },
   n: { name: 'السبعات', goal: 15, min: 3 },
   d: { name: 'الذاكرة', goal: 999, min: 2 },
-  q: { name: 'طق', goal: 999, min: 2 }
+  q: { name: 'طق', goal: 999, min: 2 },
+  j: { name: 'جاكارو', goal: 1, min: 2, max: 4 }
 };
 const order = c => RK.indexOf(c.r) * 4 + 'shcd'.indexOf(c.s);
 
@@ -900,6 +902,118 @@ class HighLow extends Turns {
     return { ...v, under: S.pile.slice(-6).map(pub), pot: S.pot, can: this.mine(seat) ? { guess: true, keep: S.pot > 0 } : {} };
   }
 }
+// الجاكارو بالقوانين الأساسية: 4 لاعبين فريقين (0 و2 ضد 1 و3). نفس واجهة Table في games.js
+
+// مكان كل حجر d من منظور صاحبه: -1 البيت، 0..72 المسار (0 و72 هي بيسه)، 73..76 الأمان
+const JTIME = 30;
+const jAbs = (o, d) => (o * 18 + d) % 72;
+const jOn = d => d >= 0 && d <= 72;
+const jSafe = d => d === 0 || d === 72; // على بيسه: ما ينتخطى ولا ينأكل ولا يتبدّل
+const jAt = (m, a, skip) => { for (let o = 0; o < 4; o++) for (let i = 0; i < 4; i++) { const d = m[o][i]; if (o * 4 + i !== skip && jOn(d) && jAbs(o, d) === a) return { o, i, d }; } return null; };
+const jDone = l => l.every(d => d > 72);
+const jCtrl = (m, seat) => jDone(m[seat]) ? (seat + 2) % 4 : seat;
+const jCopy = m => m.map(l => [...l]);
+
+// يمشي الحجر n خطوة (سالب = ورا). يرجّع اللوحة الجديدة، أو null إذا الحركة ممنوعة
+function jWalk(m, o, i, n) {
+  const d = m[o][i], id = o * 4 + i, back = n < 0; if (d < 0 || (back && d > 72) || (!back && d + n > 76)) return null;
+  let kill = null, nd = d;
+  for (let t = 1; t <= Math.abs(n); t++) {
+    nd = back ? (nd - 1 + 72) % 72 : d + t;
+    if (nd > 72) { if (m[o].some((x, k) => k !== i && x === nd)) return null; continue; }
+    const hit = jAt(m, jAbs(o, nd), id); if (!hit) continue;
+    if (jSafe(hit.d)) return null;
+    if (t === Math.abs(n)) kill = hit;
+  }
+  const out = jCopy(m); out[o][i] = nd; if (kill) out[kill.o][kill.i] = -1; return out;
+}
+function jOut(m, o) {
+  const i = m[o].indexOf(-1); if (i < 0) return null;
+  const hit = jAt(m, jAbs(o, 0)); if (hit && jSafe(hit.d)) return null;
+  const out = jCopy(m); out[o][i] = 0; if (hit) out[hit.o][hit.i] = -1; return { out, i };
+}
+function jSwap(m, a, b) {
+  const [ao, ai, bo, bi] = [a >> 2, a & 3, b >> 2, b & 3], x = jAbs(ao, m[ao][ai]), y = jAbs(bo, m[bo][bi]), out = jCopy(m);
+  out[ao][ai] = (y - ao * 18 + 72) % 72; out[bo][bi] = (x - bo * 18 + 72) % 72; return out;
+}
+// كل الحركات المسموحة لكرت واحد
+function jMoves(m, seat, card) {
+  const o = jCtrl(m, seat), r = card.r, list = [], add = (k, a, after, more) => list.push({ c: card.id, k, a, after, ...more });
+  if (r === 'A' || r === 'K') { const x = jOut(m, o); if (x) add('out', o * 4 + x.i, x.out); }
+  if (r === 'K') return list;
+  if (r === 'J') {
+    for (let i = 0; i < 4; i++) { const d = m[o][i]; if (!jOn(d) || jSafe(d)) continue;
+      for (let p = 0; p < 4; p++) if (p !== o) for (let j = 0; j < 4; j++) { const e = m[p][j]; if (jOn(e) && !jSafe(e)) add('swap', o * 4 + i, jSwap(m, o * 4 + i, p * 4 + j), { b: p * 4 + j }); } }
+    return list;
+  }
+  if (r === '7') {
+    for (let i = 0; i < 4; i++) for (let n = 1; n <= 7; n++) {
+      const one = jWalk(m, o, i, n); if (!one) continue;
+      if (n === 7) { add('go', o * 4 + i, one, { n }); continue; }
+      const o2 = jCtrl(one, seat);
+      for (let j = 0; j < 4; j++) { if (o2 === o && j === i) continue; const two = jWalk(one, o2, j, 7 - n); if (two) add('split', o * 4 + i, two, { n, b: o2 * 4 + j }); }
+    }
+    return list;
+  }
+  const steps = r === 'A' ? [1, 11] : r === '4' ? [-4] : [r === 'Q' ? 12 : +r];
+  for (const n of steps) for (let i = 0; i < 4; i++) { const x = jWalk(m, o, i, n); if (x) add('go', o * 4 + i, x, { n }); }
+  return list;
+}
+const jScore = (m, seat) => m.reduce((s, l, o) => s + (o % 2 === seat % 2 ? 1 : -.8) * l.reduce((a, d) => a + (d < 0 ? -25 : d > 72 ? 100 + d - 72 : d + (jSafe(d) ? 8 : 0)), 0), 0);
+
+class Jackaroo extends Table {
+  deal(list, prev) {
+    const names = ['سالم', 'حمدان', 'راشد', 'مبارك'].filter(n => !list.some(x => x.n === n));
+    list = list.slice(0, 4); while (list.length < 4) list.push({ n: names.shift(), b: true });
+    this.start(list, prev, [], { m: [0, 1, 2, 3].map(() => [-1, -1, -1, -1]), deck: [], moved: [], seq: 0 });
+    const S = this.S; S.turn = rnd(4); this.hand(); S.ev = `${N(S.turn)} يبدأ|فريقك اللي قبالك`; this.begin(true);
+  }
+  hand() {
+    const S = this.S; if (S.deck.length < 16) { S.deck = shuf(pack().map(c => ({ ...c, id: ++S.ids }))); S.pile = []; }
+    S.p.forEach(x => { x.cards = S.deck.splice(-4, 4); });
+  }
+  moves() {
+    const S = this.S, all = this.cur.cards.flatMap(c => jMoves(S.m, S.turn, c));
+    return all.length ? all : this.cur.cards.map(c => ({ c: c.id, k: 'drop', after: S.m }));
+  }
+  begin() {
+    const S = this.S; S.auto = this.isBot(S.turn); S.left = JTIME; S.phase = S.auto ? 'bot' : 'turn'; this.sync(); if (S.auto) this.later('bot', 1500 + rnd(900));
+  }
+  play(x, late) {
+    const S = this.S, l = this.cur.cards, c = l.splice(l.findIndex(y => y.id === x.c), 1)[0], before = S.m;
+    S.m = x.after; S.pile.push(c); S.src = S.turn; S.seq++;
+    S.moved = []; for (let o = 0; o < 4; o++) for (let i = 0; i < 4; i++) if (before[o][i] !== S.m[o][i]) S.moved.push({ id: o * 4 + i, from: before[o][i] });
+    const ate = S.moved.filter(q => S.m[q.id >> 2][q.id & 3] < 0).map(q => N(q.id >> 2));
+    S.ev = `${late ? 'خلص الوقت! ' : ''}${N(S.turn)} ${x.k === 'drop' ? 'ما عنده حركة، رمى' : 'لعب'} ${tag(c)}${ate.length ? `|أكل حجر ${ate.join(' و')}!` : x.k === 'out' ? '|طلّع حجر' : x.k === 'swap' ? '|بدّل مكانين' : x.k === 'split' ? `|قسمها ${x.n} و ${7 - x.n}` : ''}`;
+    const team = S.turn % 2; if (jDone(S.m[team]) && jDone(S.m[team + 2])) return this.win(team);
+    S.phase = 'pause'; this.later('advance', 1700); this.sync();
+  }
+  advance() {
+    const S = this.S; S.turn = (S.turn + 1) % 4;
+    if (S.p.every(x => !x.cards.length)) this.hand();
+    this.begin();
+  }
+  win(team) {
+    const S = this.S; S.phase = 'end'; S.next = null; S.p.forEach((x, i) => { x.sum = x.raw = i % 2 === team ? 1 : 0; x.tot += x.sum; });
+    S.hist.push({ s: S.p.map(x => x.sum), d: -1 }); S.over = true; S.winner = team; this.sync();
+  }
+  mine(seat) { const S = this.S; return S?.phase === 'turn' && seat === S.turn && !S.auto; }
+  tick() { const S = this.S; if (!S || !['turn', 'bot'].includes(S.phase)) return; S.left = Math.max(0, S.left - 1); if (!S.left && this.mine(S.turn)) this.choose(true); }
+  act(seat, q) {
+    if (!q || q.a !== 'jk' || !this.mine(seat)) return;
+    const x = this.moves().find(y => y.c === q.c && y.k === q.k && (y.k === 'drop' || y.a === q.m && (y.b ?? null) === (q.b ?? null) && (y.n ?? null) === (q.n ?? null)));
+    if (x) this.play(x);
+  }
+  choose(late) {
+    const S = this.S, rate = x => jScore(x.after, S.turn) + rnd(18) - (x.k === 'drop' && 'AKJ'.includes(this.cur.cards.find(c => c.id === x.c).r) ? 30 : 0);
+    this.play(this.moves().map(x => [rate(x), x]).sort((a, b) => b[0] - a[0])[0][1], late);
+  }
+  bot() { this.choose(false); }
+  view(seat) {
+    const S = this.S, moves = this.mine(seat) ? this.moves().map(({ after, ...x }) => x) : null;
+    return { ...this.common(seat), m: S.m, moved: S.moved, seq: S.seq, ctrl: jCtrl(S.m, seat), winner: S.winner, under: S.pile.slice(-1).map(c => ({ id: c.id, r: c.r, s: c.s })), can: moves ? { moves, ids: [...new Set(moves.map(x => x.c))] } : {} };
+  }
+}
 const $=i=>document.getElementById(i), M=$('m');
 const esc=t=>String(t).replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';');
 const SU={h:'♥\uFE0E',d:'♦\uFE0E',s:'♠\uFE0E',c:'♣\uFE0E'};
@@ -917,7 +1031,7 @@ const BOTS=['سالم','حمدان','راشد','مبارك','خليفة','سيف
 let seats=store.get('mst-seats')||[{n:'أنت',b:false},...BOTS.slice(0,3).map(n=>({n,b:true}))];
 seats.forEach((s,i)=>s.b=i>0);
 let kind=KINDS[store.get('mst-kind')]?store.get('mst-kind'):'m';
-const PLAY={m:Game,s:Shayeb,k:Kathab,h:HighLow,t:Thirty,c:Hokm,n:Sevens,d:Memory,q:Slap}, KEYS={m:'mst-g6',s:'mst-s1',k:'mst-k1',h:'mst-hl1',t:'mst-t1',c:'mst-c1',n:'mst-n1',d:'mst-d1',q:'mst-q1'};
+const PLAY={m:Game,s:Shayeb,k:Kathab,h:HighLow,t:Thirty,c:Hokm,n:Sevens,d:Memory,q:Slap,j:Jackaroo}, KEYS={m:'mst-g6',s:'mst-s1',k:'mst-k1',h:'mst-hl1',t:'mst-t1',c:'mst-c1',n:'mst-n1',d:'mst-d1',q:'mst-q1',j:'mst-j1'};
 let V=null, G=null, L=null, R=null, U={m:'',sel:-1,from:-1}, note='';
 // V: اللي أشوفه من اللعبة، G: لعبة محلية ضد البوتات، L: غرفة الانتظار، R: اتصال الغرفة
 const ONLINE=/(^|\.)pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
@@ -1156,6 +1270,7 @@ const card=(x,y,r,c='#fffdf8',w=38,h=54)=>`<rect x="${x}" y="${y}" width="${w}" 
 const HEART='M0 9C-16-2-9-13 0-6 9-13 16-2 0 9z',SPADE='M0-13C6-4 14 0 11 7 8 12 2 10 1 6L4 13H-4L-1 6C-2 10-8 12-11 7-14 0-6-4 0-13z';
 const sh=(d,x,y,k,f)=>`<path d="${d}" transform="translate(${x} ${y}) scale(${k})" fill="${f}"/>`,big=(t,x,y,s,f)=>`<text x="${x}" y="${y}" font-family="Lalezar,Tahoma,sans-serif" font-size="${s}" text-anchor="middle" fill="${f}" direction="ltr">${t}</text>`;
 const ART={
+j:['#e8d5ae','#cfae72','<path d="M38 12h24v26h26v24H62v26H38V62H12V38h26z" fill="none" stroke="#7a1f2b" stroke-width="7" stroke-linejoin="round"/><circle cx="50" cy="24" r="7" fill="#7a1f2b"/><circle cx="76" cy="50" r="7" fill="#1f1a17"/><circle cx="50" cy="76" r="7" fill="#0f7a6c"/><circle cx="24" cy="50" r="7" fill="#c2571a"/><circle cx="50" cy="50" r="9" fill="#1f1a17"/>'],
 m:['#d3122f','#7d0a22',card(29,17,-10,'#17131a',42,62)+'<g transform="rotate(-10 50 48)"><rect x="33" y="21" width="34" height="54" rx="4" fill="none" stroke="#fffdf8" stroke-width="2.5"/></g><path d="M12 50Q50 14 88 50 50 86 12 50z" fill="#fffdf8"/><circle cx="50" cy="50" r="16" fill="#ffc02e"/><circle cx="50" cy="50" r="8" fill="#17131a"/><circle cx="55" cy="45" r="3" fill="#fff"/>'],
 s:['#3f8ae0','#1d4fa3','<path d="M26 37l-4-21 15 10 13-15 13 15 15-10-4 21z" fill="#ffc02e"/><path d="M26 37h48v7H26z" fill="#e59a10"/><path d="M28 44h44v16a22 22 0 01-44 0z" fill="#f3cfae"/><path d="M24 56q8 6 14 2 6-5 12 0 6-5 12 0 6 4 14-2 2 36-26 38-28-2-26-38z" fill="#fffdf8"/><circle cx="41" cy="51" r="3.4" fill="#17131a"/><circle cx="59" cy="51" r="3.4" fill="#17131a"/><path d="M43 68q7 5 14 0" fill="none" stroke="#c0392b" stroke-width="3.4" stroke-linecap="round"/>'],
 k:['#ff9a4d','#d9541e','<circle cx="42" cy="52" r="30" fill="#f7d9b8"/><path d="M12 48a30 30 0 0160-3q-14-12-27-9-17 3-33 12z" fill="#17131a"/><path d="M50 52h38a6 6 0 010 12H52z" fill="#eeb98d"/><circle cx="33" cy="50" r="4" fill="#17131a"/><circle cx="51" cy="48" r="4" fill="#17131a"/><path d="M30 68q9 9 20 3" fill="none" stroke="#d3122f" stroke-width="4" stroke-linecap="round"/><path d="M27 42l10-3M46 39l9 2" stroke="#17131a" stroke-width="3" stroke-linecap="round"/>'],
@@ -1166,7 +1281,7 @@ n:['#9b5de5','#5a2ca0',card(6,27,-15,'#fffdf8',36,52)+card(58,27,15,'#fffdf8',36
 d:['#4fd8d0','#0f8f8a',card(12,14,0,'#17131a',33,34)+card(55,14,0,'#fffdf8',33,34)+card(12,54,0,'#fffdf8',33,34)+card(55,54,0,'#17131a',33,34)+sh(HEART,71.5,33,1.15,'#d3122f')+sh(HEART,28.5,73,1.15,'#d3122f')+big('?',28.5,41,26,'#4fd8d0')+big('?',71.5,81,26,'#4fd8d0')],
 q:['#ff6b81','#c2185b','<g stroke="#ffe08a" stroke-width="6" stroke-linecap="round"><path d="M50 8v12M20 18l8 10M80 18l-8 10M8 44l12 4M92 44l-12 4"/></g><g fill="#fffdf8"><rect x="29" y="38" width="11" height="34" rx="5.5"/><rect x="41" y="29" width="11" height="40" rx="5.5"/><rect x="53" y="32" width="11" height="38" rx="5.5"/><rect x="65" y="41" width="10" height="30" rx="5"/><path d="M29 60h46v12q0 20-21 20-14 0-20-10L18 64q-3-7 3-8 4-1 7 4z"/></g>']};
 const icon2=k=>`<span class="app" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="g${k}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${ART[k][0]}"/><stop offset="1" stop-color="${ART[k][1]}"/></linearGradient></defs><rect width="100" height="100" fill="url(#g${k})"/>${ART[k][2]}</svg></span>`;
-const TAG={h:'خمّن الكرت الجاي، واحفظ نقاطك قبل لا تغلط',m:'احفظ كروتك، وخل مجموعك أقل واحد',s:'تخلّص من الأزواج، ولا يبقى عندك الشايب',k:'ارمِ مقلوب وقل رقمها، واكشف الكذاب',t:'3 كروت، واجمع 31 من نفس الشكل',c:'السبيت حكم ثابت، وخذ أكثر أكلات',n:'ابنِ من السبعة طالع ونازل، وخلّص أول واحد',d:'افتح كرتين متشابهين، واحفظ أماكنهم',q:'كرتين نفس الرقم؟ طق قبل غيرك'};
+const TAG={j:'طلّع أحجارك ودخّلها الأمان، أنت وربعك ضد الفريق الثاني',h:'خمّن الكرت الجاي، واحفظ نقاطك قبل لا تغلط',m:'احفظ كروتك، وخل مجموعك أقل واحد',s:'تخلّص من الأزواج، ولا يبقى عندك الشايب',k:'ارمِ مقلوب وقل رقمها، واكشف الكذاب',t:'3 كروت، واجمع 31 من نفس الشكل',c:'السبيت حكم ثابت، وخذ أكثر أكلات',n:'ابنِ من السبعة طالع ونازل، وخلّص أول واحد',d:'افتح كرتين متشابهين، واحفظ أماكنهم',q:'كرتين نفس الرقم؟ طق قبل غيرك'};
 const TB={log:'<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8 20h8M10 17h4"/>',games:'<path d="M4 7l9-3 5 13-9 3zM15 5l5 1-1 11" />',join:'<path d="M9 4L7 20M17 4l-2 16M4 9h16M3 15h16"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-9 16-9 16 0"/>'};
 /* ---------- شاشات الحكم والسبعات والذاكرة وطق ---------- */
 const floorRow=(l,f)=>`<div class="floor n${l.length>8?2:l.length>3?1:0}">${l.map(f).join('')}</div>`;
@@ -1201,7 +1316,7 @@ function tableH(){
     hand:{h:150,html:`${btns}<div class="sum31">نقاطك <b class="k">${me.pts}</b> معلّق <b class="k">${V.turn===V.me?V.pot:0}</b></div>`}});
 }
 // الألعاب اللي يفوز فيها الأعلى
-const HI=k=>'cdqh'.includes(k);
+const HI=k=>'cdqhj'.includes(k);
 function resultsH(){
   const n=7,o=[...V.p].sort((a,b)=>b.sum-a.sum),mt=Math.max(...V.p.map(x=>x.tot)),best=V.p.filter(x=>x.tot===mt),nm=l=>l.map(x=>esc(x.n)).join(' و'),good=o.filter(x=>x.sum===o[0].sum);
   const w=l=>l.length>1?`تعادل: ${nm(l)}`:nm(l),what={c:'أكلة',d:'زوج',q:'كرت',h:'نقطة'}[V.kind];
@@ -1242,6 +1357,102 @@ q:`<h2>قوانين طق</h2>
 <p><b>طق!</b> أول ما يتشابه رقم آخر كرتين، اضغط الزر. الأسرع ياخذ الكومة كلها.</p>
 <p><b>لا تستعجل:</b> إذا طقيت وهم مو متشابهين يروح عليك كرتين، وتنتظر الكرت اللي بعده.</p>
 <p><b>القيم:</b> 7 جولات، والأعلى يفوز، وإذا تعادلوا على الأول تنلعب جولة حاسمة. <b>العدد:</b> من 2 إلى 10.</p>`});
+/* ---------- شاشة الجاكارو: رقعة صليب السدو ---------- */
+const JC=['#7a1f2b','#1f1a17','#0f7a6c','#c2571a'],JNAME=['أحمر','أسود','أخضر','برتقالي'];
+const JV=[[170,22],[220,22],[220,120],[318,120],[318,220],[220,220],[220,318],[120,318],[120,220],[22,220],[22,120],[120,120],[120,22],[170,22]];
+const JP=(()=>{const L=[0];for(let i=1;i<JV.length;i++)L.push(L[i-1]+Math.hypot(JV[i][0]-JV[i-1][0],JV[i][1]-JV[i-1][1]));const T=L[L.length-1];
+  return Array.from({length:72},(_,k)=>{const d=k*T/72;let i=1;while(i<L.length-1&&L[i]<d)i++;const t=(d-L[i-1])/(L[i]-L[i-1]);return[JV[i-1][0]+(JV[i][0]-JV[i-1][0])*t,JV[i-1][1]+(JV[i][1]-JV[i-1][1])*t]})})();
+const jHome=o=>{const b=JP[o*18],a=Math.atan2(b[1]-170,b[0]-170)+Math.PI/4;return[170+105*Math.cos(a),170+105*Math.sin(a)]};
+const JSPOT=[[-9,-9],[9,-9],[-9,9],[9,9]];
+const jSafeXY=(o,k)=>{const b=JP[o*18],t=k*.14;return[b[0]+(170-b[0])*t,b[1]+(170-b[1])*t]};
+// اللوحة تلف عشان بيسك تحت دايماً
+const jTurn=([x,y],me)=>{const q=(2-me+4)%4;for(let i=0;i<q;i++)[x,y]=[340-y,x];return[x,y]};
+const jXY=(id,d,me)=>{const o=id>>2,i=id&3;if(d<0){const h=jHome(o);const p=jTurn(h,me);return[p[0]+JSPOT[i][0],p[1]+JSPOT[i][1]]}return jTurn(d>72?jSafeXY(o,d-72):JP[(o*18+d)%72],me)};
+const jc=(p,r,f,s,w=2)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="${f}"${s?` stroke="${s}" stroke-width="${w}"`:''}/>`;
+let jSeq=-1;
+function jBoard(pickable,sel){
+  const me=V.me,line=JV.map(p=>jTurn(p,me).join(',')).join(' ');
+  let s='<rect width="340" height="340" rx="16" fill="#e8d5ae"/>';
+  for(const[x,y]of[[8,8],[290,8],[8,290],[290,290]])for(let i=0;i<3;i++)s+=`<path d="M${x+i*14} ${y+14}l7-12 7 12z" fill="#7a1f2b"/><path d="M${x+i*14} ${y+28}l7 12 7-12z" fill="#1f1a17"/>`;
+  s+=`<polyline points="${line}" fill="none" stroke="#7a1f2b" stroke-width="18" stroke-linejoin="round"/>`;
+  JP.forEach(p=>s+=jc(jTurn(p,me),4.8,'#f6ead0'));
+  const top=V.under[0];
+  s+=jc([170,170],26,'#1f1a17')+(top?`<rect x="155" y="149" width="30" height="42" rx="4" fill="#fffdf8"/><text x="170" y="170" text-anchor="middle" font-size="17" font-weight="700" fill="${red(top)?'#c62828':'#17131a'}">${top.r}</text><text x="170" y="186" text-anchor="middle" font-size="15" fill="${red(top)?'#c62828':'#17131a'}">${SU[top.s]}</text>`:'<path d="M170 160l8 10-8 10-8-10z" fill="#e8d5ae"/>');
+  for(let o=0;o<4;o++){
+    s+=jc(jTurn(JP[o*18],me),7.5,JC[o],'#fff');
+    for(let k=1;k<=4;k++)s+=jc(jTurn(jSafeXY(o,k),me),6.2,'#f6ead0',JC[o]);
+    s+=jc(jTurn(jHome(o),me),23,'#f6ead0',JC[o],V.turn===o?5:2);
+  }
+  for(let o=0;o<4;o++)for(let i=0;i<4;i++){
+    const id=o*4+i,p=jXY(id,V.m[o][i],me),can=pickable.has(id),on=sel.has(id);
+    s+=`<g data-m="${id}" ${can?`data-a="jm" data-i="${id}" role="button" tabindex="0" aria-label="حجر ${JNAME[o]} ${i+1}" style="cursor:pointer"`:''}>${can?jc(p,11,'transparent','#ffb300',2.6):''}${jc(p,on?9:7,JC[o],'#fff',on?3:1.8)}${can?jc(p,13,'transparent'):''}</g>`;
+  }
+  return `<svg class="jboard" viewBox="0 0 340 340" role="img" aria-label="رقعة الجاكارو">${s}</svg>`;
+}
+function jGlide(){ // الأحجار اللي تحركت تنزلق من مكانها القديم
+  if(V.seq===jSeq)return;const fresh=jSeq>=0&&V.seq===jSeq+1;jSeq=V.seq;
+  if(!fresh||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const moved=V.moved,m=V.m,me=V.me;
+  setTimeout(()=>moved.forEach(q=>{const g=document.querySelector(`.jboard g[data-m="${q.id}"]`);if(!g?.animate)return;
+    const a=jXY(q.id,q.from,me),b=jXY(q.id,m[q.id>>2][q.id&3],me);g.animate([{transform:`translate(${a[0]-b[0]}px,${a[1]-b[1]}px)`},{transform:'none'}],{duration:900,easing:'ease-in-out'})}),0);
+}
+// الحركات المطابقة للي اختاره اللاعب لين الحين
+const jList=()=>(V.can.moves||[]).filter(x=>x.c===U.sel);
+function tableJ(){
+  const can=V.can,me=V.p[V.me],list=jList(),first=list.filter(x=>U.from<0||x.a===U.from),pickable=new Set(),sel=new Set();
+  let acts='',[ev,todo]=V.ev.split('|');if(!todo){todo=ev;ev=''}
+  const go=(x,t,cls='go')=>`<button class="${cls}" data-a="jgo" data-i="${list.indexOf(x)}">${t}</button>`;
+  if(can.moves){
+    ev=V.ev.replace('|',' ');todo='دورك، اختر كرت';
+    if(list.length){
+      const drop=list[0].k==='drop';
+      if(drop){todo='ما عندك حركة';acts=go(list[0],'ارمِ الكرت')}
+      else if(U.n){sel.add(U.from);first.filter(x=>x.k==='split'&&x.n===U.n).forEach(x=>pickable.add(x.b));todo=`اختر الحجر اللي يمشي ${7-U.n}`;acts='<button data-a="jback">رجوع</button>'}
+      else if(U.from>=0){
+        sel.add(U.from);const sw=first.filter(x=>x.k==='swap');
+        if(sw.length){sw.forEach(x=>pickable.add(x.b));todo='اختر الحجر اللي تبدّل معه'}
+        else{todo=list[0].c&&first.some(x=>x.k==='split')?'كم خطوة لهذا الحجر؟':'وش تسوي؟';
+          const seen=new Set();acts=first.map(x=>{const key=x.k==='out'?'out':x.n;if(seen.has(key))return '';seen.add(key);
+            return x.k==='split'?`<button data-a="jn" data-i="${x.n}">${x.n}</button>`:go(x,x.k==='out'?'طلّعه':x.n<0?'4 ورا':`امشِ ${x.n}`)}).join('')}
+        acts+='<button data-a="jback">رجوع</button>';
+      }else{list.forEach(x=>pickable.add(x.a));todo='اضغط الحجر المضوّي'}
+    }
+  }else if(V.phase==='bot'||V.phase==='turn'){ev=V.ev.replace('|',' ');todo=`دور §${V.turn}§`}
+  if(can.moves&&V.ctrl!==V.me)ev='خلصت أحجارك، تحرّك أحجار فريقك';
+  const h=fan(me.cards,can.moves?'jcard':'',new Set([U.sel]),can.moves?can.ids:null,true);
+  const chips=[0,1,2,3].map(q=>(V.me+q)%4).map(i=>`<div class="jp ${V.turn===i?'on':''} ${V.p[i].away?'gone':''}" data-s="${i}" style="--p:${JC[i]}"><b>${esc(V.p[i].n)}</b><small>${i===V.me?'أنت':(i+V.me)%2===0?'فريقك':'خصم'} · ${V.p[i].cnt} كرت</small>${i===V.me?'':mark(i)}</div>`).join('');
+  jGlide();
+  return `<div class="jk"><div class="jps">${chips}</div>${jBoard(pickable,sel)}
+  <div class="say2" aria-live="polite">${badge(V.turn)}<div>${ev?`<small>${rich(ev)}</small>`:''}<b>${rich(todo)}</b></div>${micBtn()}</div>${h.html}<div class="acts">${acts}</div></div>`;
+}
+const jSend=x=>act({a:'jk',c:x.c,k:x.k,m:x.a,b:x.b,n:x.n});
+const jActs={
+  jcard(i){ui('j',{sel:i})},jback(){ui('j',{sel:U.sel})},
+  jn(n){U.n=n;render()},
+  jgo(k){const x=jList()[k];if(x)jSend(x)},
+  jm(id){
+    const list=jList();
+    if(U.n){const x=list.find(x=>x.k==='split'&&x.a===U.from&&x.n===U.n&&x.b===id);if(x)jSend(x);return}
+    if(U.from>=0){const x=list.find(x=>x.k==='swap'&&x.a===U.from&&x.b===id);if(x)jSend(x);return}
+    const mine=list.filter(x=>x.a===id);if(!mine.length)return;
+    if(mine.length===1&&mine[0].k!=='swap'&&mine[0].k!=='split')return jSend(mine[0]);
+    U.from=id;render();
+  }
+};
+function resultsJ(){
+  const t=V.winner,l=[t,t+2].map(i=>pill(i)).join(' و ');
+  return [V.me%2===t?'فريقك فاز! 🏆':`فاز فريق ${esc(V.p[t].n)} و ${esc(V.p[t+2].n)}`,`دخّلوا الأحجار الثمانية: ${l}`,''];
+}
+RULES.j=`<h2>قوانين الجاكارو</h2>
+<p><b>اللاعبين:</b> 4، كل اثنين متقابلين فريق. إذا ناقصين تكمّل البوتات.</p>
+<p><b>الهدف:</b> فريقك يدخّل أحجاره الثمانية خانات الأمان قبل الفريق الثاني.</p>
+<p><b>دورك:</b> اختر كرت، وبعدين الحجر. إذا عندك حركة لازم تلعبها، وإذا ما عندك ترمي كرت.</p>
+<p><b>A:</b> تطلّع حجر، أو تمشي 1 أو 11. <b>K:</b> تطلّع حجر.</p>
+<p><b>J:</b> تبدّل مكان حجرك مع حجر لاعب ثاني. <b>7:</b> تمشيها لحجر واحد أو تقسمها على حجرين.</p>
+<p><b>4:</b> ترجع 4 خطوات ورا. <b>Q:</b> 12. <b>الباقي:</b> برقمه.</p>
+<p><b>الأكل:</b> إذا وقفت على حجر يرجع بيته. واللي على بيسه ما ينأكل ولا ينتخطى ولا يتبدّل.</p>
+<p><b>الأمان:</b> تدخله بالعدد المضبوط، وما تنط فوق حجرك فيه.</p>
+<p><b>إذا خلصت أحجارك:</b> تحرّك أحجار فريقك. <b>الوقت:</b> 30 ثانية.</p>`;
 /* ---------- الصوت ---------- */
 let mute=store.get('mst-mute')===true,AC=null;
 /* ---------- الموسيقى: لحن أصلي هادي بإيقاع سوينغ بطيء (جلسة ورق)، يتولد في الجوال بدون ملفات ---------- */
@@ -1403,7 +1614,7 @@ setInterval(()=>{ // عداد الثواني. ضد البوتات يوقف إذ�
 const live_=()=>['turn','drawn','second','burn2','bot','claim'].includes(V.phase)||(!!R&&V.phase==='peek');
 
 /* ---------- الرسم ---------- */
-const pill=i=>`<span class="pl" style="--p:${COL[i]}">${esc(V.p[i].n)}</span>`;
+const pill=i=>`<span class="pl" style="--p:${(V.kind==='j'?JC:COL)[i]}">${esc(V.p[i].n)}</span>`;
 const rich=t=>esc(t).replace(/§(\d)§/g,(_,i)=>V.p[i]?pill(+i):'');
 let scr='',was='';const TABS=['games','log','join','me'];
 /* التحديث: كل ما ترجع للعبة يتأكد من النسخة، ويحدّث بروحه إذا ما كنت وسط جولة */
@@ -1438,7 +1649,7 @@ function render(){
   $('bQuit').hidden=s==='home';$('ttl').hidden=s==='home';$('bBoard').hidden=s!=='game';
   if(!R)$('net').hidden=true;
   const f=document.activeElement?.id,tk=[...document.querySelectorAll('.talking')].map(e=>e.dataset.s);
-  M.innerHTML=s==='home'?home():s==='lobby'?(W?waiting():lobby()):s==='end'?results():V.kind==='s'?tableS():({k:tableK,h:tableH,t:tableT,c:tableC,n:tableN,d:tableD,q:tableQ}[V.kind]||table)();
+  M.innerHTML=s==='home'?home():s==='lobby'?(W?waiting():lobby()):s==='end'?results():V.kind==='s'?tableS():({k:tableK,h:tableH,t:tableT,c:tableC,n:tableN,d:tableD,q:tableQ,j:tableJ}[V.kind]||table)();
   if(R){marks();tk.forEach(i=>document.querySelector(`#m [data-s="${i}"]`)?.classList.add('talking'))}
   if(f&&s==='home')$(f)?.focus();
   if(s!==scr){scr=s;M.scrollTop=0}
@@ -1454,7 +1665,7 @@ const IC={ // أيقونتين الشاشة الأولى
   bot:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8v14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="8" r="6" fill="#ffc02e"/><rect x="18" y="22" width="64" height="52" rx="16" fill="currentColor"/><rect x="6" y="38" width="9" height="20" rx="4" fill="currentColor"/><rect x="85" y="38" width="9" height="20" rx="4" fill="currentColor"/><circle cx="37" cy="45" r="7.5" fill="#d3122f"/><circle cx="63" cy="45" r="7.5" fill="#d3122f"/><path d="M37 61h26" stroke="#17131a" stroke-width="5" stroke-linecap="round"/><path d="M26 100c0-26 48-26 48 0z" fill="currentColor"/></svg>'};
 let page='games'; // games / home / on / bots
 function home(){
-  const n=seats.length-1,err=note?`<p class="note" role="alert">${esc(note)}</p>`:'',name=`<label for="n0">اسمك</label><input id="n0" maxlength="14" value="${esc(seats[0].n)}" autocomplete="off">`;
+  const n=kind==='j'?3:seats.length-1,err=note?`<p class="note" role="alert">${esc(note)}</p>`:'',name=`<label for="n0">اسمك</label><input id="n0" maxlength="14" value="${esc(seats[0].n)}" autocomplete="off">`;
   if(busy&&['games','log','home','join','me'].includes(page))return '<div class="home wait"><h2>لحظة</h2><p>ندخلك الغرفة...</p></div>';
   if(page==='games')return `<div class="tab"><div class="quick"><label for="code">رقم الغرفة</label><input id="code" inputmode="numeric" maxlength="5" placeholder="اكتبه وتدخل على طول" autocomplete="off" value="${esc(wantCode)}"></div>${err}<h2 class="sec">كل الألعاب</h2><div class="apps">${Object.keys(KINDS).map(k=>`<button data-a="game" data-k="${k}">${icon2(k)}<b>${KINDS[k].name}</b></button>`).join('')}</div><p id="vis">${visText()}</p></div>`;
   if(page==='log')return logPage();
@@ -1465,11 +1676,11 @@ function home(){
     <p class="or">أو ادخل غرفة ربعك</p>
     <div class="join"><input id="code" inputmode="numeric" maxlength="5" placeholder="رقم الغرفة" aria-label="رقم الغرفة" autocomplete="off" value="${esc(wantCode)}"><button data-a="join" ${busy?'disabled':''}>ادخل</button></div></div>`;
   if(page==='bots')return `<div class="set sub"><div class="ico">${icon2(kind)}</div><h2>${KINDS[kind].name}</h2>${name}
-    <span class="lb" id="lb">كم بوت تلعب ضده؟</span><div class="cnt" role="group" aria-labelledby="lb">${[1,2,3,4,5].map(i=>`<button data-a="count" data-i="${i}" aria-pressed="${i===n}" ${i+1<KINDS[kind].min?'disabled':''} aria-label="${i} بوت">${i}</button>`).join('')}</div>
+    <span class="lb" id="lb">كم بوت تلعب ضده؟</span><div class="cnt" role="group" aria-labelledby="lb">${(kind==='j'?[3]:[1,2,3,4,5]).map(i=>`<button data-a="count" data-i="${i}" aria-pressed="${i===n}" ${i+1<KINDS[kind].min?'disabled':''} aria-label="${i} بوت">${i}</button>`).join('')}</div>
     <button class="go" data-a="start">ابدأ اللعب</button>
-    <details><summary>غيّر أسماء البوتات</summary>${seats.slice(1).map((s,i)=>`<input id="n${i+1}" maxlength="14" value="${esc(s.n)}" aria-label="اسم البوت ${i+1}" style="border-inline-start:10px solid ${COL[i+1]}">`).join('')}</details></div>`;
-  return `<div class="gp">${icon2(kind)}<h2>${KINDS[kind].name}</h2><p>${TAG[kind]}</p><small class="chip">من ${KINDS[kind].min} إلى 10 لاعبين</small>${err}
-  <div class="modes">${ONLINE?`<button class="go" data-a="page" data-i="1">${IC.on}<span><b>أونلاين</b><small>غرفة مع ربعك</small></span></button>`:''}<button data-a="page" data-i="2">${IC.bot}<span><b>ضد البوتات</b><small>من ${KINDS[kind].min-1} إلى 5</small></span></button></div></div>`;
+    <details><summary>غيّر أسماء البوتات</summary>${seats.slice(1,kind==='j'?4:undefined).map((s,i)=>`<input id="n${i+1}" maxlength="14" value="${esc(s.n)}" aria-label="اسم البوت ${i+1}" style="border-inline-start:10px solid ${COL[i+1]}">`).join('')}</details></div>`;
+  return `<div class="gp">${icon2(kind)}<h2>${KINDS[kind].name}</h2><p>${TAG[kind]}</p><small class="chip">${kind==='j'?'4 لاعبين، فريقين':`من ${KINDS[kind].min} إلى 10 لاعبين`}</small>${err}
+  <div class="modes">${ONLINE?`<button class="go" data-a="page" data-i="1">${IC.on}<span><b>أونلاين</b><small>غرفة مع ربعك</small></span></button>`:''}<button data-a="page" data-i="2">${IC.bot}<span><b>ضد البوتات</b><small>${kind==='j'?'3 بوتات، واحد منهم معك':`من ${KINDS[kind].min-1} إلى 5`}</small></span></button></div></div>`;
 }
 /* ---------- التثبيت ---------- */
 const APP=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
@@ -1493,15 +1704,16 @@ function waiting(){
   const w=W;
   return `<div class="lob"><p>${KINDS[kind].name}، رقم الغرفة</p>${codeBtn(w.code)}<h2>${w.end?'خلصت الجولة':'اللعب شغال'}</h2><p>${w.end?'بتدخل معهم الحين':'بتلعب معهم من الجولة الجاية'}</p>
   ${w.host&&w.end?'<button class="go" data-a="next">الجولة التالية</button>':''}${micBtn('wide-b')}
-  <h3>اللاعبين (${w.ps.length} من 10)</h3><ul class="${w.ps.length>4?'two':''}">${w.ps.map((p,i)=>`<li data-s="${i}"><span class="pl" style="--p:${COL[i]}">${esc(p.n)}</span><small>${p.wait?(i===w.me?'ينتظر (أنت)':'ينتظر'):'المجموع '+p.tot}</small>${i===w.me?'':mark(i)}</li>`).join('')}</ul></div>`;
+  <h3>اللاعبين (${w.ps.length} من ${KINDS[kind].max||10})</h3><ul class="${w.ps.length>4?'two':''}">${w.ps.map((p,i)=>`<li data-s="${i}"><span class="pl" style="--p:${COL[i]}">${esc(p.n)}</span><small>${p.wait?(i===w.me?'ينتظر (أنت)':'ينتظر'):'المجموع '+p.tot}</small>${i===w.me?'':mark(i)}</li>`).join('')}</ul></div>`;
 }
 function lobby(){
   const l=L,tot=l.ps.length+l.bots;
   return `<div class="lob"><div class="gn">${icon2(kind)}<b>${KINDS[kind].name}</b></div><p>رقم الغرفة</p>${codeBtn(l.code)}
   <button class="go" data-a="share">أرسل الدعوة</button>
   ${micBtn('wide-b')}
-  <h3>اللاعبين (${tot} من 10)</h3><ul class="${tot>4?'two':''}">${l.ps.map((p,i)=>`<li data-s="${i}"><span class="pl" style="--p:${COL[i]}">${esc(p.n)}</span><small>${p.host?'صاحب الغرفة':''}${p.on?'':' غايب'}${i===l.me?' (أنت)':''}</small>${i===l.me?'':mark(i)}</li>`).join('')}${Array.from({length:l.bots},(_,i)=>`<li><span class="pl" style="--p:${COL[l.ps.length+i]}">بوت</span></li>`).join('')}</ul>
-  ${l.host?`<div class="step"><span>عدد البوتات</span><button data-a="bots" data-i="${l.bots-1}" ${l.bots<1?'disabled':''} aria-label="انقص بوت">−</button><b>${l.bots}</b><button data-a="bots" data-i="${l.bots+1}" ${tot>9?'disabled':''} aria-label="زيد بوت">+</button></div>
+  <h3>اللاعبين (${tot} من ${KINDS[kind].max||10})</h3><ul class="${tot>4?'two':''}">${l.ps.map((p,i)=>`<li data-s="${i}"><span class="pl" style="--p:${COL[i]}">${esc(p.n)}</span><small>${p.host?'صاحب الغرفة':''}${p.on?'':' غايب'}${i===l.me?' (أنت)':''}</small>${i===l.me?'':mark(i)}</li>`).join('')}${Array.from({length:l.bots},(_,i)=>`<li><span class="pl" style="--p:${COL[l.ps.length+i]}">بوت</span></li>`).join('')}</ul>
+  ${kind==='j'?'<p>الأول والثالث فريق، والثاني والرابع فريق. والناقص تكمّله البوتات</p>':''}
+  ${l.host?`<div class="step"><span>عدد البوتات</span><button data-a="bots" data-i="${l.bots-1}" ${l.bots<1?'disabled':''} aria-label="انقص بوت">−</button><b>${l.bots}</b><button data-a="bots" data-i="${l.bots+1}" ${tot>=(KINDS[kind].max||10)?'disabled':''} aria-label="زيد بوت">+</button></div>
   <button class="go" data-a="begin" ${tot<KINDS[kind].min?'disabled':''}>${tot<KINDS[kind].min?(KINDS[kind].min>2?`${KINDS[kind].name} تبي 3 على الأقل`:'ننتظر لاعب ثاني'):'ابدأ اللعب'}</button>`:`<p>ننتظر ${esc(l.hostName||'صاحب الغرفة')} يبدأ اللعب...</p>`}</div>`;
 }
 /* أماكن اللاعبين: أنت تحت، بعدك اللي على يمينك ثم فوق ثم اليسار */
@@ -1510,7 +1722,7 @@ const badge=i=>{
   if(V.turn!==i||V.phase==='peek')return '';
   const w=i===V.me?(V.caller>=0?'دورك الأخير':'دورك'):V.drawn?(V.kk?(V.more?'سحب الأول':'سحب الثاني'):'سحب كرت'):'دوره';
   return `<span class="turn ${low()?'low':''}">${V.phase==='claim'?'رمى':w}${live_()?` <b id="clk">${V.left}</b><s style="transform:scaleX(${V.left/lim()})"></s>`:''}</span>`};
-const lim=()=>V.phase==='claim'?5:LIMIT,low=()=>live_()&&V.left<=(V.phase==='claim'?2:5);
+const lim=()=>V.phase==='claim'?5:V.kind==='j'?JTIME:LIMIT,low=()=>live_()&&V.left<=(V.phase==='claim'?2:5);
 // أماكن المستور: كم لاعب فوق وكم على كل جنب، والكروت تكبر على قد المساحة
 const SEATS=[,[1,0],[0,1],[1,1],[2,1],[3,1],[2,2],[3,2],[4,2],[5,2]];
 const seatAt=(n,q)=>{ // q: ترتيبه بعدي، من يميني
@@ -1586,12 +1798,12 @@ function board(){
 }
 function results(){
   const GOAL=KINDS[V.kind].goal,old=V.kind==='s',ix=x=>V.p.indexOf(x),o=[...V.p].sort((a,b)=>a.sum-b.sum),names=(l,w)=>l.length>1?'تعادل: '+l.map(x=>esc(x.n)).join(' و'):esc(l[0].n)+w;
-  const w=o.filter(x=>x.sum===o[0].sum),mt=Math.min(...V.p.map(x=>x.tot)),out=V.p.filter(x=>x.tot>=GOAL),boss=G||R?.info?.host,T=V.kind==='t'?resultsT():HI(V.kind)?resultsH():null;
+  const w=o.filter(x=>x.sum===o[0].sum),mt=Math.min(...V.p.map(x=>x.tot)),out=V.p.filter(x=>x.tot>=GOAL),boss=G||R?.info?.host,T=V.kind==='t'?resultsT():V.kind==='j'?resultsJ():HI(V.kind)?resultsH():null;
   const lose=V.kind==='s'||V.kind==='t',tie=!V.over&&V.tie?V.tie.map(i=>esc(V.p[i].n)).join(' و'):'',champ=V.over&&V.winner!=null?V.p[V.winner]:null;
-  return `<h2 class="fin-t">${tie?'تعادل! جولة حاسمة':champ&&!lose?esc(champ.n)+' فاز بالقيم!':champ&&lose&&V.tie?esc(champ.n)+' خسر القيم!':T?T[0]:old?esc(V.p.find(x=>x.sum).n)+(V.over?' خسر القيم!':' طلع عنده الشايب!'):V.over?names(V.p.filter(x=>x.tot===mt),' فاز بالقيم!'):names(w,` فاز بالجولة ${V.round}`)}</h2>
+  return `<h2 class="fin-t">${tie?'تعادل! جولة حاسمة':champ&&!lose&&V.kind!=='j'?esc(champ.n)+' فاز بالقيم!':champ&&lose&&V.tie?esc(champ.n)+' خسر القيم!':T?T[0]:old?esc(V.p.find(x=>x.sum).n)+(V.over?' خسر القيم!':' طلع عنده الشايب!'):V.over?names(V.p.filter(x=>x.tot===mt),' فاز بالقيم!'):names(w,` فاز بالجولة ${V.round}`)}</h2>
   <p class="fin-s">${tie?`بين ${tie}. ${lose?'الأضعف فيها يخسر القيم':'الأحسن فيها يفوز بالقيم'}، وإذا تعادلوا تنعاد`:champ&&V.tie?'حسمتها الجولة الحاسمة':T?T[1]:old?(V.over?'طلع عنده الشايب 3 مرات':'أول واحد يطلع عنده الشايب 3 مرات يخسر القيم'):V.over?`انتهى القيم، لأن ${out.map(x=>pill(ix(x))).join(' و')} وصل ${GOAL}`:`القيم ينتهي إذا وصل أي لاعب ${GOAL}`}</p>
   ${R?.info?.wait?.length?`<p class="fin-s">يدخل معكم الجولة الجاية: ${R.info.wait.map(esc).join(' و')}</p>`:''}
-  <div class="paper">${board()}</div>${micBtn('wide-b')}
+  ${V.kind==='j'?'':`<div class="paper">${board()}</div>`}${micBtn('wide-b')}
   <div class="acts" style="margin:0 0 20px">${boss?`<button class="go" data-a="next">${V.over?'قيم جديد':tie?'الجولة الحاسمة':'الجولة التالية'}</button><button data-a="${G?'quit':'lobby'}">تغيير اللاعبين</button>`:`<p>ننتظر ${esc(R?.info?.hostName||'صاحب الغرفة')} يبدأ ${V.over?'قيم جديد':'الجولة التالية'}...</p>`}</div>
   ${T?T[2]:(old?o.filter(x=>x.sum):o).map(x=>`<div class="res ${old?'bad':w.includes(x)?'win':''}"><div><strong>${pill(ix(x))}${V.p[V.caller]===x?' (أنهى الجولة)':''}</strong><b class="n">${old?'':x.sum}</b></div><p>${x.cards.map(c=>face({...c,id:0})).join('')||'بدون كروت'}</p>${V.dbl&&V.p[V.caller]===x?`<span class="dbl">أنهى الجولة وفيه أقل منه، فتضاعف: ${x.raw} × 2 = ${x.sum}</span>`:''}</div>`).join('')}`;
 }
@@ -1637,7 +1849,7 @@ const A={
   start(){note='';local();V=null;G.deal(seats.map((s,i)=>({n:s.n.replace(/[§|]/g,'').trim()||(i?`بوت ${i}`:'أنت'),b:s.b})))},
   game(){},
   pull(i){act({a:'pull',i})},pickc(id){pickd.has(id)?pickd.delete(id):pickd.size<4?pickd.add(id):toast('أكثر شي 4 كروت');render()},ask(){ui('rank')},throwc(){act({a:'throw',ids:[...pickd]})},rank(){},skip(){act({a:'skip'})},play(id){act({a:'play',id})},open(i){act({a:'open',i})},tap(){act({a:'tap'})},mute(){$('bSnd').click();render()},inst(){install()},toss(id){act({a:'toss',id})},pass(){act({a:'pass'})},doubt(){act({a:'doubt'})},trust(){act({a:'trust'})},
-  page(i){page=i===1?'on':'bots';if(seats.length<KINDS[kind].min)A.count(3);note='';render();M.scrollTop=0},
+  page(i){page=i===1?'on':'bots';if(seats.length<KINDS[kind].min||kind==='j')A.count(3);note='';render();M.scrollTop=0},
   video(){$('film').showModal();const v=$('vid');if(!v.src)v.src=v.dataset.src;v.currentTime=0;v.play().catch(()=>{})},
   create(){if(named())create()},
   join(){const c=$('code').value.replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x)).replace(/\D/g,'');wantCode=c;if(c.length!==5){note='رقم الغرفة 5 أرقام';return render()}document.activeElement?.blur();
@@ -1660,6 +1872,8 @@ const A={
   tgt(i){if(U.m==='jt')return ui('jt',{sel:U.sel,from:i});act(V.drawn.s==='R'?{a:'red',j:i}:{a:'black',i:U.sel,j:i})},
   grab(h){act({a:'jack',i:U.sel,j:U.from,h})}
 };
+Object.assign(A,jActs);
+M.addEventListener('keydown',e=>{const g=e.target.closest('[data-a=jm]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 M.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||(Date.now()-heldAt<350&&b.closest('.hand')))return;const k=b.dataset.k;
   if(b.dataset.a==='game'){setKind(k);page='home';note='';M.scrollTop=0;return render()}
   if(b.dataset.a==='rank')return act({a:'throw',ids:[...pickd],r:b.dataset.r});

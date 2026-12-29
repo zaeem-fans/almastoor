@@ -31,7 +31,7 @@ function tableH(){
     hand:{h:150,html:`${btns}<div class="sum31">نقاطك <b class="k">${me.pts}</b> معلّق <b class="k">${V.turn===V.me?V.pot:0}</b></div>`}});
 }
 // الألعاب اللي يفوز فيها الأعلى
-const HI=k=>'cdqh'.includes(k);
+const HI=k=>'cdqhj'.includes(k);
 function resultsH(){
   const n=7,o=[...V.p].sort((a,b)=>b.sum-a.sum),mt=Math.max(...V.p.map(x=>x.tot)),best=V.p.filter(x=>x.tot===mt),nm=l=>l.map(x=>esc(x.n)).join(' و'),good=o.filter(x=>x.sum===o[0].sum);
   const w=l=>l.length>1?`تعادل: ${nm(l)}`:nm(l),what={c:'أكلة',d:'زوج',q:'كرت',h:'نقطة'}[V.kind];

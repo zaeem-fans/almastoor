@@ -6,6 +6,7 @@
 - `server/games.js` و `src/games.js`: لعبة الشايب ولعبة الكذاب (القوانين والشاشات).
 - `server/more.js` و `src/more.js`: لعبة واحد وثلاثين. و«أعلى ولا أقل» في `server/party.js` و `src/party.js`.
 - `server/party.js` و `src/party.js`: الحكم والسبعات والذاكرة وطق.
+- `server/jackaroo.js` و `src/jackaroo.js`: الجاكارو (رقعة صليب السدو).
 - `src/icons.js`: أيقونات الألعاب.
 - `server/index.js`: خادم الغرف (Cloudflare Worker + Durable Object). يرسل لكل لاعب الكروت اللي يحق له يشوفها بس.
 - عداد الزيارات: `Visits` في `server/index.js`، ويطلع تحت في صفحة الألعاب.

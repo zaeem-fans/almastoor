@@ -3,8 +3,9 @@ import { DurableObject } from "cloudflare:workers";
 import { Game } from "./engine.js";
 import { Shayeb, Kathab, KINDS } from "./games.js";
 import { Thirty } from "./more.js";
+import { Jackaroo } from "./jackaroo.js";
 import { Hokm, Sevens, Memory, Slap, HighLow } from "./party.js";
-const PLAY = { m: Game, s: Shayeb, k: Kathab, h: HighLow, t: Thirty, c: Hokm, n: Sevens, d: Memory, q: Slap };
+const PLAY = { m: Game, s: Shayeb, k: Kathab, h: HighLow, t: Thirty, c: Hokm, n: Sevens, d: Memory, q: Slap, j: Jackaroo };
 const MAX = 10, KEEP = 30 * 60e3;
 
 export class Room extends DurableObject {
@@ -26,6 +27,7 @@ export class Room extends DurableObject {
     return new Response(null, { status: 101, webSocket: client });
   }
   send(ws, m) { try { ws.send(JSON.stringify(m)); } catch {} }
+  cap() { return KINDS[this.r.kind || "m"].max || MAX; }
   host() { const a = this.r.ps.filter(p => !p.left); return (a.find(p => p.id === this.r.host && p.on) || a.find(p => p.on) || a[0])?.id; }
   waiters() { return this.r.S ? this.r.ps.slice(this.r.S.p.length) : []; }
   note(f) { for (const [ws, c] of this.ws) { const x = c.id && f(c.id); if (x) this.send(ws, { t: "n", x }); } }
@@ -40,7 +42,7 @@ export class Room extends DurableObject {
   late(id, n) { // دخل والقيم شغال: ياخذ مكان بوت بكروته ومجموعه، وإذا ما في بوت ينتظر الجولة الجاية
     const r = this.r, S = this.g.S; let i = r.ps.findIndex((p, k) => p.left && k < S.p.length);
     const bot = i < 0 && r.ps.length < S.p.length; if (bot) { i = r.ps.length; r.bots = Math.max(0, r.bots - 1); }
-    if (i < 0) { if (r.ps.length >= MAX) return -1; this.note(() => `${n} دخل الغرفة، ويلعب معكم من الجولة الجاية`); return r.ps.push({ id, n, on: false }) - 1; }
+    if (i < 0) { if (r.ps.length >= this.cap()) return -1; this.note(() => `${n} دخل الغرفة، ويلعب معكم من الجولة الجاية`); return r.ps.push({ id, n, on: false }) - 1; }
     const x = S.p[i], was = x.n, all = c => S.p.every((_, j) => c.k?.includes(j)); r.ps[i] = { id, n, on: false };
     S.p.forEach(p => p.cards.forEach(c => { if (c.k && !all(c)) c.k = c.k.filter(k => k !== i); })); // ما يعرف اللي شافه البوت
     Object.assign(x, { n, b: false, peek: [] }); if (S.phase === "peek") x.ok = false;
@@ -72,7 +74,7 @@ export class Room extends DurableObject {
     if (r.S && i < r.S.p.length) this.g.setAway(i, true); else this.push();
   }
   async alarm() { if (this.ws.size && this.r?.ps.some(p => p.on)) return; this.g?.stop(); this.r = this.g = null; await this.ctx.storage.deleteAll(); }
-  toLobby() { const r = this.r; this.g?.stop(); clearInterval(this.iv); this.iv = 0; this.g = null; r.S = null; r.ps = r.ps.filter(p => !p.left && p.on); r.bots = Math.min(r.bots, MAX - r.ps.length); this.push(); }
+  toLobby() { const r = this.r; this.g?.stop(); clearInterval(this.iv); this.iv = 0; this.g = null; r.S = null; r.ps = r.ps.filter(p => !p.left && p.on); r.bots = Math.min(r.bots, this.cap() - r.ps.length); this.push(); }
   msg(ws, data) {
     const c = this.ws.get(ws); if (!c || typeof data !== "string" || data.length > (data.startsWith('{"a":"v"') ? 12000 : 600)) return;
     let m; try { m = JSON.parse(data); } catch { return; } if (!m || typeof m !== "object") return;
@@ -89,11 +91,11 @@ export class Room extends DurableObject {
       this.ws.delete(ws); try { ws.close(4001); } catch {}
       r.ps[i].on = false;
       if (r.S && i < r.S.p.length) { r.ps[i].left = true; this.g.S.p[i].b = true; if (!r.ps.some(p => p.on)) return this.off(c.id); return this.g.setAway(i, true); }
-      r.ps.splice(i, 1); r.bots = Math.min(r.bots, MAX - r.ps.length);
+      r.ps.splice(i, 1); r.bots = Math.min(r.bots, this.cap() - r.ps.length);
       return r.ps.some(p => p.on) ? this.push() : this.ctx.storage.setAlarm(Date.now() + KEEP);
     }
     if (c.id === this.host()) {
-      if (!r.S && m.a === "bots" && Number.isInteger(m.n)) { r.bots = Math.max(0, Math.min(MAX - r.ps.length, m.n)); return this.push(); }
+      if (!r.S && m.a === "bots" && Number.isInteger(m.n)) { r.bots = Math.max(0, Math.min(this.cap() - r.ps.length, m.n)); return this.push(); }
       if (!r.S && m.a === "start" && r.ps.length + r.bots >= KINDS[r.kind || "m"].min) {
         const names = ["سالم", "حمدان", "راشد", "مبارك", "خليفة", "سيف", "عبيد", "مطر", "ناصر", "سعيد"].filter(n => !r.ps.some(p => p.n === n));
         this.game(); this.g.deal([...r.ps.map(p => ({ n: p.n, away: !p.on })), ...names.slice(0, r.bots).map(n => ({ n, b: true }))]); return this.clock();
@@ -112,11 +114,11 @@ export class Room extends DurableObject {
     else if (m.mk && !r.ps.some(p => p.id === id)) return no("taken");
     let i = r.ps.findIndex(p => p.id === id);
     if (i < 0) {
-      if (!r.S && r.ps.length >= MAX) return no("full");
+      if (!r.S && r.ps.length >= this.cap()) return no("full");
       let n = String(m.n || "").replace(/[§|<>]/g, "").trim().slice(0, 14) || "لاعب"; const b = n; for (let q = 2; r.ps.some(p => p.n === n && !p.left) || r.S?.p.some(p => p.n === n); q++) n = `${b} ${q}`;
       if (r.S) { this.took = ""; i = this.late(id, n); if (i < 0) return no("full"); if (this.took) this.send(ws, { t: "n", x: this.took }); }
       else i = r.ps.push({ id, n, on: false }) - 1;
-      if (!r.S) r.bots = Math.min(r.bots, MAX - r.ps.length);
+      if (!r.S) r.bots = Math.min(r.bots, this.cap() - r.ps.length);
     }
     for (const [w, x] of this.ws) if (w !== ws && x.id === id) { this.ws.delete(w); try { w.close(4000, "replaced"); } catch {} }
     c.id = id; c.v = this.vid = Math.max(this.vid + 1, Date.now()); r.ps[i].on = true;

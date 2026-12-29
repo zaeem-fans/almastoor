@@ -9,7 +9,8 @@ export const KINDS = {
   c: { name: 'الحكم', goal: 999, min: 2 },
   n: { name: 'السبعات', goal: 15, min: 3 },
   d: { name: 'الذاكرة', goal: 999, min: 2 },
-  q: { name: 'طق', goal: 999, min: 2 }
+  q: { name: 'طق', goal: 999, min: 2 },
+  j: { name: 'جاكارو', goal: 1, min: 2, max: 4 }
 };
 const order = c => RK.indexOf(c.r) * 4 + 'shcd'.indexOf(c.s);
 
