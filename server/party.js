@@ -1,4 +1,4 @@
-// الحكم والسبعات والذاكرة وطق. نفس واجهة Table في games.js
+// الحكم والذاكرة. نفس واجهة Table في games.js
 import { LIMIT, SLOW, RK, N, rnd, shuf, pack } from "./engine.js";
 import { KINDS, Table } from "./games.js";
 import { SYM, tag } from "./more.js";
@@ -45,37 +45,6 @@ export class Hokm extends Turns {
   }
 }
 
-/* ---------- السبعات: ابنِ كل شكل من السبعة طالع ونازل، وأول واحد يخلص يفوز ---------- */
-export class Sevens extends Turns {
-  get goal() { return KINDS.n.goal; }
-  deal(list, prev) {
-    this.start(list, prev, pack(), { run: { h: null, d: null, s: null, c: null }, last: 0, won: -1 }); const S = this.S;
-    S.turn = S.p.findIndex(x => x.cards.some(c => c.r === '7' && c.s === 'h')); S.ev = `${N(S.turn)} معه ${tag({ r: '7', s: 'h' })} ويبدأ`; this.begin();
-  }
-  ok(c) { const r = this.S.run[c.s], v = nth(c); return r ? v === r[0] - 1 || v === r[1] + 1 : v === 7; }
-  begin() {
-    const S = this.S; if (this.cur.cards.some(c => this.ok(c))) return super.begin();
-    S.src = null; S.ev = `${N(S.turn)} ما عنده شي، باس`; S.phase = 'pause'; this.later('advance', 1500); this.sync();
-  }
-  advance() { const S = this.S; S.turn = (S.turn + 1) % S.p.length; this.begin(); }
-  play(c, late) {
-    const S = this.S, l = this.cur.cards, v = nth(c), r = S.run[c.s]; l.splice(l.indexOf(c), 1); S.run[c.s] = r ? [Math.min(r[0], v), Math.max(r[1], v)] : [7, 7]; S.pile.push(c); S.src = S.turn; S.last = c.id;
-    if (!l.length) { S.won = S.turn; return this.score(x => x.cards.length); }
-    S.ev = `${late ? 'خلص الوقت! ' : ''}${N(S.turn)} حط ${tag(c)}${l.length === 1 ? `|${N(S.turn)} باقي له كرت واحد!` : ''}`; S.phase = 'pause'; this.later('advance', l.length === 1 ? 2400 : 1200); this.sync();
-  }
-  move(m) { const c = this.cur.cards.find(x => x.id === m.id); if (m.a === 'play' && c && this.ok(c)) this.play(c); }
-  lateMove() { this.play(this.cur.cards.find(c => this.ok(c)), true); }
-  bot() { // يفتح الطريق لكروته، ويأخر الكرت اللي ينفع غيره بس
-    const l = this.cur.cards, w = c => { const v = nth(c); return l.filter(x => x.s === c.s && x !== c && (v === 7 || (v > 7 ? nth(x) > v : nth(x) < v))).length * 3 + (v === 1 || v === 13 ? 2 : 0) + Math.random(); };
-    const can = l.filter(c => this.ok(c));
-    this.play(Math.random() < .65 ? can[rnd(can.length)] : can.sort((a, b) => w(b) - w(a))[0]);
-  }
-  view(seat) {
-    const S = this.S, id = (s, v) => S.pile.find(c => c.s === s && nth(c) === v);
-    return { ...this.common(seat), won: S.won, last: S.last, under: S.pile.map(pub), runs: [...'hsdc'].map(s => ({ s, l: S.run[s] ? [...new Set([S.run[s][1], 7, S.run[s][0]])].map(v => pub(id(s, v))) : [] })), can: this.mine(seat) ? { play: true, ids: this.cur.cards.filter(c => this.ok(c)).map(c => c.id) } : {} };
-  }
-}
-
 /* ---------- الذاكرة: افتح كرتين، وإذا تشابهوا أخذتهم ولعبت مرة ثانية ---------- */
 export class Memory extends Turns {
   get high() { return true; }
@@ -107,60 +76,3 @@ export class Memory extends Turns {
   }
 }
 
-/* ---------- طق: الكروت تنكشف وحدة وحدة، وأول واحد يطق لما يتشابه آخر كرتين ياخذ الكومة ---------- */
-export class Slap extends Table {
-  get high() { return true; }
-  done() { return this.S.round >= 7; }
-  deal(list, prev) {
-    this.start(list, prev, [], { hot: false, lock: [], who: -1, n: 0 }); const S = this.S; S.turn = -1; S.phase = 'go';
-    S.deck = shuf([...pack(), ...pack()].filter(c => ['A', 'K', 'Q', 'J', '10', '7'].includes(c.r))); S.deck.forEach(c => { c.id = ++S.ids; }); S.p.forEach(x => { x.got = 0; }); S.ev = 'جهّز إصبعك!|إذا جا كرتين نفس الرقم، طق'; this.later('flip', 3200); this.sync();
-  }
-  flip() {
-    const S = this.S, c = S.deck.pop(); if (!c) return this.score(x => x.got);
-    S.hot = S.pile.at(-1)?.r === c.r; S.pile.push(c); S.lock = []; S.phase = 'go'; S.ev = ''; S.n++;
-    const b = S.hot && Math.random() < .5 ? shuf(S.p.map((_, i) => i).filter(i => S.p[i].b)) : []; S.who = b[0] ?? -1;
-    S.who >= 0 ? this.later('botTap', 1500 + rnd(1300)) : this.later('flip', S.hot ? 3000 : 1150 + rnd(700)); this.sync();
-  }
-  botTap() { this.tap(this.S.who); }
-  tap(i) { const S = this.S, k = S.pile.length; S.p[i].got += k; S.pile = []; S.hot = false; S.ev = `${N(i)} طقها!|وأخذ ${k === 2 ? 'كرتين' : k < 11 ? k + ' كروت' : k + ' كرت'}`; S.phase = 'pause'; this.later('flip', 2300); this.sync(); }
-  act(seat, m) {
-    const S = this.S; if (S?.phase !== 'go' || m?.a !== 'tap' || !S.p[seat] || !S.pile.length || S.lock.includes(seat)) return; if (S.hot) return this.tap(seat);
-    S.lock.push(seat); S.p[seat].got = Math.max(0, S.p[seat].got - 2); S.ev = `${N(seat)} استعجل!|راح عليه كرتين`; this.sync();
-  }
-  tick() {}
-  view(seat) {
-    const S = this.S, v = this.common(seat); v.p.forEach((x, i) => { x.got = S.p[i].got; });
-    return { ...v, under: S.pile.slice(-6).map(pub), pileN: S.pile.length, deckN: S.deck.length, locked: S.lock.includes(seat), can: { tap: S.phase === 'go' && S.pile.length > 0 && !S.lock.includes(seat) } };
-  }
-}
-
-/* ---------- أعلى ولا أقل: خمّن الكرت الجاي. كل صح نقطة معلّقة، احفظها قبل ما تغلط. أول واحد يوصل 12 يفوز ---------- */
-export class HighLow extends Turns {
-  get goal() { return KINDS.h.goal; }
-  get high() { return true; }
-  done() { return true; }
-  deal(list, prev) {
-    this.start(list, prev, [], {}); const S = this.S; S.deck = shuf(pack()); S.deck.forEach(c => { c.id = ++S.ids; }); S.pile = [S.deck.pop()]; S.pot = 0;
-    S.p.forEach(x => { x.pts = 0; }); S.ev = `أول واحد يوصل ${this.goal} يفوز`; this.begin();
-  }
-  take() { // إذا خلصت الكروت تنخلط المكشوفة وتبقى آخر وحدة
-    const S = this.S; if (!S.deck.length) { const top = S.pile.pop(); S.pile.forEach(c => { c.id = ++S.ids; }); S.deck = shuf(S.pile); S.pile = [top]; }
-    return S.deck.pop();
-  }
-  pass(ev, ms) { const S = this.S; S.pot = 0; S.turn = (S.turn + 1) % S.p.length; S.ev = ev; S.phase = 'pause'; this.later('begin', ms); this.sync(); }
-  guess(hi, late) {
-    const S = this.S, was = S.pile.at(-1), c = this.take(), x = this.cur; S.pile.push(c);
-    const ok = power(c) === power(was) || (power(c) > power(was)) === hi, head = `${late ? 'خلص الوقت! ' : ''}${N(S.turn)} قال ${hi ? 'أعلى' : 'أقل'}`;
-    if (!ok) return this.pass(`${head}، وطلع ${tag(c)}|غلط! راحت على ${N(S.turn)}`, 2300);
-    S.pot++; if (x.pts + S.pot >= this.goal) { x.pts += S.pot; S.pot = 0; return this.score(y => y.pts); }
-    S.ev = `${head}، وطلع ${tag(c)}|صح! معلّق ${S.pot}`; S.phase = 'pause'; this.later('begin', 1400); this.sync();
-  }
-  keep() { const S = this.S, n = S.pot; this.cur.pts += n; this.pass(`${N(S.turn)} حفظ ${n}|صار عنده ${this.cur.pts}`, 1800); }
-  move(m) { if (m.a === 'hi' || m.a === 'lo') this.guess(m.a === 'hi'); else if (m.a === 'keep' && this.S.pot) this.keep(); }
-  lateMove() { this.S.pot ? this.keep() : this.guess(power(this.S.pile.at(-1)) <= 8, true); }
-  bot() { const S = this.S, v = power(S.pile.at(-1)), mid = v > 5 && v < 11; if (S.pot >= 4 || (S.pot >= 2 && (mid || Math.random() < .35))) return this.keep(); this.guess(Math.random() < .3 ? v > 8 : v <= 8); }
-  view(seat) {
-    const S = this.S, v = this.common(seat); v.p.forEach((x, i) => { x.pts = S.p[i].pts; });
-    return { ...v, under: S.pile.slice(-6).map(pub), pot: S.pot, can: this.mine(seat) ? { guess: true, keep: S.pot > 0 } : {} };
-  }
-}

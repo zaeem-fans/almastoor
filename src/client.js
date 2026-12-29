@@ -15,7 +15,7 @@ const BOTS=['سالم','حمدان','راشد','مبارك','خليفة','سيف
 let seats=store.get('mst-seats')||[{n:'أنت',b:false},...BOTS.slice(0,3).map(n=>({n,b:true}))];
 seats.forEach((s,i)=>s.b=i>0);
 let kind=KINDS[store.get('mst-kind')]?store.get('mst-kind'):'m';
-const PLAY={m:Game,s:Shayeb,k:Kathab,h:HighLow,t:Thirty,c:Hokm,n:Sevens,d:Memory,q:Slap,j:Jackaroo}, KEYS={m:'mst-g6',s:'mst-s1',k:'mst-k1',h:'mst-hl1',t:'mst-t1',c:'mst-c1',n:'mst-n1',d:'mst-d1',q:'mst-q1',j:'mst-j1'};
+const PLAY={m:Game,s:Shayeb,k:Kathab,c:Hokm,d:Memory,j:Jackaroo}, KEYS={m:'mst-g6',s:'mst-s1',k:'mst-k1',c:'mst-c1',d:'mst-d1',j:'mst-j1'};
 let V=null, G=null, L=null, R=null, U={m:'',sel:-1,from:-1}, note='';
 // V: اللي أشوفه من اللعبة، G: لعبة محلية ضد البوتات، L: غرفة الانتظار، R: اتصال الغرفة
 const ONLINE=/(^|\.)pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
@@ -112,7 +112,7 @@ function record(v){
   const l=logs(),room=R?.code||'',h=JSON.stringify(v.hist),prev=JSON.stringify(v.hist.slice(0,-1)),same=e=>e.k===v.kind&&e.room===room;
   if(l.some(e=>same(e)&&e.h===h))return; // نفس الجولة وصلت مرة ثانية بعد تحديث الصفحة
   const i=v.hist.length>1?l.findIndex(e=>same(e)&&!e.over&&e.h===prev):-1;if(i>=0)l.splice(i,1);
-  l.unshift({k:v.kind,room,h,...(v.over&&v.winner!=null&&v.kind!=='s'&&v.kind!=='t'?{w:v.winner}:{}),t:Date.now(),r:v.hist.length,over:!!v.over,me:v.me,p:v.p.map(x=>({n:x.n,tot:x.tot}))});
+  l.unshift({k:v.kind,room,h,...(v.over&&v.winner!=null&&v.kind!=='s'?{w:v.winner}:{}),t:Date.now(),r:v.hist.length,over:!!v.over,me:v.me,p:v.p.map(x=>({n:x.n,tot:x.tot}))});
   store.set(LOG,l.slice(0,100));
 }
 const lead=e=>{if(e.w!=null)return [e.w];const b=(HI(e.k)?Math.max:Math.min)(...e.p.map(x=>x.tot));return e.p.map((x,i)=>x.tot===b?i:-1).filter(i=>i>=0)};
@@ -181,7 +181,7 @@ function update(v){
   if(!o||!old.size||o.round!==v.round||o.hist.length!==v.hist.length||v.phase==='end')return v.phase==='end'||v.phase==='peek'?0:turnSound(o,v);
   let drew=false;const had=new Set([...o.p.flatMap(x=>x.cards),...(o.under||[]),o.top||{},o.drawn||{}].map(c=>c.id));
   document.querySelectorAll('[data-c]').forEach(e=>{const was=old.get(e.dataset.c);
-    if(was){if(was[0]!==e.dataset.z)fly(was[1],e)}else if(!had.has(+e.dataset.c)){if(e.dataset.z!=='d'||'kcnqh'.includes(v.kind))drew=true;fly(deck,e)}});
+    if(was){if(was[0]!==e.dataset.z)fly(was[1],e)}else if(!had.has(+e.dataset.c)){if(e.dataset.z!=='d'||'kc'.includes(v.kind))drew=true;fly(deck,e)}});
   if(drew)snd('draw');
   turnSound(o,v);
 }
@@ -240,7 +240,7 @@ function render(){
   $('bQuit').hidden=s==='home';$('ttl').hidden=s==='home';$('bBoard').hidden=s!=='game';
   if(!R)$('net').hidden=true;
   const f=document.activeElement?.id,tk=[...document.querySelectorAll('.talking')].map(e=>e.dataset.s);
-  M.innerHTML=s==='home'?home():s==='lobby'?(W?waiting():lobby()):s==='end'?results():V.kind==='s'?tableS():({k:tableK,h:tableH,t:tableT,c:tableC,n:tableN,d:tableD,q:tableQ,j:tableJ}[V.kind]||table)();
+  M.innerHTML=s==='home'?home():s==='lobby'?(W?waiting():lobby()):s==='end'?results():V.kind==='s'?tableS():({k:tableK,c:tableC,d:tableD,j:tableJ}[V.kind]||table)();
   if(R){marks();tk.forEach(i=>document.querySelector(`#m [data-s="${i}"]`)?.classList.add('talking'))}
   if(f&&s==='home')$(f)?.focus();
   if(s!==scr){scr=s;M.scrollTop=0}
@@ -381,7 +381,7 @@ function table(){
 }
 function board(){
   if(!V.hist.length)return '<p>ما خلصت ولا جولة لين الحين.</p>';
-  const GOAL=KINDS[V.kind].goal,min=Math.min(...V.p.map(x=>x.tot)),top=HI(V.kind)?Math.max(...V.p.map(x=>x.tot)):min,won=V.over&&V.kind!=='s'&&V.kind!=='t'?V.p[V.winner]:null,cls=x=>won?(x===won?'top':''):!HI(V.kind)&&x.tot>=GOAL?'out':x.tot===top?'top':'';
+  const GOAL=KINDS[V.kind].goal,min=Math.min(...V.p.map(x=>x.tot)),top=HI(V.kind)?Math.max(...V.p.map(x=>x.tot)):min,won=V.over&&V.kind!=='s'?V.p[V.winner]:null,cls=x=>won?(x===won?'top':''):!HI(V.kind)&&x.tot>=GOAL?'out':x.tot===top?'top':'';
   if(V.p.length>6)return `<div class="wide"><table class="score long"><thead><tr><th>اللاعب</th><th>المجموع</th>${V.hist.map((h,k)=>`<th>ج${k+1}</th>`).join('')}</tr></thead><tbody>${V.p.map((x,i)=>`<tr><td>${pill(i)}</td><td class="sum ${cls(x)}">${x.tot}</td>${V.hist.map(h=>`<td>${h.s[i]??'–'}${h.d===i?'<small>×2</small>':''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   return `<table class="score"><thead><tr><th>الجولة</th>${V.p.map((x,i)=>`<th>${pill(i)}</th>`).join('')}</tr></thead>
   <tbody>${V.hist.map((h,k)=>`<tr><td>${k+1}</td>${h.s.map((x,i)=>`<td>${x??'–'}${h.d===i?'<small>×2</small>':''}</td>`).join('')}</tr>`).join('')}</tbody>
@@ -389,8 +389,8 @@ function board(){
 }
 function results(){
   const GOAL=KINDS[V.kind].goal,old=V.kind==='s',ix=x=>V.p.indexOf(x),o=[...V.p].sort((a,b)=>a.sum-b.sum),names=(l,w)=>l.length>1?'تعادل: '+l.map(x=>esc(x.n)).join(' و'):esc(l[0].n)+w;
-  const w=o.filter(x=>x.sum===o[0].sum),mt=Math.min(...V.p.map(x=>x.tot)),out=V.p.filter(x=>x.tot>=GOAL),boss=G||R?.info?.host,T=V.kind==='t'?resultsT():V.kind==='j'?resultsJ():HI(V.kind)?resultsH():null;
-  const lose=V.kind==='s'||V.kind==='t',tie=!V.over&&V.tie?V.tie.map(i=>esc(V.p[i].n)).join(' و'):'',champ=V.over&&V.winner!=null?V.p[V.winner]:null;
+  const w=o.filter(x=>x.sum===o[0].sum),mt=Math.min(...V.p.map(x=>x.tot)),out=V.p.filter(x=>x.tot>=GOAL),boss=G||R?.info?.host,T=V.kind==='j'?resultsJ():HI(V.kind)?resultsH():null;
+  const lose=V.kind==='s',tie=!V.over&&V.tie?V.tie.map(i=>esc(V.p[i].n)).join(' و'):'',champ=V.over&&V.winner!=null?V.p[V.winner]:null;
   return `<h2 class="fin-t">${tie?'تعادل! جولة حاسمة':champ&&!lose&&V.kind!=='j'?esc(champ.n)+' فاز بالقيم!':champ&&lose&&V.tie?esc(champ.n)+' خسر القيم!':T?T[0]:old?esc(V.p.find(x=>x.sum).n)+(V.over?' خسر القيم!':' طلع عنده الشايب!'):V.over?names(V.p.filter(x=>x.tot===mt),' فاز بالقيم!'):names(w,` فاز بالجولة ${V.round}`)}</h2>
   <p class="fin-s">${tie?`بين ${tie}. ${lose?'الأضعف فيها يخسر القيم':'الأحسن فيها يفوز بالقيم'}، وإذا تعادلوا تنعاد`:champ&&V.tie?'حسمتها الجولة الحاسمة':T?T[1]:old?(V.over?'طلع عنده الشايب 3 مرات':'أول واحد يطلع عنده الشايب 3 مرات يخسر القيم'):V.over?`انتهى القيم، لأن ${out.map(x=>pill(ix(x))).join(' و')} وصل ${GOAL}`:`القيم ينتهي إذا وصل أي لاعب ${GOAL}`}</p>
   ${R?.info?.wait?.length?`<p class="fin-s">يدخل معكم الجولة الجاية: ${R.info.wait.map(esc).join(' و')}</p>`:''}
@@ -435,7 +435,7 @@ addEventListener('blur',()=>cover(true));addEventListener('pagehide',()=>cover(t
 document.addEventListener('visibilitychange',()=>cover(document.hidden));$('veil').addEventListener('click',()=>cover(false));
 addEventListener('keyup',e=>{if(e.key==='PrintScreen')cover(true)});
 const A={
-  see(){},music(){$('bMus').onclick();render()},hi(){act({a:'hi'})},lo(){act({a:'lo'})},keep(){act({a:'keep'})},wipe(){if(wipe)store.set(LOG,[]);wipe=!wipe;render()},
+  see(){},music(){$('bMus').onclick();render()},wipe(){if(wipe)store.set(LOG,[]);wipe=!wipe;render()},
   count(n){while(seats.length>n+1)seats.pop();while(seats.length<n+1)seats.push({n:BOTS.find(b=>!seats.some(s=>s.n===b))||'بوت',b:true});saveSeats();render()},
   start(){note='';local();V=null;G.deal(seats.map((s,i)=>({n:s.n.replace(/[§|]/g,'').trim()||(i?`بوت ${i}`:'أنت'),b:s.b})))},
   game(){},
@@ -458,7 +458,7 @@ const A={
   next(){G?G.next():R.send({a:'next'})},quit,
   peek(i){act({a:'peek',i})},draw(){act({a:'draw'})},second(){act({a:'second'})},drop(){act({a:'drop'})},call(){act({a:'call'})},two(){act({a:'two'})},
   swap(i){act({a:'swap',i})},burn(i){act({a:'burn',i})},takeit(i){act({a:'pickup',i})},look(i){act({a:'look',i})},
-  tryburn(){ui('burn')},enough(){act({a:'enough'})},pickup(){V.kind==='t'?act({a:'pickup'}):ui('take')},queen(){ui('q')},usej(){ui('jo')},back(){ui('')},
+  tryburn(){ui('burn')},enough(){act({a:'enough'})},pickup(){ui('take')},queen(){ui('q')},usej(){ui('jo')},back(){ui('')},
   sel(i){U.m==='jo'?ui('jt',{sel:i}):ui('',{sel:i})},
   tgt(i){if(U.m==='jt')return ui('jt',{sel:U.sel,from:i});act(V.drawn.s==='R'?{a:'red',j:i}:{a:'black',i:U.sel,j:i})},
   grab(h){act({a:'jack',i:U.sel,j:U.from,h})}
