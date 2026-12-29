@@ -91,7 +91,7 @@ export class Game {
   burn(i) {
     const S = this.S, p = this.cur, c = p.cards[i], two = S.phase === 'burn2' || !!S.b2, was = two ? S.b2 : S.fresh, k = two ? (S.nb || 1) + 1 : 1; S.pick = 0; S.b2 = null;
     if (c.r === was) { 
-      S.fresh = was; p.cards.splice(i, 1); // الرقم يظل مفتوح: اللي بعده يحرقه في دوره S.disc.push(c); S.ev = `${N(S.turn)} حرق ${two ? ['الثاني', 'الثالث', 'الرابع'][k - 2] : 'كرت رقم ' + c.n}: ${label(c)}!|باقي عنده ${p.cards.length}`;
+      S.fresh = was; p.cards.splice(i, 1); S.disc.push(c); S.ev = `${N(S.turn)} حرق ${two ? ['الثاني', 'الثالث', 'الرابع'][k - 2] : 'كرت رقم ' + c.n}: ${label(c)}!|باقي عنده ${p.cards.length}`;
       S.nb = k; if (k >= MAXBURN || !p.cards.length) return this.end();
       if (S.auto) { // البوت يكمل الحرق أحياناً بس، وإذا يعرف إن عنده نفس الرقم
         if (Math.random() > .4 || !p.cards.some(x => x.k.includes(S.turn) && x.r === was && val(x) > 0)) return this.end();
