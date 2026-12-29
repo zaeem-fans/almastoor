@@ -2,7 +2,7 @@
 import os,json,re,sys
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 rd=lambda f:open(f,encoding='utf8').read()
-VER='53' # زيده مع كل تحديث: الجوالات تحدّث نفسها بناءً عليه
+VER='54' # زيده مع كل تحديث: الجوالات تحدّث نفسها بناءً عليه
 t=rd('src/app.html').replace('VERSION',VER).replace('<!--GAME-->','<script>\n{\n'+rd('server/engine.js').replace('export ','')+rd('server/games.js').replace('export ','').replace('import { LIMIT, SLOW, RK, N, rnd, shuf, pack, label, decide } from "./engine.js";\n','')+re.sub(r'(?m)^import .*\n','',rd('server/more.js')+rd('server/party.js')+rd('server/jackaroo.js')).replace('export ','')+rd('src/client.js').replace('//MUSIC\n',rd('src/music.js')).replace('//VOICE\n',rd('src/voice.js')).replace('//GAMES\n',rd('src/games.js')).replace('//MORE\n',rd('src/more.js')).replace('//PARTY\n',rd('src/icons.js')+rd('src/party.js')+rd('src/jackaroo.js'))+'}\n</script>')
 if len(sys.argv)>1:open(sys.argv[1],'w',encoding='utf8').write(t)
 A='U+0600-06FF,U+0750-077F,U+0870-088E,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC'
