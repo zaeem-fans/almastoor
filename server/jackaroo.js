@@ -50,7 +50,6 @@ export function jMoves(m, seat, card, canBurn) {
   const o = jCtrl(m, seat), r = card.r, list = [], add = (k, a, after, more) => list.push({ c: card.id, k, a, after, ...more });
   if (r === '10' && canBurn) list.push({ c: card.id, k: 'burn', after: m });
   if (r === 'A' || r === 'K') { const x = jOut(m, o); if (x) add('out', o * 4 + x.i, x.out); }
-  if (r === 'K') return list;
   if (r === 'J') {
     for (let i = 0; i < 4; i++) { const d = m[o][i]; if (!jOn(d) || jSafe(d)) continue;
       for (let p = 0; p < 4; p++) if (p !== o) for (let j = 0; j < 4; j++) { const e = m[p][j]; if (jOn(e) && !jSafe(e)) add('swap', o * 4 + i, jSwap(m, o * 4 + i, p * 4 + j), { b: p * 4 + j }); } }
@@ -66,7 +65,7 @@ export function jMoves(m, seat, card, canBurn) {
     return list;
   }
   if (r === '5') for (let p = 0; p < 4; p++) if (p !== o) for (let j = 0; j < 4; j++) { const d = m[p][j]; if (!jOn(d) || jSafe(d)) continue; const x = jRing(m, p, j, 5); if (x) add('go', p * 4 + j, x, { n: 5 }); }
-  const steps = r === 'A' ? [1, 11] : r === '4' ? [-4] : [r === 'Q' ? 12 : +r];
+  const steps = r === 'A' ? [1, 11] : r === '4' ? [-4] : [r === 'K' ? 13 : r === 'Q' ? 12 : +r];
   for (const n of steps) for (let i = 0; i < 4; i++) { const x = jWalk(m, o, i, n); if (x) add('go', o * 4 + i, x, { n }); }
   return list;
 }
@@ -76,12 +75,12 @@ export class Jackaroo extends Table {
   deal(list, prev) {
     const names = ['سالم', 'حمدان', 'راشد', 'مبارك'].filter(n => !list.some(x => x.n === n));
     list = list.slice(0, 4); while (list.length < 4) list.push({ n: names.shift(), b: true });
-    this.start(list, prev, [], { m: [0, 1, 2, 3].map(() => [-1, -1, -1, -1]), deck: [], moved: [], seq: 0 });
+    this.start(list, prev, [], { m: [0, 1, 2, 3].map(() => [-1, -1, -1, -1]), deck: [], rounds: 0, moved: [], seq: 0 });
     const S = this.S; S.turn = rnd(4); this.hand(); S.ev = `${N(S.turn)} يبدأ|فريقك اللي قبالك`; this.begin(true);
   }
   hand() {
-    const S = this.S; if (S.deck.length < 16) { S.deck = shuf(pack().map(c => ({ ...c, id: ++S.ids }))); S.pile = []; }
-    S.p.forEach(x => { x.cards = S.deck.splice(-4, 4); });
+    const S = this.S; const k = (S.rounds || 0) % 3, n = k ? 4 : 5; if (!k) { S.deck = shuf(pack().filter(c => c.r !== 'JK').map(c => ({ ...c, id: ++S.ids }))); S.pile = []; }
+    S.p.forEach(x => { x.cards = S.deck.splice(-n, n); }); S.rounds = (S.rounds || 0) + 1;
   }
   moves() {
     const S = this.S, canBurn = S.p[(S.turn + 1) % 4].cards.length > 0, all = this.cur.cards.flatMap(c => jMoves(S.m, S.turn, c, canBurn));
