@@ -16,7 +16,6 @@ const jDefs='<defs><linearGradient id="jbg" x1="0" y1="0" x2="1" y2="1"><stop st
 function jBoard(pickable,sel){
   const me=V.me,line=JV.map(p=>jTurn(p,me).join(',')).join(' ');
   let s=jDefs+'<rect width="340" height="340" rx="22" fill="url(#jbg)"/><rect x="6" y="6" width="328" height="328" rx="18" fill="none" stroke="url(#jgold)" stroke-width="3"/>';
-  for(const[x,y]of[[40,40],[300,40],[40,300],[300,300]])s+=`<path d="M${x} ${y-16}l16 16-16 16-16-16z" fill="none" stroke="url(#jgold)" stroke-width="2"/>`+jc([x,y],4,'url(#jgold)');
   s+=`<polyline points="${line}" fill="none" stroke="url(#jgold)" stroke-width="19" stroke-linejoin="round"/>`;
   JP.forEach(p=>s+=jc(jTurn(p,me),5,'#050406','#5a5058',1));
   const top=V.under[0];
