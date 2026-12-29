@@ -76,7 +76,7 @@ button.c.pick:hover{transform:translateY(-5px)}
 <div class="sadu"></div>
 <header><button id="bQuit" hidden>خروج</button><h1 id="ttl">المستور</h1><div><button id="bMus"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button><button id="bSnd"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path id="waves"/></svg></button><button id="bBoard" hidden>الجدول</button><button id="bRules">القوانين</button><button id="bInst" class="go" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M5 20h14"/></svg>ثبّت</button></div></header>
 <main id="m"></main>
-<nav id="tabs" data-v="48" aria-label="الأقسام" hidden><button data-t="games"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الألعاب</button><button data-t="log"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>النتايج</button><button data-t="join"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>ادخل غرفة</button><button data-t="me"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>حسابي</button></nav>
+<nav id="tabs" data-v="49" aria-label="الأقسام" hidden><button data-t="games"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الألعاب</button><button data-t="log"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>النتايج</button><button data-t="join"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>ادخل غرفة</button><button data-t="me"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>حسابي</button></nav>
 </div>
 
 <style>
@@ -142,7 +142,7 @@ button:disabled{opacity:.5;cursor:default}
 .apps{width:100%;max-width:min(400px,62dvh);margin:18px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px 10px}
 .apps button{background:none;padding:0;border-radius:18px;display:grid;gap:8px;justify-items:center;align-content:start}
 .apps .app{width:88%}.apps b{font-size:15px;font-weight:600;white-space:nowrap}
-.jk .pl{background:var(--p);color:#fff}.jk{display:flex;flex-direction:column;align-items:center;gap:6px}.jps{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:100%;max-width:480px}.jp{position:relative;background:var(--deep);border-radius:12px;padding:3px 2px;text-align:center;border-bottom:5px solid var(--p);outline:1px solid #fff3}.jp.on{outline:3px solid var(--gold)}.jp.gone{opacity:.55}.jp b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jp small{display:block;font-size:11px;color:var(--soft)}.jboard{width:min(100%,480px,calc(100dvh - 372px));min-width:260px;aspect-ratio:1;direction:ltr}.jk .fan2{flex:none}.jk .acts{min-height:46px;margin:0;flex-wrap:wrap;justify-content:center}
+.jk .pl{background:var(--p);color:#fff}.jk{display:flex;flex-direction:column;align-items:center;gap:6px}.jps{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:100%;max-width:480px}.jp{position:relative;background:var(--deep);border-radius:12px;padding:3px 2px;text-align:center;border-bottom:5px solid var(--p);outline:1px solid #fff3}.jp.on{outline:3px solid var(--gold)}.jp.gone{opacity:.55}.jp b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jp small{display:block;font-size:11px;color:var(--soft)}.jboard{width:min(100%,480px,calc(100dvh - 416px));min-width:260px;aspect-ratio:1;direction:ltr}.jk .fan2{flex:none}.jk .acts{min-height:46px;margin:0;flex-wrap:wrap;justify-content:center}
 .gp{width:100%;max-width:440px;margin:auto;text-align:center;display:grid;justify-items:center;gap:8px}.gp>.app{width:clamp(112px,20dvh,168px)}.gp h2{font-size:clamp(46px,14vw,62px);margin-top:10px}.gp p{margin:0;color:var(--soft)}.chip{background:var(--deep);border-radius:99px;padding:4px 14px;font-size:14px}
 .modes{width:100%;display:grid;gap:12px;margin-top:18px}.modes button{border-radius:22px;padding:14px 18px;display:flex;align-items:center;gap:16px;text-align:start;box-shadow:0 6px 14px #0004}.modes svg{width:56px;height:56px;flex:none}.modes b{display:block;font:400 28px/1.1 Lalezar,Tahoma,sans-serif}.modes small{font-size:14px;font-weight:400;opacity:.8}
 .sub .ico .app{width:clamp(76px,12dvh,104px);margin:auto}.sub h2{font-size:clamp(34px,10.5vw,48px)}
@@ -765,6 +765,16 @@ function jWalk(m, o, i, n) {
   }
   const out = jCopy(m); out[o][i] = nd; if (kill) out[kill.o][kill.i] = -1; return out;
 }
+function jRing(m, o, i, n) {
+  const d = m[o][i]; let nd = d, kill = null;
+  for (let t = 1; t <= n; t++) {
+    nd = d + t > 72 ? d + t - 72 : d + t;
+    const hit = jAt(m, jAbs(o, nd), o * 4 + i); if (!hit) continue;
+    if (jSafe(hit.d)) return null;
+    if (t === n) kill = hit;
+  }
+  const out = jCopy(m); out[o][i] = nd; if (kill) out[kill.o][kill.i] = -1; return out;
+}
 function jOut(m, o) {
   const i = m[o].indexOf(-1); if (i < 0) return null;
   const hit = jAt(m, jAbs(o, 0)); if (hit && jSafe(hit.d)) return null;
@@ -775,8 +785,9 @@ function jSwap(m, a, b) {
   out[ao][ai] = (y - ao * 18 + 72) % 72; out[bo][bi] = (x - bo * 18 + 72) % 72; return out;
 }
 // كل الحركات المسموحة لكرت واحد
-function jMoves(m, seat, card) {
+function jMoves(m, seat, card, canBurn) {
   const o = jCtrl(m, seat), r = card.r, list = [], add = (k, a, after, more) => list.push({ c: card.id, k, a, after, ...more });
+  if (r === '10' && canBurn) list.push({ c: card.id, k: 'burn', after: m });
   if (r === 'A' || r === 'K') { const x = jOut(m, o); if (x) add('out', o * 4 + x.i, x.out); }
   if (r === 'K') return list;
   if (r === 'J') {
@@ -793,6 +804,7 @@ function jMoves(m, seat, card) {
     }
     return list;
   }
+  if (r === '5') for (let p = 0; p < 4; p++) if (p !== o) for (let j = 0; j < 4; j++) { const d = m[p][j]; if (!jOn(d) || jSafe(d)) continue; const x = jRing(m, p, j, 5); if (x) add('go', p * 4 + j, x, { n: 5 }); }
   const steps = r === 'A' ? [1, 11] : r === '4' ? [-4] : [r === 'Q' ? 12 : +r];
   for (const n of steps) for (let i = 0; i < 4; i++) { const x = jWalk(m, o, i, n); if (x) add('go', o * 4 + i, x, { n }); }
   return list;
@@ -811,7 +823,7 @@ class Jackaroo extends Table {
     S.p.forEach(x => { x.cards = S.deck.splice(-4, 4); });
   }
   moves() {
-    const S = this.S, all = this.cur.cards.flatMap(c => jMoves(S.m, S.turn, c));
+    const S = this.S, canBurn = S.p[(S.turn + 1) % 4].cards.length > 0, all = this.cur.cards.flatMap(c => jMoves(S.m, S.turn, c, canBurn));
     return all.length ? all : this.cur.cards.map(c => ({ c: c.id, k: 'drop', after: S.m }));
   }
   begin() {
@@ -819,16 +831,20 @@ class Jackaroo extends Table {
   }
   play(x, late) {
     const S = this.S, l = this.cur.cards, c = l.splice(l.findIndex(y => y.id === x.c), 1)[0], before = S.m;
+    const v = (S.turn + 1) % 4, burnt = x.k === 'burn' ? S.p[v].cards.splice(rnd(S.p[v].cards.length), 1)[0] : null;
+    if (burnt) S.pile.push(burnt);
     S.m = x.after; S.pile.push(c); S.src = S.turn; S.seq++;
     S.moved = []; for (let o = 0; o < 4; o++) for (let i = 0; i < 4; i++) if (before[o][i] !== S.m[o][i]) S.moved.push({ id: o * 4 + i, from: before[o][i] });
     const ate = S.moved.filter(q => S.m[q.id >> 2][q.id & 3] < 0).map(q => N(q.id >> 2));
     S.ev = `${late ? 'خلص الوقت! ' : ''}${N(S.turn)} ${x.k === 'drop' ? 'ما عنده حركة، رمى' : 'لعب'} ${tag(c)}${ate.length ? `|أكل حجر ${ate.join(' و')}!` : x.k === 'out' ? '|طلّع حجر' : x.k === 'swap' ? '|بدّل مكانين' : x.k === 'split' ? `|قسمها ${x.n} و ${7 - x.n}` : ''}`;
+    if (burnt) S.ev = `${late ? 'خلص الوقت! ' : ''}${N(S.turn)} لعب ${tag(c)}|حرق ${tag(burnt)} من ${N(v)}`;
     const team = S.turn % 2; if (jDone(S.m[team]) && jDone(S.m[team + 2])) return this.win(team);
     S.phase = 'pause'; this.later('advance', 1700); this.sync();
   }
   advance() {
     const S = this.S; S.turn = (S.turn + 1) % 4;
     if (S.p.every(x => !x.cards.length)) this.hand();
+    while (!this.cur.cards.length) S.turn = (S.turn + 1) % 4;
     this.begin();
   }
   win(team) {
@@ -843,7 +859,7 @@ class Jackaroo extends Table {
     if (x) this.play(x);
   }
   choose(late) {
-    const S = this.S, rate = x => jScore(x.after, S.turn) + rnd(18) - (x.k === 'drop' && 'AKJ'.includes(this.cur.cards.find(c => c.id === x.c).r) ? 30 : 0);
+    const S = this.S, rate = x => jScore(x.after, S.turn) + rnd(18) + (x.k === 'burn' ? 8 : 0) - (x.k === 'drop' && 'AKJ'.includes(this.cur.cards.find(c => c.id === x.c).r) ? 30 : 0);
     this.play(this.moves().map(x => [rate(x), x]).sort((a, b) => b[0] - a[0])[0][1], late);
   }
   bot() { this.choose(false); }
@@ -1183,7 +1199,10 @@ function tableJ(){
           const seen=new Set();acts=first.map(x=>{const key=x.k==='out'?'out':x.n;if(seen.has(key))return '';seen.add(key);
             return x.k==='split'?`<button data-a="jn" data-i="${x.n}">${x.n}</button>`:go(x,x.k==='out'?'طلّعه':x.n<0?'4 ورا':`امشِ ${x.n}`)}).join('')}
         acts+='<button data-a="jback">رجوع</button>';
-      }else{list.forEach(x=>pickable.add(x.a));todo='اضغط الحجر المضوّي'}
+      }else{
+        const burn=list.find(x=>x.k==='burn'),mv=list.filter(x=>x!==burn);mv.forEach(x=>pickable.add(x.a));todo='اضغط الحجر المضوّي';
+        if(burn){todo=mv.length?'اضغط الحجر أو احرق':'احرق كرت';acts=go(burn,`احرق كرت ${esc(V.p[(V.me+1)%4].n)}`)}
+      }
     }
   }else if(V.phase==='bot'||V.phase==='turn'){ev=V.ev.replace('|',' ');todo=`دور §${V.turn}§`}
   if(can.moves&&V.ctrl!==V.me)ev='خلصت أحجارك، تحرّك أحجار فريقك';
@@ -1217,6 +1236,8 @@ RULES.j=`<h2>قوانين الجاكارو</h2>
 <p><b>دورك:</b> اختر كرت، وبعدين الحجر. إذا عندك حركة لازم تلعبها، وإذا ما عندك ترمي كرت.</p>
 <p><b>A:</b> تطلّع حجر، أو تمشي 1 أو 11. <b>K:</b> تطلّع حجر.</p>
 <p><b>J:</b> تبدّل مكان حجرك مع حجر لاعب ثاني. <b>7:</b> تمشيها لحجر واحد أو تقسمها على حجرين.</p>
+<p><b>10:</b> تمشي 10، أو تحرق كرت عشوائي من اللاعب اللي بعدك.</p>
+<p><b>5:</b> تمشي 5 بحجرك، أو بأي حجر في الميدان، إلا اللي واقف على بيسه.</p>
 <p><b>4:</b> ترجع 4 خطوات ورا. <b>Q:</b> 12. <b>الباقي:</b> برقمه.</p>
 <p><b>الأكل:</b> إذا وقفت على حجر يرجع بيته. واللي على بيسه ما ينأكل ولا ينتخطى ولا يتبدّل.</p>
 <p><b>الأمان:</b> تدخله بالعدد المضبوط، وما تنط فوق حجرك فيه.</p>

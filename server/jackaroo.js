@@ -26,6 +26,16 @@ export function jWalk(m, o, i, n) {
   }
   const out = jCopy(m); out[o][i] = nd; if (kill) out[kill.o][kill.i] = -1; return out;
 }
+function jRing(m, o, i, n) {
+  const d = m[o][i]; let nd = d, kill = null;
+  for (let t = 1; t <= n; t++) {
+    nd = d + t > 72 ? d + t - 72 : d + t;
+    const hit = jAt(m, jAbs(o, nd), o * 4 + i); if (!hit) continue;
+    if (jSafe(hit.d)) return null;
+    if (t === n) kill = hit;
+  }
+  const out = jCopy(m); out[o][i] = nd; if (kill) out[kill.o][kill.i] = -1; return out;
+}
 function jOut(m, o) {
   const i = m[o].indexOf(-1); if (i < 0) return null;
   const hit = jAt(m, jAbs(o, 0)); if (hit && jSafe(hit.d)) return null;
@@ -36,8 +46,9 @@ function jSwap(m, a, b) {
   out[ao][ai] = (y - ao * 18 + 72) % 72; out[bo][bi] = (x - bo * 18 + 72) % 72; return out;
 }
 // كل الحركات المسموحة لكرت واحد
-export function jMoves(m, seat, card) {
+export function jMoves(m, seat, card, canBurn) {
   const o = jCtrl(m, seat), r = card.r, list = [], add = (k, a, after, more) => list.push({ c: card.id, k, a, after, ...more });
+  if (r === '10' && canBurn) list.push({ c: card.id, k: 'burn', after: m });
   if (r === 'A' || r === 'K') { const x = jOut(m, o); if (x) add('out', o * 4 + x.i, x.out); }
   if (r === 'K') return list;
   if (r === 'J') {
@@ -54,6 +65,7 @@ export function jMoves(m, seat, card) {
     }
     return list;
   }
+  if (r === '5') for (let p = 0; p < 4; p++) if (p !== o) for (let j = 0; j < 4; j++) { const d = m[p][j]; if (!jOn(d) || jSafe(d)) continue; const x = jRing(m, p, j, 5); if (x) add('go', p * 4 + j, x, { n: 5 }); }
   const steps = r === 'A' ? [1, 11] : r === '4' ? [-4] : [r === 'Q' ? 12 : +r];
   for (const n of steps) for (let i = 0; i < 4; i++) { const x = jWalk(m, o, i, n); if (x) add('go', o * 4 + i, x, { n }); }
   return list;
@@ -72,7 +84,7 @@ export class Jackaroo extends Table {
     S.p.forEach(x => { x.cards = S.deck.splice(-4, 4); });
   }
   moves() {
-    const S = this.S, all = this.cur.cards.flatMap(c => jMoves(S.m, S.turn, c));
+    const S = this.S, canBurn = S.p[(S.turn + 1) % 4].cards.length > 0, all = this.cur.cards.flatMap(c => jMoves(S.m, S.turn, c, canBurn));
     return all.length ? all : this.cur.cards.map(c => ({ c: c.id, k: 'drop', after: S.m }));
   }
   begin() {
@@ -80,16 +92,20 @@ export class Jackaroo extends Table {
   }
   play(x, late) {
     const S = this.S, l = this.cur.cards, c = l.splice(l.findIndex(y => y.id === x.c), 1)[0], before = S.m;
+    const v = (S.turn + 1) % 4, burnt = x.k === 'burn' ? S.p[v].cards.splice(rnd(S.p[v].cards.length), 1)[0] : null;
+    if (burnt) S.pile.push(burnt);
     S.m = x.after; S.pile.push(c); S.src = S.turn; S.seq++;
     S.moved = []; for (let o = 0; o < 4; o++) for (let i = 0; i < 4; i++) if (before[o][i] !== S.m[o][i]) S.moved.push({ id: o * 4 + i, from: before[o][i] });
     const ate = S.moved.filter(q => S.m[q.id >> 2][q.id & 3] < 0).map(q => N(q.id >> 2));
     S.ev = `${late ? 'خلص الوقت! ' : ''}${N(S.turn)} ${x.k === 'drop' ? 'ما عنده حركة، رمى' : 'لعب'} ${tag(c)}${ate.length ? `|أكل حجر ${ate.join(' و')}!` : x.k === 'out' ? '|طلّع حجر' : x.k === 'swap' ? '|بدّل مكانين' : x.k === 'split' ? `|قسمها ${x.n} و ${7 - x.n}` : ''}`;
+    if (burnt) S.ev = `${late ? 'خلص الوقت! ' : ''}${N(S.turn)} لعب ${tag(c)}|حرق ${tag(burnt)} من ${N(v)}`;
     const team = S.turn % 2; if (jDone(S.m[team]) && jDone(S.m[team + 2])) return this.win(team);
     S.phase = 'pause'; this.later('advance', 1700); this.sync();
   }
   advance() {
     const S = this.S; S.turn = (S.turn + 1) % 4;
     if (S.p.every(x => !x.cards.length)) this.hand();
+    while (!this.cur.cards.length) S.turn = (S.turn + 1) % 4;
     this.begin();
   }
   win(team) {
@@ -104,7 +120,7 @@ export class Jackaroo extends Table {
     if (x) this.play(x);
   }
   choose(late) {
-    const S = this.S, rate = x => jScore(x.after, S.turn) + rnd(18) - (x.k === 'drop' && 'AKJ'.includes(this.cur.cards.find(c => c.id === x.c).r) ? 30 : 0);
+    const S = this.S, rate = x => jScore(x.after, S.turn) + rnd(18) + (x.k === 'burn' ? 8 : 0) - (x.k === 'drop' && 'AKJ'.includes(this.cur.cards.find(c => c.id === x.c).r) ? 30 : 0);
     this.play(this.moves().map(x => [rate(x), x]).sort((a, b) => b[0] - a[0])[0][1], late);
   }
   bot() { this.choose(false); }

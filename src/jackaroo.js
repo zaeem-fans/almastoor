@@ -56,7 +56,10 @@ function tableJ(){
           const seen=new Set();acts=first.map(x=>{const key=x.k==='out'?'out':x.n;if(seen.has(key))return '';seen.add(key);
             return x.k==='split'?`<button data-a="jn" data-i="${x.n}">${x.n}</button>`:go(x,x.k==='out'?'طلّعه':x.n<0?'4 ورا':`امشِ ${x.n}`)}).join('')}
         acts+='<button data-a="jback">رجوع</button>';
-      }else{list.forEach(x=>pickable.add(x.a));todo='اضغط الحجر المضوّي'}
+      }else{
+        const burn=list.find(x=>x.k==='burn'),mv=list.filter(x=>x!==burn);mv.forEach(x=>pickable.add(x.a));todo='اضغط الحجر المضوّي';
+        if(burn){todo=mv.length?'اضغط الحجر أو احرق':'احرق كرت';acts=go(burn,`احرق كرت ${esc(V.p[(V.me+1)%4].n)}`)}
+      }
     }
   }else if(V.phase==='bot'||V.phase==='turn'){ev=V.ev.replace('|',' ');todo=`دور §${V.turn}§`}
   if(can.moves&&V.ctrl!==V.me)ev='خلصت أحجارك، تحرّك أحجار فريقك';
@@ -90,6 +93,8 @@ RULES.j=`<h2>قوانين الجاكارو</h2>
 <p><b>دورك:</b> اختر كرت، وبعدين الحجر. إذا عندك حركة لازم تلعبها، وإذا ما عندك ترمي كرت.</p>
 <p><b>A:</b> تطلّع حجر، أو تمشي 1 أو 11. <b>K:</b> تطلّع حجر.</p>
 <p><b>J:</b> تبدّل مكان حجرك مع حجر لاعب ثاني. <b>7:</b> تمشيها لحجر واحد أو تقسمها على حجرين.</p>
+<p><b>10:</b> تمشي 10، أو تحرق كرت عشوائي من اللاعب اللي بعدك.</p>
+<p><b>5:</b> تمشي 5 بحجرك، أو بأي حجر في الميدان، إلا اللي واقف على بيسه.</p>
 <p><b>4:</b> ترجع 4 خطوات ورا. <b>Q:</b> 12. <b>الباقي:</b> برقمه.</p>
 <p><b>الأكل:</b> إذا وقفت على حجر يرجع بيته. واللي على بيسه ما ينأكل ولا ينتخطى ولا يتبدّل.</p>
 <p><b>الأمان:</b> تدخله بالعدد المضبوط، وما تنط فوق حجرك فيه.</p>
