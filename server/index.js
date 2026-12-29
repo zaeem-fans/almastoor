@@ -5,7 +5,7 @@ import { Shayeb, Kathab, KINDS } from "./games.js";
 import { Jackaroo } from "./jackaroo.js";
 import { Hokm, Memory } from "./party.js";
 const PLAY = { m: Game, s: Shayeb, k: Kathab, c: Hokm, d: Memory, j: Jackaroo };
-const MAX = 10, KEEP = 30 * 60e3;
+const MAX = 10, KEEP = 30 * 60e3, JSEAT = [0, 2, 1, 3];
 
 export class Room extends DurableObject {
   constructor(ctx, env) {
@@ -13,7 +13,7 @@ export class Room extends DurableObject {
     ctx.blockConcurrencyWhile(async () => {
       this.r = await ctx.storage.get("r") || null;
       if (this.r && !PLAY[this.r.kind || "m"]) { this.r.kind = "m"; this.r.S = null; } // غرفة على لعبة انحذفت
-      if (this.r) { this.r.ps.forEach(p => p.on = false); if (this.r.S) { this.game(); this.g.S = this.r.S; this.g.S.p.forEach((x, i) => { if (this.r.ps[i]) x.away = true; }); } }
+      if (this.r) { this.r.ps.forEach(p => p.on = false); if (this.r.S) { this.game(); this.g.S = this.r.S; this.g.S.p.forEach((x, i) => { if (this.r.ps[i] && !this.r.ps[i].left) x.away = true; }); } }
     });
   }
   game() { this.g = new (PLAY[this.r.kind] || Game)({ online: true, sync: () => { this.r.S = this.g.S; this.push(); } }); }
@@ -73,7 +73,7 @@ export class Room extends DurableObject {
     if (r.S && i < r.S.p.length) this.g.setAway(i, true); else this.push();
   }
   async alarm() { if (this.ws.size && this.r?.ps.some(p => p.on)) return; this.g?.stop(); this.r = this.g = null; await this.ctx.storage.deleteAll(); }
-  toLobby() { const r = this.r; this.g?.stop(); clearInterval(this.iv); this.iv = 0; this.g = null; r.S = null; r.ps = r.ps.filter(p => !p.left && p.on); r.bots = Math.min(r.bots, this.cap() - r.ps.length); this.push(); }
+  toLobby() { const r = this.r; this.g?.stop(); clearInterval(this.iv); this.iv = 0; this.g = null; r.S = null; if (r.kind === "j" && r.ps.length >= 4) r.ps = [...JSEAT.map(i => r.ps[i]), ...r.ps.slice(4)]; r.ps = r.ps.filter(p => !p.left && p.on); r.bots = Math.min(r.bots, this.cap() - r.ps.length); this.push(); }
   msg(ws, data) {
     const c = this.ws.get(ws); if (!c || typeof data !== "string" || data.length > (data.startsWith('{"a":"v"') ? 12000 : 600)) return;
     let m; try { m = JSON.parse(data); } catch { return; } if (!m || typeof m !== "object") return;
@@ -97,7 +97,13 @@ export class Room extends DurableObject {
       if (!r.S && m.a === "bots" && Number.isInteger(m.n)) { r.bots = Math.max(0, Math.min(this.cap() - r.ps.length, m.n)); return this.push(); }
       if (!r.S && m.a === "start" && r.ps.length + r.bots >= KINDS[r.kind || "m"].min) {
         const names = ["سالم", "حمدان", "راشد", "مبارك", "خليفة", "سيف", "عبيد", "مطر", "ناصر", "سعيد"].filter(n => !r.ps.some(p => p.n === n));
-        this.game(); this.g.deal([...r.ps.map(p => ({ n: p.n, away: !p.on })), ...names.slice(0, r.bots).map(n => ({ n, b: true }))]); return this.clock();
+        this.game();
+        if (r.kind === "j") {
+          const seats = [null, null, null, null]; r.ps.slice(0, 4).forEach((p, k) => seats[JSEAT[k]] = p);
+          r.ps = seats.map(p => p || { id: "", n: names.shift(), on: false, left: true });
+          this.g.deal(r.ps.map(p => p.left ? { n: p.n, b: true } : { n: p.n, away: !p.on }));
+        } else this.g.deal([...r.ps.map(p => ({ n: p.n, away: !p.on })), ...names.slice(0, r.bots).map(n => ({ n, b: true }))]);
+        return this.clock();
       }
       if (r.S && m.a === "next") return this.next();
       if (r.S?.phase === "end" && m.a === "lobby") return this.toLobby();

@@ -303,7 +303,7 @@ function lobby(){
   <button class="go" data-a="share">أرسل الدعوة</button>
   ${micBtn('wide-b')}
   <h3>اللاعبين (${tot} من ${KINDS[kind].max||10})</h3><ul class="${tot>4?'two':''}">${l.ps.map((p,i)=>`<li data-s="${i}"><span class="pl" style="--p:${COL[i]}">${esc(p.n)}</span><small>${p.host?'صاحب الغرفة':''}${p.on?'':' غايب'}${i===l.me?' (أنت)':''}</small>${i===l.me?'':mark(i)}</li>`).join('')}${Array.from({length:l.bots},(_,i)=>`<li><span class="pl" style="--p:${COL[l.ps.length+i]}">بوت</span></li>`).join('')}</ul>
-  ${kind==='j'?'<p>الأول والثالث فريق، والثاني والرابع فريق. والناقص تكمّله البوتات</p>':''}
+  ${kind==='j'?'<p>صاحب الغرفة وأول واحد يدخل بعده فريق واحد. والناقص تكمّله البوتات</p>':''}
   ${l.host?`<div class="step"><span>عدد البوتات</span><button data-a="bots" data-i="${l.bots-1}" ${l.bots<1?'disabled':''} aria-label="انقص بوت">−</button><b>${l.bots}</b><button data-a="bots" data-i="${l.bots+1}" ${tot>=(KINDS[kind].max||10)?'disabled':''} aria-label="زيد بوت">+</button></div>
   <button class="go" data-a="begin" ${tot<KINDS[kind].min?'disabled':''}>${tot<KINDS[kind].min?(KINDS[kind].min>2?`${KINDS[kind].name} تبي 3 على الأقل`:'ننتظر لاعب ثاني'):'ابدأ اللعب'}</button>`:`<p>ننتظر ${esc(l.hostName||'صاحب الغرفة')} يبدأ اللعب...</p>`}</div>`;
 }
