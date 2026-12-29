@@ -74,7 +74,7 @@ button.c.pick:hover{transform:translateY(-5px)}
 <div class="sadu"></div>
 <header><button id="bQuit" hidden>خروج</button><h1 id="ttl">المستور</h1><div><button id="bMus"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button><button id="bSnd"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path id="waves"/></svg></button><button id="bBoard" hidden>الجدول</button><button id="bRules">القوانين</button><button id="bInst" class="go" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M5 20h14"/></svg>ثبّت</button></div></header>
 <main id="m"></main>
-<nav id="tabs" data-v="55" aria-label="الأقسام" hidden><button data-t="games"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الألعاب</button><button data-t="log"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>النتايج</button><button data-t="join"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>ادخل غرفة</button><button data-t="me"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>حسابي</button></nav>
+<nav id="tabs" data-v="56" aria-label="الأقسام" hidden><button data-t="games"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الألعاب</button><button data-t="log"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>النتايج</button><button data-t="join"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>ادخل غرفة</button><button data-t="me"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>حسابي</button></nav>
 </div>
 
 <style>
@@ -740,11 +740,12 @@ class Memory extends Turns {
 
 // الجاكارو بالقوانين الأساسية: 4 لاعبين فريقين (0 و2 ضد 1 و3). نفس واجهة Table في games.js
 
-// مكان كل حجر d من منظور صاحبه: -1 البيت، 0..72 المسار (0 و72 هي بيسه)، 73..76 الأمان
+// مكان كل حجر d من منظور صاحبه: -1 البيت، 1..72 المسار، 73..76 الأمان. 72 مدخل الأمان، و JEXIT نقطة الطلوع بعده
+const JEXIT = 3;
 const JTIME = 30;
 const jAbs = (o, d) => (o * 18 + d) % 72;
 const jOn = d => d >= 0 && d <= 72;
-const jSafe = d => d === 0 || d === 72; // على بيسه: ما ينتخطى ولا ينأكل ولا يتبدّل
+const jSafe = d => d === JEXIT; // على نقطة الطلوع: ما ينتخطى ولا ينأكل ولا يتبدّل
 const jAt = (m, a, skip) => { for (let o = 0; o < 4; o++) for (let i = 0; i < 4; i++) { const d = m[o][i]; if (o * 4 + i !== skip && jOn(d) && jAbs(o, d) === a) return { o, i, d }; } return null; };
 const jDone = l => l.every(d => d > 72);
 const jCtrl = (m, seat) => jDone(m[seat]) ? (seat + 2) % 4 : seat;
@@ -755,7 +756,7 @@ function jWalk(m, o, i, n) {
   const d = m[o][i], id = o * 4 + i, back = n < 0; if (d < 0 || (back && d > 72) || (!back && d + n > 76)) return null;
   let kill = null, nd = d;
   for (let t = 1; t <= Math.abs(n); t++) {
-    nd = back ? (nd - 1 + 72) % 72 : d + t;
+    nd = back ? (nd - 2 + 72) % 72 + 1 : d + t;
     if (nd > 72) { if (m[o].some((x, k) => k !== i && x === nd)) return null; continue; }
     const hit = jAt(m, jAbs(o, nd), id); if (!hit) continue;
     if (jSafe(hit.d)) return null;
@@ -775,12 +776,12 @@ function jRing(m, o, i, n) {
 }
 function jOut(m, o) {
   const i = m[o].indexOf(-1); if (i < 0) return null;
-  const hit = jAt(m, jAbs(o, 0)); if (hit && jSafe(hit.d)) return null;
-  const out = jCopy(m); out[o][i] = 0; if (hit) out[hit.o][hit.i] = -1; return { out, i };
+  const hit = jAt(m, jAbs(o, JEXIT)); if (hit && jSafe(hit.d)) return null;
+  const out = jCopy(m); out[o][i] = JEXIT; if (hit) out[hit.o][hit.i] = -1; return { out, i };
 }
 function jSwap(m, a, b) {
   const [ao, ai, bo, bi] = [a >> 2, a & 3, b >> 2, b & 3], x = jAbs(ao, m[ao][ai]), y = jAbs(bo, m[bo][bi]), out = jCopy(m);
-  out[ao][ai] = (y - ao * 18 + 72) % 72; out[bo][bi] = (x - bo * 18 + 72) % 72; return out;
+  out[ao][ai] = (y - ao * 18 + 71) % 72 + 1; out[bo][bi] = (x - bo * 18 + 71) % 72 + 1; return out;
 }
 // كل الحركات المسموحة لكرت واحد
 function jMoves(m, seat, card, canBurn) {
@@ -806,7 +807,7 @@ function jMoves(m, seat, card, canBurn) {
   for (const n of steps) for (let i = 0; i < 4; i++) { const x = jWalk(m, o, i, n); if (x) add('go', o * 4 + i, x, { n }); }
   return list;
 }
-const jScore = (m, seat) => m.reduce((s, l, o) => s + (o % 2 === seat % 2 ? 1 : -.8) * l.reduce((a, d) => a + (d < 0 ? -25 : d > 72 ? 100 + d - 72 : d + (jSafe(d) ? 8 : 0)), 0), 0);
+const jScore = (m, seat) => m.reduce((s, l, o) => s + (o % 2 === seat % 2 ? 1 : -.8) * l.reduce((a, d) => a + (d < 0 ? -25 : d > 72 ? 100 + d - 72 : (d >= JEXIT ? d - JEXIT : d + 72 - JEXIT) + (jSafe(d) ? 8 : 0)), 0), 0);
 
 class Jackaroo extends Table {
   deal(list, prev) {
@@ -1161,7 +1162,7 @@ function jBoard(pickable,sel){
   const top=V.under[0];
   s+=jc([170,170],26,'#1f1a17')+(top?`<rect x="155" y="149" width="30" height="42" rx="4" fill="#fffdf8"/><text x="170" y="170" text-anchor="middle" font-size="17" font-weight="700" fill="${red(top)?'#c62828':'#17131a'}">${top.r}</text><text x="170" y="186" text-anchor="middle" font-size="15" fill="${red(top)?'#c62828':'#17131a'}">${SU[top.s]}</text>`:'<path d="M170 160l8 10-8 10-8-10z" fill="#e8d5ae"/>');
   for(let o=0;o<4;o++){
-    s+=jc(jTurn(JP[o*18],me),7.5,JC[o],'#fff');
+    s+=jc(jTurn(JP[o*18+3],me),7.5,JC[o],'#fff');
     for(let k=1;k<=4;k++)s+=jc(jTurn(jSafeXY(o,k),me),6.2,'#f6ead0',JC[o]);
     s+=jc(jTurn(jHome(o),me),23,'#f6ead0',JC[o],V.turn===o?5:2);
   }
@@ -1236,9 +1237,9 @@ RULES.j=`<h2>قوانين الجاكارو</h2>
 <p><b>A:</b> تطلّع حجر، أو تمشي 1 أو 11. <b>K:</b> تطلّع حجر، أو تمشي 13.</p>
 <p><b>J:</b> تبدّل مكان حجرك مع حجر لاعب ثاني. <b>7:</b> تمشيها لحجر واحد أو تقسمها على حجرين.</p>
 <p><b>10:</b> تمشي 10، أو تحرق كرت عشوائي من اللاعب اللي بعدك.</p>
-<p><b>5:</b> تمشي 5 بحجرك، أو بأي حجر في الميدان، إلا اللي واقف على بيسه.</p>
+<p><b>5:</b> تمشي 5 بحجرك، أو بأي حجر في الميدان، إلا اللي واقف على نقطة طلوعه.</p>
 <p><b>4:</b> ترجع 4 خطوات ورا. <b>Q:</b> 12. <b>الباقي:</b> برقمه.</p>
-<p><b>الأكل:</b> إذا وقفت على حجر يرجع بيته. واللي على بيسه ما ينأكل ولا ينتخطى ولا يتبدّل.</p>
+<p><b>الأكل:</b> إذا وقفت على حجر يرجع بيته. واللي على نقطة طلوعه (الدائرة الملونة) ما ينأكل ولا ينتخطى ولا يتبدّل.</p>
 <p><b>الأمان:</b> تدخله بالعدد المضبوط، وما تنط فوق حجرك فيه.</p>
 <p><b>إذا خلصت أحجارك:</b> تحرّك أحجار فريقك. <b>الوقت:</b> 30 ثانية.</p>
 <p><b>ممنوع:</b> تقول لخويك وش عندك من ورق، أو تلمّح له بالحركة.</p>`;
