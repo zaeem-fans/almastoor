@@ -72,7 +72,14 @@ export class Room extends DurableObject {
   clock() {
     const on = this.r?.S && this.r.ps.some(p => p.on);
     if (on && !this.iv) { this.g.resume(); this.iv = setInterval(() => { this.g.tick(); const t = Date.now(); for (const [ws, c] of this.ws) if (t - c.at > 70e3) { this.ws.delete(ws); try { ws.close(4002, "idle"); } catch {} if (c.id) this.off(c.id); } }, 1000); }
-    if (!on && this.iv) { clearInterval(this.iv); this.iv = 0; this.g?.stop(); }
+    // الخاين: البوتات تمشي وأماكن اللاعبين توصل للكل
+    if (on && this.g.step && !this.iv2) this.iv2 = setInterval(() => this.walk(), 150);
+    if (!on && this.iv) { clearInterval(this.iv); this.iv = 0; clearInterval(this.iv2); this.iv2 = 0; this.g?.stop(); }
+  }
+  walk() {
+    const g = this.g; if (!g?.step || !this.r?.S) return;
+    const moved = g.step(), snap = g.snap; g.snap = undefined; if (!moved && snap === undefined) return;
+    for (const [ws, c] of this.ws) { const i = this.r.ps.findIndex(p => p.id === c.id && !p.left); if (i >= 0 && i < this.r.S.p.length) this.send(ws, { t: "p", l: g.positions(i), snap: snap === i }); }
   }
   off(id) { // انقطع: مكانه محفوظ، والبوت يلعب عنه لين يرجع
     const r = this.r; if (!r || [...this.ws.values()].some(c => c.id === id)) return;
@@ -82,7 +89,7 @@ export class Room extends DurableObject {
     if (r.S && i < r.S.p.length) this.g.setAway(i, true); else this.push();
   }
   async alarm() { if (this.ws.size && this.r?.ps.some(p => p.on)) return; this.g?.stop(); this.r = this.g = null; await this.ctx.storage.deleteAll(); }
-  toLobby() { const r = this.r; this.g?.stop(); clearInterval(this.iv); this.iv = 0; this.g = null; r.S = null; if (r.kind === "j" && r.ps.length >= 4) r.ps = [...JSEAT.map(i => r.ps[i]), ...r.ps.slice(4)]; r.ps = r.ps.filter(p => !p.left && p.on); r.bots = Math.min(r.bots, this.cap() - r.ps.length); this.push(); }
+  toLobby() { const r = this.r; this.g?.stop(); clearInterval(this.iv); this.iv = 0; clearInterval(this.iv2); this.iv2 = 0; this.g = null; r.S = null; if (r.kind === "j" && r.ps.length >= 4) r.ps = [...JSEAT.map(i => r.ps[i]), ...r.ps.slice(4)]; r.ps = r.ps.filter(p => !p.left && p.on); r.bots = Math.min(r.bots, this.cap() - r.ps.length); this.push(); }
   msg(ws, data) {
     const c = this.ws.get(ws); if (!c || typeof data !== "string" || data.length > (data.startsWith('{"a":"v"') ? 12000 : 600)) return;
     let m; try { m = JSON.parse(data); } catch { return; } if (!m || typeof m !== "object") return;

@@ -41,6 +41,7 @@ function room(code,mk,back){ // back: رجوع تلقائي لغرفة قديم�
     w.onmessage=e=>{
       let m;try{m=JSON.parse(e.data)}catch{return}
       if(m.t==='v')return vsig(m);
+      if(m.t==='p')return kPos(m.l,m.snap);
       if(m.t==='n')return toast(m.x);
       if(m.t==='no'){if(m.e==='taken'){off=true;clearInterval(ping);R=null;return create()}return quit(back&&!ok?'':WHY[m.e]||WHY.bad)}
       if('lgw'.includes(m.t)){
@@ -228,6 +229,7 @@ addEventListener('visibilitychange',renew);addEventListener('pageshow',renew);se
 function render(){
   M.style.removeProperty('--rest');
   if(!V)gvOff();
+  if(!V||V.phase!=='roam')kClose();
   const s=V?(V.phase==='end'?'end':'game'):L||W?'lobby':'home';document.body.className='s-'+s;if(s!=='home')page=R?'on':'bots';$('ttl').textContent=KINDS[kind].name;
   $('bQuit').hidden=s==='home';$('ttl').hidden=s==='home';$('bBoard').hidden=s!=='game'||V.kind==='t';
   if(!R)$('net').hidden=true;

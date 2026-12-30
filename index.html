@@ -51,6 +51,15 @@ body.tabs{--bg:#141117;--deep:#1d1921;--soft:#bfb4c4;background:radial-gradient(
 .kc{display:grid;justify-items:center;align-content:center;gap:4px;width:58px;height:84px;background:#17131a;border:2px solid #d9a93a;border-radius:9px;color:#f3d072}.kc svg{width:32px;height:36px}.kc b{font-size:13px}.kc.bad{color:#ff6b7f}.kcards{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.kvotes{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .kfoot{display:flex;gap:8px;align-items:center;justify-content:center}.kme{display:flex;align-items:center;gap:10px;background:#17131a;border:2px solid #d9a93a;border-radius:14px;padding:6px 14px;min-height:54px;color:#f3d072}.kme svg{width:32px;height:38px}.kme b{font:400 21px/1.3 Lalezar,Tahoma,sans-serif}.kme small{font-size:11px;color:#bfb4c4}.kme.bad{color:#ff6b7f;border-color:#e8364f}
 .kall{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:12px;margin:12px 0}.kall>div{display:grid;justify-items:center;gap:6px}
+.kav{display:block;width:30px;height:36px}.kav svg{width:100%;height:100%}.kmid>.kav{width:80px;height:100px}
+#kmap{position:fixed;inset:0;z-index:8;background:#0b1020;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden;color:#fff}#kmap[hidden]{display:none}#kmap canvas{position:absolute;inset:0;width:100%;height:100%}
+.ktop{position:absolute;inset:calc(8px + env(safe-area-inset-top)) 10px auto;display:flex;gap:8px;align-items:center}.ktop button{background:#000b;color:#fff;border:1px solid #d9a93a88;border-radius:12px;min-height:40px;padding:6px 12px}
+.kprog{flex:1;position:relative;height:28px;background:#000b;border-radius:99px;overflow:hidden;border:1px solid #fff3}.kprog s{position:absolute;inset:0 0 0 auto;background:#2f9e5c;transition:width .3s}.kprog span{position:relative;display:block;text-align:center;font-size:13px;line-height:26px;font-weight:700}
+#klist{position:absolute;top:calc(58px + env(safe-area-inset-top));right:10px;display:grid;gap:1px;background:#0009;border-radius:12px;padding:6px 10px;font-size:11px;pointer-events:none;max-width:46%}#klist b{color:#f3d072;font-size:13px}#klist b.bad{color:#ff6b7f}#klist small{color:#bfb4c4}
+#kmic{position:absolute;top:calc(58px + env(safe-area-inset-top));left:10px}
+#kjoy{position:absolute;left:78px;top:calc(100% - 96px - env(safe-area-inset-bottom));width:112px;height:112px;translate:-50% -50%;border-radius:50%;background:#ffffff14;border:3px solid #ffffff55;pointer-events:none;direction:ltr}#kjoy.on{background:#ffffff24;border-color:#fff9}#kjoy i{position:absolute;left:31px;top:31px;width:44px;height:44px;border-radius:50%;background:#ffffffcc}
+#kbtns{position:absolute;right:10px;bottom:calc(14px + env(safe-area-inset-bottom));width:min(244px,calc(100% - 146px));display:flex;flex-wrap:wrap-reverse;flex-direction:row-reverse;justify-content:flex-start;gap:8px}#kbtns button{width:68px;height:68px;border-radius:50%;padding:0;border:3px solid #ffffff99;color:#fff;font-weight:800;font-size:15px;display:grid;place-content:center;background:#17131a}#kbtns button.big{width:80px;height:80px;font-size:17px}#kbtns .red{background:#8a1620}#kbtns .green{background:#1d6b45}#kbtns .gold{background:#96681a}#kbtns .dk{border-color:#d9a93a;color:#f3d072}#kbtns button:disabled{opacity:.4}#kbtns small{font-size:12px;display:block}#kbtns .pulse:not(:disabled){animation:kpulse .7s ease-in-out infinite alternate}@keyframes kpulse{to{transform:scale(1.1);box-shadow:0 0 22px #fff8}}
+#kpanel{position:absolute;inset:0;background:#000a;display:grid;place-items:center;padding:14px}#kpanel[hidden]{display:none}.kbox{position:relative;width:min(100%,360px);max-height:100%;overflow:auto;background:#2b2733;border:2px solid #d9a93a;border-radius:22px;padding:46px 12px 18px;text-align:center;--soft:#bfb4c4}.kbox h3{margin:0;font:400 24px/1.4 Lalezar,Tahoma,sans-serif}.kbox p{margin:0;color:#bfb4c4}.kx{position:absolute;top:8px;left:8px;width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;background:#0006;color:#fff}.kbox .go{min-width:140px}
 </style>
 </head>
 <body>
@@ -85,7 +94,7 @@ button.c.pick:hover{transform:translateY(-5px)}
 <div class="sadu"></div>
 <header><button id="bQuit" hidden>خروج</button><h1 id="ttl">المستور</h1><div><button id="bMus"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button><button id="bSnd"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path id="waves"/></svg></button><button id="bBoard" hidden>الجدول</button><button id="bRules">القوانين</button><button id="bInst" class="go" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M5 20h14"/></svg>ثبّت</button></div></header>
 <main id="m"></main>
-<nav id="tabs" data-v="66" aria-label="الأقسام" hidden><button data-t="games"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الألعاب</button><button data-t="log"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الترتيب</button><button data-t="join"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>ادخل غرفة</button><button data-t="me"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>حسابي</button></nav>
+<nav id="tabs" data-v="67" aria-label="الأقسام" hidden><button data-t="games"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الألعاب</button><button data-t="log"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الترتيب</button><button data-t="join"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>ادخل غرفة</button><button data-t="me"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>حسابي</button></nav>
 </div>
 
 <style>
@@ -880,118 +889,166 @@ class Jackaroo extends Table {
     return { ...this.common(seat), m: S.m, moved: S.moved, seq: S.seq, ctrl: jCtrl(S.m, seat), winner: S.winner, under: S.pile.slice(-1).map(c => ({ id: c.id, r: c.r, s: c.s })), can: moves ? { moves, ids: [...new Set(moves.map(x => x.c))] } : {} };
   }
 }
-// الخاين: لعبة أدوار بالورق. نفس واجهة Table في games.js
-const KSEC = { night: 25, dawn: 5, mission: 35, reveal: 6, vote: 60, result: 7 };
-const KWIN = 5, KFAIL = 3, KROLE = { x: 'الخاين', d: 'المحقق', g: 'الحارس', w: 'الوفي' };
+// الخاين: غرف وممرات، تمشي وتسوي مهامك، والخاين يطلّع اللي حواليه. نفس الكود في المتصفح (ضد البوتات) وعلى الخادم
+const KROLE = { x: 'الخاين', d: 'المحقق', g: 'الحارس', w: 'الوفي' };
+const KSEC = { intro: 5, meet: 60, result: 7 };
+/* الخريطة */
+const KW = 390, KH = 500, KTOP = 80, KSPEED = 56, KREACH = 30, KNEAR = 34;
+const KROOMS = [['غرفة التحكم', 14, 96, 128, 128], ['الكهرباء', 248, 96, 128, 128], ['الكافتيريا', 120, 262, 150, 130], ['المخزن', 14, 430, 128, 128], ['المختبر', 248, 430, 128, 128]];
+const KHALLS = [[56, 138, 44, 378], [290, 138, 44, 378], [56, 138, 278, 44], [56, 472, 278, 44], [173, 138, 44, 378]];
+const KSPOTS = [[36, 140], [118, 202], [354, 142], [272, 202], [142, 366], [248, 292], [36, 520], [118, 452], [354, 520], [272, 452]];
+const KELEC = 2, KBELL = [195, 327];
+const AREAS = [...KROOMS.map(r => [r[1] + 6, r[2] + 6, r[3] - 12, r[4] - 12]), ...KHALLS];
+const kWalk = (x, y) => AREAS.some(a => x >= a[0] && x <= a[0] + a[2] && y >= a[1] && y <= a[1] + a[3]);
+const kDist = (a, b, c, d) => Math.hypot(a - c, b - d);
+const NODES = [[78, 160], [195, 160], [312, 160], [195, 327], [78, 494], [195, 494], [312, 494]];
+const EDGES = [[0, 1], [1, 2], [0, 4], [2, 6], [1, 3], [3, 5], [4, 5], [5, 6]];
+const clear = (a, b) => { const n = Math.ceil(kDist(a[0], a[1], b[0], b[1]) / 5) || 1; for (let i = 0; i <= n; i++) if (!kWalk(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n)) return false; return true; };
+// طريق البوت: خط مستقيم إذا يقدر، وإلا عن طريق الممرات
+function kPath(from, to) {
+  if (clear(from, to)) return [to];
+  const near = p => NODES.map((q, i) => i).filter(i => clear(p, NODES[i])), start = near(from), goal = new Set(near(to)), q = start.map(i => [i]), seen = new Set(start);
+  while (q.length) {
+    const p = q.shift(), e = p.at(-1); if (goal.has(e)) return [...p.map(i => NODES[i]), to];
+    for (const [a, b] of EDGES) { const n = a === e ? b : b === e ? a : -1; if (n >= 0 && !seen.has(n)) { seen.add(n); q.push([...p, n]); } }
+  }
+  const s = start[0] ?? NODES.map((n, i) => i).sort((a, b) => kDist(...from, ...NODES[a]) - kDist(...from, ...NODES[b]))[0];
+  return [NODES[s]];
+}
 
 class Khayen extends Table {
   deal(list, prev) {
-    this.start(list, prev, [], { clean: 0, fail: 0, night: 0, dead: [], picks: {}, cards: null, votes: null, out: -1, guard: -1 });
+    this.start(list, prev, [], { bodies: [], votes: null, picks: {}, out: -1, dark: false, darkAt: 0, seq: 0, fx: null, t: Date.now() });
     const S = this.S, n = S.p.length, roles = shuf([...'x'.repeat(n >= 8 ? 2 : 1), 'd', ...(n >= 6 ? ['g'] : [])].concat(Array(n).fill('w')).slice(0, n));
-    S.p.forEach((x, i) => { x.role = roles[i]; x.dead = false; x.seen = {}; x.last = false; x.sum = x.raw = 0; });
-    this.toNight();
+    S.p.forEach((x, i) => {
+      Object.assign(x, { role: roles[i], dead: false, seen: {}, shield: false, used: false, rang: false, sum: 0, raw: 0, fx: null, saw: -1, path: [], wait: 0 });
+      // ست مهام لكل واحد، في أماكن مختلفة. مهام الخاين وهمية
+      x.tasks = shuf(KSPOTS.map((_, s) => s)).slice(0, 6).map(s => ({ s, k: rnd(8), ok: false }));
+    });
+    this.home(); S.phase = 'intro'; S.left = KSEC.intro; S.ev = 'جهّز حالك'; this.fx('start'); this.later('roam', KSEC.intro * 1000); this.sync();
   }
-  get win() { return this.S.p.length >= 8 ? 4 : KWIN; }
-  get lose() { return this.S.p.length >= 8 ? 4 : KFAIL; }
+  home() { const S = this.S; S.p.forEach((x, i) => { const a = i / S.p.length * 6.283; x.x = Math.round(KBELL[0] + Math.cos(a) * 34); x.y = Math.round(KBELL[1] + Math.sin(a) * 34); x.path = []; x.wait = 0; x.at = Date.now(); }); }
+  fx(name, seat, msg) { const e = { n: ++this.S.seq, k: name, msg: msg || '' }; if (seat === undefined) this.S.fx = e; else this.S.p[seat].fx = e; }
+  // في القيمات الصغيرة (وفيها خاينين) الخاين ينتظر أكثر
+  get wait() { const n = this.S.p.length; return n <= 4 || n >= 8 ? 40000 : 28000; }
   get alive() { return this.S.p.map((x, i) => i).filter(i => !this.S.p[i].dead); }
-  // منو المطلوب منه يختار في هالمرحلة
-  needs(i) {
-    const S = this.S, x = S.p[i]; if (x.dead) return false;
-    if (S.phase === 'night') return x.role === 'd' || (S.night > 1 && (x.role === 'x' || x.role === 'g'));
-    return S.phase === 'mission' || S.phase === 'vote';
+  get goal() { return this.S.p.filter(x => x.role !== 'x').length * 6; }
+  get done() { return undefined; }
+  get progress() { return this.S.p.filter(x => x.role !== 'x').reduce((a, x) => a + x.tasks.filter(t => t.ok).length, 0); }
+  roam() {
+    const S = this.S; S.phase = 'roam'; S.left = 0; S.votes = null; S.out = -1; S.ev = ''; const now = Date.now(); S.t = now;
+    S.p.forEach(x => { x.cool = now + (x.role === 'x' ? this.wait - 6000 : 0); x.used = false; x.saw = -1; x.think = now + 1500 + rnd(1500); }); S.sab = now + 25000; this.sync();
   }
-  waiting() { return this.alive.filter(i => this.needs(i) && !this.isBot(i) && !(i in this.S.picks)); }
-  stage(phase, ev, f, ms) { const S = this.S; S.phase = phase; S.left = KSEC[phase]; S.ev = ev; this.later(f, ms); this.sync(); }
-  // مرحلة فيها اختيار: تخلص إذا اختاروا كلهم أو خلص الوقت
-  ask(phase, ev) {
-    const S = this.S; S.picks = {}; S.phase = phase; S.left = KSEC[phase]; S.ev = ev;
-    if (this.waiting().length) { this.stop(); S.next = null; } else this.later('close', 3500);
-    this.sync();
+  near(i, j, r = KNEAR) { const a = this.S.p[i], b = this.S.p[j]; return kDist(a.x, a.y, b.x, b.y) <= r; }
+  body(i) { const x = this.S.p[i]; return this.S.bodies.find(b => kDist(x.x, x.y, b.x, b.y) <= KNEAR + 8); }
+  targets(i) { return this.alive.filter(j => j !== i && this.near(i, j) && !(this.S.p[i].role === 'x' && this.S.p[j].role === 'x')); }
+  kill(i, j) {
+    const S = this.S, me = S.p[i], v = S.p[j], now = Date.now(); me.cool = now + this.wait;
+    if (v.shield) { v.shield = false; this.fx('block', i, 'الحارس حماه!'); return this.sync(); }
+    v.dead = true; v.path = []; S.bodies.push({ x: Math.round(v.x), y: Math.round(v.y), i: j });
+    // اللي شافه: البوتات تتذكر
+    for (const k of this.alive) if (k !== i && this.near(k, i, 90)) S.p[k].saw = i;
+    me.x = v.x; me.y = v.y; this.fx('kill', i); this.fx('die', j, 'طلّعك الخاين!'); if (!this.check()) this.sync();
   }
-  toNight() { const S = this.S; S.night++; S.cards = null; S.votes = null; S.out = -1; this.ask('night', S.night === 1 ? 'الليلة الأولى أمان، ما حد يطلع فيها' : 'الدنيا ليل... الخاين يختار ضحيته'); }
-  toMission() { this.ask('mission', 'خلّص مهمتك قبل لا يخلص الوقت'); }
-  toVote() { this.ask('vote', 'تناقشوا بالمايك، وصوّتوا منو الخاين'); }
-  // يختار بالنيابة عن البوت أو اللي ما اختار
-  auto(i) {
-    const S = this.S, x = S.p[i], others = this.alive.filter(j => j !== i), any = l => l[rnd(l.length)];
-    if (S.phase === 'mission') return this.canFail(i) && Math.random() < .6 ? 0 : 1;
-    if (S.phase === 'night') {
-      if (x.role === 'x') return any(others.filter(j => S.p[j].role !== 'x'));
-      if (x.role === 'd') { const l = others.filter(j => !(j in x.seen)); return any(l.length ? l : others); }
-      return any(this.alive.filter(j => j !== S.guard));
+  meet(by, body) {
+    const S = this.S; S.phase = 'meet'; S.left = KSEC.meet; S.picks = {}; S.next = null; this.stop(); S.dark = false;
+    S.ev = body ? `${N(by)} بلّغ!|لقى ${N(body.i)} طالع من اللعبة` : `${N(by)} طلب اجتماع`;
+    S.p.forEach(x => { x.shield = false; }); S.bodies = []; this.home(); this.fx(body ? 'report' : 'meet'); this.later('close', KSEC.meet * 1000); this.sync();
+  }
+  waiting() { return this.alive.filter(i => !this.isBot(i) && !(i in this.S.picks)); }
+  botVote(i) {
+    const S = this.S, x = S.p[i], others = this.alive.filter(j => j !== i), any = l => l[rnd(l.length)], mates = j => x.role === 'x' && S.p[j].role === 'x';
+    if (x.role !== 'x') {
+      const known = others.find(j => x.seen[j] === true); if (known !== undefined) return known;
+      if (x.saw >= 0 && others.includes(x.saw) && Math.random() < .85) return x.saw;
     }
-    if (x.role === 'x') return any(others.filter(j => S.p[j].role !== 'x'));
-    const known = others.find(j => x.seen[j] === true); if (known !== undefined) return known;
-    const human = Object.entries(S.picks).filter(([k, v]) => !this.isBot(+k) && v >= 0 && v !== i && x.seen[v] !== false).map(([, v]) => v);
-    if (human.length && Math.random() < .5) return any(human);
-    const l = others.filter(j => x.seen[j] !== false); return Math.random() < .35 || !l.length ? -1 : any(l);
+    const human = Object.entries(S.picks).filter(([k, v]) => !this.isBot(+k) && v >= 0 && v !== i && !mates(v) && x.seen[v] !== false).map(([, v]) => v);
+    if (human.length && Math.random() < .55) return any(human);
+    const l = others.filter(j => !mates(j) && x.seen[j] !== false); return Math.random() < .55 || !l.length ? -1 : any(l);
   }
-  canFail(i) { const x = this.S.p[i]; return x.role === 'x' && !x.last; }
-  valid(i, v) {
-    const S = this.S, x = S.p[i], to = Number.isInteger(v) && S.p[v] && !S.p[v].dead;
-    if (S.phase === 'mission') return v === 1 || (v === 0 && this.canFail(i));
-    if (S.phase === 'vote') return v === -1 || (to && v !== i);
-    if (x.role === 'x') return to && S.p[v].role !== 'x';
-    if (x.role === 'd') return to && v !== i;
-    return to && v !== S.guard;
-  }
-  act(seat, m) {
-    const S = this.S; if (m?.a !== 'kp' || !S?.p[seat] || !this.needs(seat) || this.isBot(seat) || seat in S.picks || !this.valid(seat, m.v)) return;
-    S.picks[seat] = m.v;
-    if (S.phase === 'night' && S.p[seat].role === 'd') S.p[seat].seen[m.v] = S.p[m.v].role === 'x';
-    if (!this.waiting().length) this.close(); else this.sync();
-  }
-  setAway(i, away) { this.S.p[i].away = away; if (away && ['night', 'mission', 'vote'].includes(this.S.phase) && !this.waiting().length && !this.S.next) this.later('close', 2000); this.sync(); }
   close() {
-    const S = this.S; if (!['night', 'mission', 'vote'].includes(S.phase)) return; this.stop(); S.next = null;
-    for (const i of this.alive) if (this.needs(i) && !(i in S.picks)) {
-      // الحقيقي اللي ما لحق: مهمته تنحسب شغل، وصوته تخطّي
-      const v = !this.isBot(i) && S.phase === 'mission' ? 1 : !this.isBot(i) && S.phase === 'vote' ? -1 : this.auto(i); if (v === undefined) continue; S.picks[i] = v;
-      if (S.phase === 'night' && S.p[i].role === 'd') S.p[i].seen[v] = S.p[v].role === 'x';
-    }
-    if (S.phase === 'night') this.dawn(); else if (S.phase === 'mission') this.reveal(); else this.count();
-  }
-  kill(i) { const S = this.S; S.p[i].dead = true; S.dead.push(i); S.out = i; }
-  dawn() {
-    const S = this.S, by = r => this.alive.filter(i => S.p[i].role === r && i in S.picks).map(i => S.picks[i]);
-    const hit = shuf(by('x'))[0], save = by('g')[0]; S.guard = save ?? -1; S.out = -1;
-    let ev = 'طلع الصبح، والكل بخير';
-    if (S.night > 1 && hit !== undefined) { if (hit === save) ev = 'الحارس أنقذ واحد الليلة!'; else { this.kill(hit); ev = `طلع الصبح... ${N(hit)} طلع من اللعبة|طلع ${KROLE[S.p[hit].role]}`; } }
-    this.stage('dawn', ev, 'afterDawn', 5000);
-  }
-  afterDawn() { if (!this.check()) this.toMission(); }
-  reveal() {
-    const S = this.S, l = this.alive.map(i => S.picks[i]); this.alive.forEach(i => { if (S.p[i].role === 'x') S.p[i].last = S.picks[i] === 0; });
-    S.cards = shuf(l); S.out = -1; const bad = l.filter(v => v === 0).length; if (bad) S.fail++; else S.clean++;
-    this.stage('reveal', bad ? `المهمة تخرّبت! (${bad === 1 ? 'كرت تخريب واحد' : bad + ' كروت تخريب'})` : 'المهمة نجحت!', 'afterReveal', 6000);
-  }
-  afterReveal() { if (!this.check()) this.toVote(); }
-  count() {
-    const S = this.S, c = {}; let skip = 0; for (const v of Object.values(S.picks)) if (v < 0) skip++; else c[v] = (c[v] || 0) + 1;
+    const S = this.S; if (S.phase !== 'meet') return; this.stop(); S.next = null;
+    for (const i of this.alive) if (!(i in S.picks)) S.picks[i] = this.isBot(i) ? this.botVote(i) : -1;
+    const c = {}; let skip = 0; for (const v of Object.values(S.picks)) if (v < 0) skip++; else c[v] = (c[v] || 0) + 1;
     const top = Math.max(0, ...Object.values(c)), w = Object.keys(c).filter(k => c[k] === top).map(Number); S.votes = { ...S.picks }; S.out = -1;
     let ev = 'تعادلت الأصوات، وما حد طلع';
-    if (w.length === 1 && top > skip) { this.kill(w[0]); ev = `التصويت طلّع ${N(w[0])}|طلع ${KROLE[S.p[w[0]].role]}`; } else if (skip >= top) ev = 'أغلبكم تخطّى، وما حد طلع';
-    this.stage('result', ev, 'afterVote', 7000);
+    if (w.length === 1 && top > skip) { const j = w[0]; S.p[j].dead = true; S.out = j; ev = `التصويت طلّع ${N(j)}|طلع ${KROLE[S.p[j].role]}`; } else if (skip >= top) ev = 'أغلبكم تخطّى، وما حد طلع';
+    S.phase = 'result'; S.left = KSEC.result; S.ev = ev; this.fx('eject'); this.later('after', KSEC.result * 1000); this.sync();
   }
-  afterVote() { if (!this.check()) this.toNight(); }
+  after() { if (!this.check()) this.roam(); }
   check() {
-    const S = this.S, x = this.alive.filter(i => S.p[i].role === 'x').length;
-    const loyal = !x || S.clean >= this.win, bad = !loyal && (S.fail >= this.lose || x >= this.alive.length - x); if (!loyal && !bad) return false;
-    S.phase = 'end'; S.next = null; S.over = true; S.winner = bad ? 1 : 0;
-    S.why = !x ? 'انكشف الخاين وطلع' : S.clean >= this.win ? `نجحت ${this.win} مهام` : S.fail >= this.lose ? `تخرّبت ${this.lose} مهام` : 'ما بقى أوفياء كفاية';
-    S.p.forEach(p => { p.sum = p.raw = (p.role === 'x') === bad ? 1 : 0; p.tot += p.sum; }); S.hist.push({ s: S.p.map(p => p.sum), d: -1 }); this.sync(); return true;
+    const S = this.S, x = this.alive.filter(i => S.p[i].role === 'x').length, full = this.progress >= this.goal;
+    const loyal = !x || full, bad = !loyal && x >= this.alive.length - x; if (!loyal && !bad) return false;
+    S.phase = 'end'; S.next = null; this.stop(); S.over = true; S.winner = bad ? 1 : 0;
+    S.why = !x ? 'انكشف الخاين وطلع' : full ? 'خلصت كل المهام' : 'ما بقى أوفياء كفاية';
+    S.p.forEach(p => { p.sum = p.raw = (p.role === 'x') === bad ? 1 : 0; p.tot += p.sum; }); S.hist.push({ s: S.p.map(p => p.sum), d: -1 }); this.fx('end'); this.sync(); return true;
   }
-  tick() {
-    const S = this.S; if (!S || S.phase === 'end') return; S.left = Math.max(0, S.left - 1);
-    if (!S.left && ['night', 'mission', 'vote'].includes(S.phase)) this.close();
+  finish(i, k) { const t = this.S.p[i].tasks[k]; t.ok = true; if (this.S.p[i].role !== 'x' && this.check()) return; this.sync(); }
+  act(seat, m) {
+    const S = this.S, x = S?.p[seat]; if (!x || !m || this.isBot(seat)) return; const now = Date.now();
+    if (m.a === 'mv') { // الحركة: الخادم يتأكد إنها معقولة
+      if (S.phase !== 'roam' || !Number.isFinite(m.x) || !Number.isFinite(m.y)) return;
+      const dt = Math.min(1.5, (now - x.at) / 1000), d = kDist(x.x, x.y, m.x, m.y);
+      if (d <= KSPEED * dt * 1.5 + 9 && (x.dead ? m.x >= 0 && m.x <= KW && m.y >= KTOP && m.y <= KTOP + KH : kWalk(m.x, m.y))) { x.x = m.x; x.y = m.y; x.at = now; this.moved = true; }
+      else this.snap = seat;
+      return;
+    }
+    if (m.a === 'kv') { if (S.phase === 'meet' && !x.dead && !(seat in S.picks) && (m.v === -1 || (S.p[m.v] && !S.p[m.v].dead && m.v !== seat && Number.isInteger(m.v)))) { S.picks[seat] = m.v; if (!this.waiting().length) this.close(); else this.sync(); } return; }
+    if (S.phase !== 'roam') return;
+    if (m.a === 'done') { const t = x.tasks[m.k]; if (t && !t.ok && kDist(x.x, x.y, ...KSPOTS[t.s]) <= KREACH + 14) this.finish(seat, m.k); return; }
+    if (x.dead) return;
+    if (m.a === 'kill') { if (x.role === 'x' && now >= x.cool - 500 && this.targets(seat).includes(m.j)) this.kill(seat, m.j); return; }
+    if (m.a === 'report') { const b = this.body(seat); if (b) this.meet(seat, b); return; }
+    if (m.a === 'bell') { if (!x.rang && kDist(x.x, x.y, ...KBELL) <= 44) { x.rang = true; this.meet(seat); } return; }
+    if (m.a === 'check') { if (x.role === 'd' && !x.used && this.targets(seat).includes(m.j)) { x.used = true; x.seen[m.j] = S.p[m.j].role === 'x'; this.fx('task', seat, x.seen[m.j] ? 'هذا هو الخاين!' : 'بريء'); this.sync(); } return; }
+    if (m.a === 'guard') { if (x.role === 'g' && !x.used && this.targets(seat).includes(m.j)) { x.used = true; S.p[m.j].shield = true; this.fx('task', seat, 'صار محمي لين الاجتماع الجاي'); this.sync(); } return; }
+    if (m.a === 'sab') { if (x.role === 'x' && !S.dark && now >= S.sab - 500) { S.dark = true; this.fx('dark'); this.sync(); } return; }
+    if (m.a === 'fix') { if (S.dark && kDist(x.x, x.y, ...KSPOTS[KELEC]) <= KREACH + 14) this.fix(); }
   }
+  fix() { const S = this.S; S.dark = false; S.sab = Date.now() + 40000; this.fx('fix'); this.sync(); }
+  setAway(i, away) { const x = this.S.p[i]; x.away = away; x.path = []; x.wait = 0; x.at = Date.now(); if (away && this.S.phase === 'meet' && !this.waiting().length) this.later('close', 2000); this.sync(); }
+  /* حركة البوتات: تنادى كل شوي، وترجع true إذا حد تحرك */
+  step() {
+    const S = this.S; if (!S || S.phase !== 'roam') { if (S) S.t = Date.now(); return false; }
+    const now = Date.now(), dt = Math.min(.3, (now - S.t) / 1000); S.t = now; let moved = !!this.moved; this.moved = false;
+    for (let i = 0; i < S.p.length && S.phase === 'roam'; i++) {
+      if (!this.isBot(i)) continue; const x = S.p[i];
+      if (!x.dead && x.role !== 'x') { const b = S.bodies.find(b => kDist(x.x, x.y, b.x, b.y) <= 45); if (b && now > x.think) { this.meet(i, b); break; } }
+      if (x.role === 'x' && !x.dead) {
+        if (now >= x.cool && now >= x.think) { const v = this.targets(i).find(j => !this.alive.some(k => k !== i && k !== j && S.p[k].role !== 'x' && this.near(k, i, 75))); if (v !== undefined) { this.kill(i, v); x.path = kPath([x.x, x.y], KSPOTS[rnd(10)]); x.wait = 0; continue; } }
+        if (!S.dark && now >= S.sab && Math.random() < .004) { S.dark = true; this.fx('dark'); this.sync(); }
+      }
+      if (x.wait > 0) {
+        x.wait -= dt; if (x.wait <= 0 && x.job >= 0) { if (x.job === 99) { if (S.dark) this.fix(); } else if (x.tasks[x.job] && !x.tasks[x.job].ok) this.finish(i, x.job); x.job = -1; }
+        continue;
+      }
+      if (!x.path.length) {
+        const todo = x.tasks.map((t, k) => k).filter(k => !x.tasks[k].ok);
+        if (S.dark && !x.dead && x.role !== 'x' && Math.random() < .35) { x.job = 99; x.path = kPath([x.x, x.y], KSPOTS[KELEC]); }
+        else if (x.role !== 'x' && todo.length) { x.job = todo[rnd(todo.length)]; x.path = x.dead ? [KSPOTS[x.tasks[x.job].s]] : kPath([x.x, x.y], KSPOTS[x.tasks[x.job].s]); }
+        else { x.job = -1; x.path = x.dead ? [KSPOTS[rnd(10)]] : kPath([x.x, x.y], KSPOTS[rnd(10)]); }
+      }
+      let go = KSPEED * .8 * dt;
+      while (go > 0 && x.path.length) {
+        const [tx, ty] = x.path[0], d = kDist(x.x, x.y, tx, ty);
+        if (d <= go) { x.x = tx; x.y = ty; go -= d; x.path.shift(); if (!x.path.length) x.wait = x.role === 'x' ? 1 + rnd(3) : 7 + rnd(5); }
+        else { x.x += (tx - x.x) / d * go; x.y += (ty - x.y) / d * go; go = 0; }
+        moved = true;
+      }
+    }
+    return moved;
+  }
+  tick() { const S = this.S; if (!S || !['intro', 'meet', 'result'].includes(S.phase)) return; S.left = Math.max(0, S.left - 1); if (!S.left && S.phase === 'meet') this.close(); }
+  // الأحياء ما يشوفون أرواح اللي طلعوا
+  positions(seat) { const S = this.S, ghost = S.p[seat]?.dead; return S.p.map((x, i) => [i, Math.round(x.x), Math.round(x.y), x.dead ? 1 : 0]).filter(a => !a[3] || ghost || a[0] === seat); }
   view(seat) {
-    const S = this.S, v = this.common(seat), me = S.p[seat], end = S.phase === 'end', spy = me.role === 'x';
-    v.p.forEach((x, i) => { const p = S.p[i]; x.dead = p.dead; x.role = end || p.dead || i === seat || (spy && p.role === 'x') ? p.role : ''; x.done = !p.dead && S.phase !== 'night' && i in S.picks; });
-    const need = !end && this.needs(seat) && !(seat in S.picks);
-    return { ...v, turn: -1, lim: KSEC[S.phase] || 20, clean: S.clean, fail: S.fail, win: this.win, lose: this.lose, night: S.night, out: S.out, why: S.why, cards: S.phase === 'reveal' ? S.cards : null, votes: S.phase === 'result' ? S.votes : null,
-      seen: me.role === 'd' ? me.seen : {}, mine: seat in S.picks ? S.picks[seat] : null,
-      can: need ? { pick: true, fail: this.canFail(seat), ids: S.phase === 'mission' ? [] : this.alive.filter(i => this.valid(seat, i)) } : {} };
+    const S = this.S, v = this.common(seat), me = S.p[seat], end = S.phase === 'end', spy = me.role === 'x', now = Date.now();
+    v.p.forEach((x, i) => { const p = S.p[i]; x.dead = p.dead; x.role = end || (p.dead && S.phase !== 'roam') || i === seat || (spy && p.role === 'x') ? p.role : ''; x.done = S.phase === 'meet' && i in S.picks; x.gone = p.dead && (S.phase !== 'roam' || me.dead); });
+    // اللي طلع من غير ما ينكشف: الباقين ما يدرون لين الاجتماع
+    if (S.phase === 'roam' && !me.dead) v.p.forEach((x, i) => { if (i !== seat && S.bodies.some(b => b.i === i)) x.dead = false; });
+    return { ...v, turn: -1, lim: KSEC[S.phase] || 60, prog: this.progress, goal: this.goal, dark: S.dark, bodies: S.phase === 'roam' ? S.bodies : [], pos: this.positions(seat), out: S.out, why: S.why,
+      votes: S.phase === 'result' ? S.votes : null, mine: seat in S.picks ? S.picks[seat] : null, seen: me.role === 'd' ? me.seen : {}, tasks: me.tasks, used: me.used, rang: me.rang,
+      cool: Math.max(0, Math.ceil((me.cool - now) / 1000)) || 0, sab: Math.max(0, Math.ceil((S.sab - now) / 1000)) || 0, fxAll: S.fx, fxMe: me.fx };
   }
 }
 const $=i=>document.getElementById(i), M=$('m');
@@ -1037,6 +1094,7 @@ function room(code,mk,back){ // back: رجوع تلقائي لغرفة قديم�
     w.onmessage=e=>{
       let m;try{m=JSON.parse(e.data)}catch{return}
       if(m.t==='v')return vsig(m);
+      if(m.t==='p')return kPos(m.l,m.snap);
       if(m.t==='n')return toast(m.x);
       if(m.t==='no'){if(m.e==='taken'){off=true;clearInterval(ping);R=null;return create()}return quit(back&&!ok?'':WHY[m.e]||WHY.bad)}
       if('lgw'.includes(m.t)){
@@ -1380,8 +1438,8 @@ let kSel=-9,kHide=false,kt=null,kStage='';
 /* المهام: لكل لاعب مهمة، وتتغير كل جولة */
 const KTASK=['صيد اللولو','رتّب الأرقام','احفظ الترتيب','صب القهوة','شب الضو','طلّع المختلف','دوّر الأزواج','تركيب الأسلاك'],KWIRE=['#e8364f','#ffc02e','#4fd8d0','#b9e34f'],KODD=[['🌴','🌵'],['🐪','🐫'],['☕','🍵'],['🌙','⭐'],['⛵','🚤']],KSYM=['🌴','🐪','☕','⛵'];
 const kShuf=n=>shuf([...Array(n).keys()]);
-function kNew(key){
-  const t=(V.night+V.me)%KTASK.length;kt={key,t,n:0,msg:'',done:false};
+function kNew(k){
+  const t=V.tasks[k]?V.tasks[k].k:k;kt={k,t,n:0,msg:'',done:false};
   if(t===0)kt.at=rnd(9);
   if(t===1)kt.order=kShuf(8);
   if(t===2){kt.seq=Array.from({length:4},()=>rnd(4));kt.at=Date.now()}
@@ -1406,12 +1464,173 @@ function kTaskHtml(){
 }
 function kFinish(){
   kt.done=true;snd('mine');
-  if(V.can.fail)return render();
-  act({a:'kp',v:1});
+  if(kt.fix){kSend({a:'fix'})}else{kSend({a:'mv',x:kMe.x,y:kMe.y});kSend({a:'done',k:kt.k})}
+  kClosePanel();
+}
+const kSend=m=>{if(G)G.act(0,m);else R?.send(m)};
+/* ---------- الأصوات: كلها مصنوعة هني، بدون ملفات ---------- */
+function kTone(f,at,dur,type='sine',vol=.25,to){const t=AC.currentTime+.02+at,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur+.05)}
+function kNoise(at,dur,vol,from,to){const t=AC.currentTime+.02+at,b=AC.createBuffer(1,Math.ceil(AC.sampleRate*dur),AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type='lowpass';f.frequency.setValueAtTime(from,t);f.frequency.exponentialRampToValueAtTime(to,t+dur);g.gain.value=vol;s.connect(f).connect(g).connect(AC.destination);s.start(t)}
+function kSnd(k){
+  if(mute)return;
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();
+    if(k==='report'){kNoise(0,.35,.8,3000,200);for(let i=0;i<8;i++)kTone(i%2?620:930,.1+i*.17,.17,'sawtooth',.22)}
+    else if(k==='meet'){for(const a of[0,.45]){kTone(392,a,.38,'sawtooth',.2);kTone(523,a,.38,'square',.12)}}
+    else if(k==='kill'){kNoise(0,.18,.9,6000,800);kTone(700,.02,.4,'sawtooth',.25,60)}
+    else if(k==='die'){kNoise(0,.3,.9,5000,100);kTone(300,0,1.1,'sawtooth',.3,40);kTone(312,.05,1.1,'square',.15,42)}
+    else if(k==='task'){[660,880,1320].forEach((f,i)=>kTone(f,i*.09,.22,'triangle',.25))}
+    else if(k==='start'){kTone(55,0,2.2,'sawtooth',.22,110);kTone(82,.2,2,'triangle',.25,165);kNoise(1.7,.5,.3,200,3000);kTone(220,1.9,.8,'square',.1)}
+    else if(k==='eject'){kNoise(0,1.1,.6,200,4000);kTone(500,.1,1,'sine',.18,70)}
+    else if(k==='dark'){kTone(420,0,.9,'square',.22,45);kNoise(0,.5,.3,1500,80)}
+    else if(k==='fix'){kTone(90,0,.7,'sawtooth',.18,700);kTone(880,.65,.25,'triangle',.25)}
+    else if(k==='block'){kTone(1200,0,.5,'square',.15);kTone(1807,0,.4,'triangle',.2)}
+    else if(k==='alarm'){kTone(520,0,.16,'square',.09);kTone(390,.2,.16,'square',.09)}
+    else if(k==='step'){kNoise(0,.07,.22,500,120)}
+    else if(k==='win'){[523,659,784,1047,784,1047].forEach((f,i)=>kTone(f,i*.14,.3,'triangle',.25))}
+    else if(k==='lose'){[392,370,330,247].forEach((f,i)=>kTone(f,i*.28,.45,'sawtooth',.18))}
+  }catch{}
+}
+let kGame='',kSeen=0,kMine=0;
+function kFx(){
+  const key=`${R?.code||'bots'}-${V.round}`,fresh=key!==kGame||(V.fxAll?.n||0)<kSeen;if(fresh){kGame=key;kSeen=kMine=0;kMe=null;kOthers={};if(V.phase!=='intro'){kSeen=V.fxAll?.n||0;kMine=V.fxMe?.n||0}}
+  const a=V.fxAll,b=V.fxMe;
+  if(a&&a.n>kSeen){kSeen=a.n;if(a.k==='end')kSnd((V.p[V.me].role==='x')===(V.winner===1)?'win':'lose');else kSnd(a.k);if(a.k==='report')navigator.vibrate?.([200,80,200]);if(a.k==='dark'&&V.p[V.me].role!=='x')toast('انطفت الأنوار! صلّحها في غرفة الكهرباء')}
+  if(b&&b.n>kMine){kMine=b.n;kSnd(b.k);if(b.msg)toast(b.msg);if(b.k==='die')navigator.vibrate?.(500)}
+}
+/* ---------- الفرسان ---------- */
+const kColor=i=>['#d12f49','#2f7fe0','#22a874','#e08a1e','#7c4fc4','#e86fb0','#e7c531','#34c3d0','#6b7a35','#3a3f4c'][i%10];
+function kKnight(c){
+  const K='#14100e',O=`stroke="${K}" stroke-width="2.5" stroke-linejoin="round"`,st='stroke="#b9c2cc" stroke-width="6" stroke-linecap="round"';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -48 64 80" width="128" height="160"><path d="M-10-4Q-30 6-24 24L-6 18Z" fill="#8a1620" ${O}/><path d="M-6 15l-5 10M6 15l4 8" stroke="${K}" stroke-width="6" stroke-linecap="round"/><path d="M-13 18Q-14-4 0-4Q14-4 13 18Z" fill="#b9c2cc" ${O}/><path d="M-9 2h18v9q-9 10-18 0Z" fill="${c}" ${O}/><path d="M-10 4l-9 9M10 4l9 8" ${st}/><path d="M0-33Q4-46 17-43Q10-38 8-31Z" fill="${c}" ${O}/><path d="M-14-7V-20Q-14-34 0-34Q14-34 14-20V-7Z" fill="#b9c2cc" ${O}/><rect x="-10" y="-22" width="21" height="6" rx="3" fill="${K}"/><circle cx="-3" cy="-19" r="1.8" fill="#ffd23f"/><circle cx="5" cy="-19" r="1.8" fill="#ffd23f"/><path d="M0-15v8" stroke="${K}" stroke-width="2"/></svg>`;
+}
+const kImgs={},kImg=i=>{if(!kImgs[i]){kImgs[i]=new Image();kImgs[i].src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(kKnight(kColor(i)))}return kImgs[i]};
+const kAv=i=>`<span class="kav">${kKnight(kColor(i))}</span>`;
+/* ---------- الخريطة والحركة ---------- */
+let kMe=null,kOthers={},kEl=null,kRaf=0,kLast=0,kSent=0,kStepAt=0,kAlarm=0,kUiAt=0,kUi='',kVec=[0,0],kPtr=null,kKeys=new Set(),kAt=0,kView=null,kPhase='';
+function kPos(l,snap){
+  if(!V||V.kind!=='t')return;const now=new Set();
+  for(const [i,x,y,d] of l){
+    now.add(i);
+    if(i===V.me){if(!kMe||snap||kDist(kMe.x,kMe.y,x,y)>45)kMe={x,y,dir:kMe?.dir||1,d};else kMe.d=d;continue}
+    const o=kOthers[i];if(!o||kDist(o.x,o.y,x,y)>60)kOthers[i]={x,y,tx:x,ty:y,dir:1,d,moving:0};else Object.assign(o,{tx:x,ty:y,d});
+  }
+  for(const i in kOthers)if(!now.has(+i))delete kOthers[i];
+}
+const kNearSpot=s=>kDist(kMe.x,kMe.y,...KSPOTS[s])<=KREACH;
+const kNearP=()=>Object.entries(kOthers).filter(([,o])=>!o.d&&kDist(kMe.x,kMe.y,o.x,o.y)<=KNEAR-2).map(([i,o])=>[+i,kDist(kMe.x,kMe.y,o.x,o.y)]).filter(([i])=>!(V.p[V.me].role==='x'&&V.p[i].role==='x')).sort((a,b)=>a[1]-b[1])[0]?.[0];
+function kButtons(){
+  const me=V.p[V.me],r=me.role,dead=me.dead||kMe.d,el=Math.max(0,(Date.now()-kAt)/1000),cool=Math.max(0,Math.ceil(V.cool-el)),sab=Math.max(0,Math.ceil(V.sab-el)),j=kNearP();
+  const b=(k,t,on,cls='',sub='')=>`<button class="${cls}" data-k="${k}" ${on?'':'disabled'}>${t}${sub?`<small>${sub}</small>`:''}</button>`;
+  let h='';
+  if(!dead&&r==='x')h+=b('kill','طلّعه',j!=null&&!cool,'red',cool?cool:'')+b('sab','طفّي',!V.dark&&!sab,'dk',V.dark?'':sab||'');
+  if(!dead&&r==='d')h+=b('check','فتّش',j!=null&&!V.used,'dk',V.used?'خلص':'');
+  if(!dead&&r==='g')h+=b('guard','احمِ',j!=null&&!V.used,'dk',V.used?'خلص':'');
+  const body=!dead&&V.bodies.some(x=>kDist(kMe.x,kMe.y,x.x,x.y)<=KNEAR+6);
+  if(!dead)h+=b('report','بلّغ',body,'red big'+(body?' pulse':''));
+  if(!dead&&!V.rang&&kDist(kMe.x,kMe.y,...KBELL)<=40)h+=b('bell','اجتماع',true,'gold');
+  const t=V.tasks.findIndex(t=>!t.ok&&kNearSpot(t.s));
+  if(V.dark&&!dead&&kNearSpot(KELEC))h+=b('fix','صلّح',true,'green big pulse');else h+=b('task',r==='x'?'تمويه':'المهمة',t>=0,'green big');
+  return h;
+}
+function kClosePanel(){const p=kEl?.querySelector('#kpanel');if(p){p.hidden=true;p.innerHTML=''}if(kt)kt.done=true}
+const kPanelOpen=()=>kEl&&!kEl.querySelector('#kpanel').hidden;
+function kDraw(){
+  if(!kt||kt.done||!kEl)return;
+  const p=kEl.querySelector('#kpanel');p.hidden=false;p.innerHTML=`<div class="kbox"><button class="kx" data-k="x" aria-label="سكّر">✕</button>${kTaskHtml()}</div>`;
+}
+function kPress(k){
+  if(!V||V.phase!=='roam')return;
+  if(k==='x')return kClosePanel();
+  if(k==='task'){const i=V.tasks.findIndex(t=>!t.ok&&kNearSpot(t.s));if(i<0)return;kNew(i);kSnd('step');return kDraw()}
+  if(k==='fix'){kNew(7);kt.t=7;kt.fix=true;kt.left=shuf([0,1,2,3]);kt.right=shuf([0,1,2,3]);kt.sel=-1;kt.got=[];return kDraw()}
+  kSend({a:'mv',x:kMe.x,y:kMe.y});
+  if(k==='kill'||k==='check'||k==='guard'){const j=kNearP();if(j!=null)kSend({a:k,j})}else kSend({a:k});
+}
+function kOpen(){
+  if(!kEl){
+    kEl=document.createElement('div');kEl.id='kmap';
+    kEl.innerHTML=`<canvas></canvas><div class="ktop"><button data-k="quit">خروج</button><div class="kprog"><s></s><span></span></div><button data-k="rules" aria-label="القوانين">؟</button></div><div id="klist"></div><div id="kmic"></div><div id="kjoy" aria-label="عصا التحريك"><i></i></div><div id="kbtns"></div><div id="kpanel" hidden></div>`;
+    document.body.append(kEl);
+    kEl.addEventListener('click',e=>{
+      const g=e.target.closest('[data-a]');if(g){if(!g.disabled)A[g.dataset.a](+g.dataset.i);return}
+      const b=e.target.closest('[data-k]');if(!b||b.disabled)return;const k=b.dataset.k;
+      if(k==='quit')return $('bQuit').onclick();if(k==='rules')return $('bRules').onclick();kPress(k)});
+    kEl.addEventListener('contextmenu',e=>e.preventDefault());
+    kEl.addEventListener('pointerdown',e=>{
+      if(kPtr!=null||e.target.closest('button,[data-a],#kpanel'))return;
+      // العصا تطلع مكان إصبعك
+      const j=kEl.querySelector('#kjoy');kPtr={id:e.pointerId,x:e.clientX,y:e.clientY};j.style.left=e.clientX+'px';j.style.top=e.clientY+'px';j.classList.add('on');e.preventDefault()});
+    addEventListener('pointermove',e=>{if(!kPtr||e.pointerId!==kPtr.id)return;let dx=e.clientX-kPtr.x,dy=e.clientY-kPtr.y;const d=Math.hypot(dx,dy),m=46;if(d>m){dx*=m/d;dy*=m/d}kVec=d<8?[0,0]:[dx/m,dy/m];kEl.querySelector('#kjoy i').style.translate=`${dx}px ${dy}px`});
+    const up=e=>{if(!kPtr||(e.pointerId!=null&&e.pointerId!==kPtr.id))return;kPtr=null;kVec=[0,0];const j=kEl.querySelector('#kjoy');j.classList.remove('on');j.style.left=j.style.top='';j.firstChild.style.translate=''};
+    addEventListener('pointerup',up);addEventListener('pointercancel',up);addEventListener('blur',()=>{kKeys.clear();up({})});
+    addEventListener('keydown',e=>{if(/^Arrow/.test(e.key)&&!kEl.hidden){kKeys.add(e.key);e.preventDefault()}});addEventListener('keyup',e=>kKeys.delete(e.key));
+    kEl.hidden=true;
+  }
+  if(kEl.hidden){kEl.hidden=false;kUi='';kClosePanel();kLast=0;kRaf=requestAnimationFrame(kFrame)}
+}
+function kClose(){if(kEl&&!kEl.hidden){kEl.hidden=true;cancelAnimationFrame(kRaf);kClosePanel();kPtr=null;kVec=[0,0];kEl.querySelector('#kjoy').className=''}}
+function kFrame(now){
+  if(kEl.hidden)return;kRaf=requestAnimationFrame(kFrame);
+  if(!V||V.phase!=='roam')return kClose();
+  const dt=Math.min(.05,(now-(kLast||now))/1000);kLast=now;if(!kMe)return;
+  const dead=!!kMe.d;let [vx,vy]=kVec;
+  if(kKeys.size){vx=(kKeys.has('ArrowRight')?1:0)-(kKeys.has('ArrowLeft')?1:0);vy=(kKeys.has('ArrowDown')?1:0)-(kKeys.has('ArrowUp')?1:0);const d=Math.hypot(vx,vy);if(d>1){vx/=d;vy/=d}}
+  if(kPanelOpen())vx=vy=0;
+  const nx=kMe.x+vx*KSPEED*dt,ny=kMe.y+vy*KSPEED*dt,ok=(x,y)=>dead?x>=0&&x<=KW&&y>=KTOP&&y<=KTOP+KH:kWalk(x,y);let moving=false;
+  if(vx&&ok(nx,kMe.y)){kMe.x=nx;moving=true}if(vy&&ok(kMe.x,ny)){kMe.y=ny;moving=true}
+  if(vx)kMe.dir=vx<0?-1:1;
+  if(moving&&!dead&&now-kStepAt>290){kStepAt=now;kSnd('step')}
+  if(now-kSent>130&&(kMe.sx!==kMe.x||kMe.sy!==kMe.y)){kSent=now;kMe.sx=kMe.x;kMe.sy=kMe.y;kSend({a:'mv',x:Math.round(kMe.x*10)/10,y:Math.round(kMe.y*10)/10})}
+  if(V.dark&&now-kAlarm>2200){kAlarm=now;kSnd('alarm')}
+  for(const o of Object.values(kOthers)){const dx=o.tx-o.x,dy=o.ty-o.y,d=Math.hypot(dx,dy),s=Math.min(d,Math.max(KSPEED*1.15*dt,d*dt*6));o.moving=d>1;if(d>.05){o.x+=dx/d*s;o.y+=dy/d*s}if(Math.abs(dx)>.5)o.dir=dx<0?-1:1}
+  kPaint(now,moving);
+  if(now-kUiAt>150){kUiAt=now;const h=kButtons();if(h!==kUi){kUi=h;kEl.querySelector('#kbtns').innerHTML=h}}
+}
+function kPaint(now,moving){
+  const cv=kEl.firstChild,w=innerWidth,h=innerHeight,dpr=Math.min(2,devicePixelRatio||1);
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  const c=cv.getContext('2d'),s=Math.min(w,620)/200,me=V.p[V.me],dead=!!kMe.d;
+  c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='#0b1020';c.fillRect(0,0,w,h);
+  c.fillStyle='#ffffff55';for(let i=0;i<60;i++)c.fillRect((i*97-kMe.x*.4)%w<0?(i*97-kMe.x*.4)%w+w:(i*97-kMe.x*.4)%w,(i*173)%h,1.6,1.6);
+  c.translate(w/2-kMe.x*s,h/2-kMe.y*s);c.scale(s,s);
+  const box=(x,y,wd,ht,r,f)=>{c.fillStyle=f;c.beginPath();c.roundRect?c.roundRect(x,y,wd,ht,r):c.rect(x,y,wd,ht);c.fill()};
+  for(const [x,y,wd,ht] of KHALLS)box(x-5,y-5,wd+10,ht+10,6,'#8fa3c7');
+  for(const [,x,y,wd,ht] of KROOMS)box(x-6,y-6,wd+12,ht+12,16,'#8fa3c7');
+  for(const [x,y,wd,ht] of KHALLS)box(x,y,wd,ht,3,'#5d6b85');
+  for(const [n,x,y,wd,ht] of KROOMS){box(x,y,wd,ht,11,'#3b475f');c.strokeStyle='#ffffff14';c.lineWidth=.7;c.beginPath();for(let i=24;i<wd;i+=24){c.moveTo(x+i,y);c.lineTo(x+i,y+ht)}for(let i=24;i<ht;i+=24){c.moveTo(x,y+i);c.lineTo(x+wd,y+i)}c.stroke();
+    c.fillStyle='#ffffffb0';c.font='700 11px Tahoma,sans-serif';c.textAlign='center';c.fillText(n,x+wd/2,y+17)}
+  // زر الاجتماع
+  c.fillStyle='#17131a';c.beginPath();c.ellipse(KBELL[0],KBELL[1],17,11,0,0,7);c.fill();c.fillStyle=V.rang?'#666':'#e8364f';c.beginPath();c.ellipse(KBELL[0],KBELL[1]-3,9,6,0,0,7);c.fill();
+  const mark=(x,y,f)=>{c.fillStyle=f;c.beginPath();c.arc(x,y,7,0,7);c.fill();c.fillStyle='#14100e';c.font='900 11px Tahoma';c.textAlign='center';c.fillText('!',x,y+4)};
+  KSPOTS.forEach(([x,y],i)=>{box(x-9,y-4,18,13,3,'#1d2333');box(x-6,y-1,12,5,1,i===KELEC&&V.dark?(now%600<300?'#e8364f':'#511'):'#4fd8d0');
+    const todo=V.tasks.some(t=>t.s===i&&!t.ok);if(todo)mark(x,y-14+Math.sin(now/220)*2,me.role==='x'?'#c9a7ff':'#ffd23f');if(i===KELEC&&V.dark&&!dead)mark(x,y-14+Math.sin(now/120)*3,'#ff6b7f')});
+  const range=dead?900:me.role==='x'?125:V.dark?46:105,seen=(x,y)=>dead||kDist(kMe.x,kMe.y,x,y)<=range+8;
+  for(const b of V.bodies)if(seen(b.x,b.y)){const im=kImg(b.i);c.fillStyle='#8a162088';c.beginPath();c.ellipse(b.x,b.y+4,19,8,0,0,7);c.fill();if(im.complete){c.save();c.translate(b.x,b.y);c.rotate(1.57);c.drawImage(im,-13,-19,26,32);c.restore()}}
+  const list=Object.entries(kOthers).map(([i,o])=>({i:+i,...o})).filter(o=>seen(o.x,o.y));list.push({i:V.me,x:kMe.x,y:kMe.y,dir:kMe.dir,d:kMe.d,moving});
+  for(const o of list.sort((a,b)=>a.y-b.y)){
+    const im=kImg(o.i),bob=o.moving?Math.abs(Math.sin(now/90))*3:0;c.globalAlpha=o.d?.45:1;
+    c.fillStyle='#0007';c.beginPath();c.ellipse(o.x,o.y+2,10,3.5,0,0,7);c.fill();
+    if(im.complete){c.save();c.translate(o.x,o.y-bob);c.scale(o.dir<0?-1:1,1);c.drawImage(im,-14,-31,28,35);c.restore()}
+    const p=V.p[o.i],nm=p.n;c.font='700 8.5px Tahoma,sans-serif';c.textAlign='center';c.lineWidth=2.5;c.strokeStyle='#000';c.strokeText(nm,o.x,o.y-35);c.fillStyle=me.role==='x'&&p.role==='x'?'#ff6b7f':V.seen[o.i]===true?'#ff6b7f':V.seen[o.i]===false?'#7dffa8':'#fff';c.fillText(nm,o.x,o.y-35);c.globalAlpha=1;
+  }
+  if(!dead){const g=c.createRadialGradient(kMe.x,kMe.y-8,range*.55,kMe.x,kMe.y-8,range);g.addColorStop(0,'#00000000');g.addColorStop(1,V.dark&&me.role!=='x'?'#000000fa':'#000000d9');c.fillStyle=g;c.fillRect(kMe.x-w,kMe.y-h,w*2,h*2)}
+  // أسهم تدلك على مهامك
+  c.setTransform(dpr,0,0,dpr,0,0);
+  const go=V.tasks.filter(t=>!t.ok).map(t=>t.s);if(V.dark&&!dead&&me.role!=='x')go.push(-1);
+  for(const i of go){const [x,y]=KSPOTS[i<0?KELEC:i],dx=(x-kMe.x)*s,dy=(y-kMe.y)*s;if(Math.abs(dx)<w/2-24&&Math.abs(dy)<h/2-24)continue;const k=Math.min((w/2-18)/Math.abs(dx||1),(h/2-110)/Math.abs(dy||1));
+    c.save();c.translate(w/2+dx*k,h/2+dy*k);c.rotate(Math.atan2(dy,dx));c.fillStyle=i<0?'#ff6b7f':me.role==='x'?'#c9a7ff':'#ffd23f';c.beginPath();c.moveTo(10,0);c.lineTo(-6,-7);c.lineTo(-6,7);c.fill();c.restore()}
+}
+function kHud(){
+  const me=V.p[V.me];
+  kEl.querySelector('.kprog s').style.width=`${100*V.prog/V.goal}%`;kEl.querySelector('.kprog span').textContent=`المهام ${V.prog} من ${V.goal}`;
+  const rooms=V.tasks.filter(t=>!t.ok).map(t=>KROOMS[Math.floor(t.s/2)][0]);
+  kEl.querySelector('#klist').innerHTML=`<b class="${me.role==='x'?'bad':''}">${me.dead?'أنت روح: كمّل مهامك':'أنت '+KROLE[me.role]}</b><small>${me.role==='x'?'مهامك تمويه':rooms.length?'باقي لك:':'خلّصت مهامك'}</small>${[...new Set(rooms)].map(r=>`<span>${r}${rooms.filter(x=>x===r).length>1?' ×'+rooms.filter(x=>x===r).length:''}</span>`).join('')}`;
+  kEl.querySelector('#kmic').innerHTML=micBtn();
 }
 const tActs={
   ktap(i){
-    if(!kt||kt.done||V.phase!=='mission')return;
+    if(!kt||kt.done||!V||V.phase!=='roam')return;
     if(kt.t===0){if(i!==kt.at)return;kt.n++;kt.at=(kt.at+1+rnd(8))%9;if(kt.n>=6)return kFinish()}
     else if(kt.t===1){if(i!==kt.n)return;kt.n++;if(kt.n>=8)return kFinish()}
     else if(kt.t===2){if(i===kt.seq[kt.n]){kt.n++;kt.msg='';if(kt.n>=4)return kFinish()}else{kt.n=0;kt.at=Date.now();kt.msg='غلط! شوف مرة ثانية'}}
@@ -1426,53 +1645,50 @@ const tActs={
       else{if(kt.sel<0)return;const c=kt.left[kt.sel];if(kt.right[i-4]===c){kt.got.push(c);kt.msg=''}else kt.msg='مب نفس اللون';kt.sel=-1;if(kt.got.length>=4)return kFinish()}
     }
     else{const l=kLevel();if(l>=kt.lo-2&&l<=kt.lo+18)return kFinish();kt.msg=l<kt.lo?'ناقصة! جرّب مرة ثانية':'كبّيتها! جرّب مرة ثانية';kt.at=Date.now()}
-    render();
+    kDraw();
   },
   kpick(i){kSel=i;render()},
-  kgo(v){kSel=-9;act({a:'kp',v})},
+  kgo(v){kSel=-9;kSnd('step');act({a:'kv',v})},
   khide(){kHide=!kHide;render()}
 };
 function tableT(){
-  const me=V.p[V.me],ph=V.phase,can=V.can,stage=`${R?.code||''}-${V.round}-${V.night}-${ph}`;
-  if(stage!==kStage){kStage=stage;kSel=-9;if(ph==='mission')kNew(stage);else snd('turn')}
-  if(ph==='mission'&&(!kt||kt.key!==stage))kNew(stage);
-  const pick=can.pick&&ph!=='mission',[ev,sub]=V.ev.split('|');
-  const who=V.p.map((x,i)=>{const ok=pick&&can.ids.includes(i),tag=ok?'button':'div',seen=V.seen[i];
-    return `<${tag} class="kp ${x.dead?'dead':''} ${x.away?'gone':''} ${kSel===i?'sel':''} ${ok?'pick':''} ${V.out===i?'out':''}" data-s="${i}" style="--p:${COL[i]}" ${ok?`data-a="kpick" data-i="${i}"`:''}>${pill(i)}<small>${x.role?KROLE[x.role]:seen===true?'خاين!':seen===false?'بريء':x.dead?'طلع':x.done?'✓ خلّص':i===V.me?'أنت':'&nbsp;'}</small></${tag}>`}).join('');
+  const me=V.p[V.me],ph=V.phase,stage=`${R?.code||''}-${V.round}-${ph}`;
+  if(stage!==kStage){kStage=stage;kSel=-9;kAt=Date.now();if(ph==='roam'){kMe=null;kOthers={}}}
+  kFx();
+  if(ph==='roam'){kOpen();if(V!==kView){kView=V;kAt=Date.now();kPos(V.pos)}kHud();return ''}
+  if(ph==='intro')return `<div class="kh"><div class="kmid"><h2>${me.role==='x'?'أنت الخاين':'أنت '+KROLE[me.role]}</h2>${kAv(V.me)}${kCard(me.role,KROLE[me.role])}<p>${{x:'طلّعهم واحد واحد ولا ينكشف أمرك',d:'سو مهامك، وفتّش اللي تشك فيه',g:'سو مهامك، واحمِ واحد من ربعك',w:'سو مهامك، ولا تأمن لأحد'}[me.role]}</p>${me.role==='x'&&V.p.filter(x=>x.role==='x').length>1?`<p>خويك الخاين: ${V.p.map((x,i)=>x.role==='x'&&i!==V.me?pill(i):'').join('')}</p>`:''}</div></div>`;
+  const pick=ph==='meet'&&!me.dead&&V.mine==null,[ev,sub]=V.ev.split('|');
+  const who=V.p.map((x,i)=>{const ok=pick&&!x.dead&&i!==V.me,tag=ok?'button':'div',seen=V.seen[i];
+    return `<${tag} class="kp ${x.dead?'dead':''} ${x.away?'gone':''} ${kSel===i?'sel':''} ${ok?'pick':''} ${V.out===i?'out':''}" data-s="${i}" style="--p:${COL[i]}" ${ok?`data-a="kpick" data-i="${i}"`:''}>${kAv(i)}${pill(i)}<small>${x.role?KROLE[x.role]:seen===true?'خاين!':seen===false?'بريء':x.dead?'طلع':x.done?'✓ صوّت':i===V.me?'أنت':'&nbsp;'}</small></${tag}>`}).join('');
   let mid=`<h2>${rich(ev)}</h2>${sub?`<p>${rich(sub)}</p>`:''}`,acts='';
-  if(ph==='night'){
-    if(pick){const what={x:'اختر مين تطلّعه الليلة',d:'اختر مين تشيك عليه',g:'اختر مين تحميه الليلة'}[me.role];mid+=`<p class="do">${what}</p>`;acts=`<button class="go" data-a="kgo" data-i="${kSel}" ${kSel<0?'disabled':''}>${kSel<0?'اختر لاعب':'أكّد على '+esc(V.p[kSel].n)}</button>`}
-    else mid+=`<p>${me.dead?'أنت طلعت، تفرّج ولا تتكلم':me.role==='d'&&V.mine!=null?`نتيجة الفحص: ${esc(V.p[V.mine].n)} ${V.seen[V.mine]?'هو الخاين!':'بريء'}`:'ننتظر اللي عندهم دور بالليل...'}</p>`;
-  }
-  if(ph==='mission'){
-    if(can.pick&&!kt.done)mid=kTaskHtml();
-    else if(can.pick&&can.fail){mid=`<h2>خلّصت المهمة</h2><p class="do">وش تحط عليها؟ محد بيعرف إنه منك</p>`;acts=`<button class="go" data-a="kgo" data-i="1">شغل ✓</button><button class="liar" data-a="kgo" data-i="0">تخريب ✖</button>`}
-    else mid=`<h2>${me.dead?'أنت طلعت من القيم':'ننتظر الباقين يخلصون مهامهم'}</h2>${V.mine!=null&&me.role==='x'&&!can.fail?'<p>خلصت مهمتك</p>':''}`;
-  }
-  if(ph==='reveal'&&V.cards)mid+=`<div class="kcards">${V.cards.map(c=>kCard(c?'w':'0',c?'شغل':'تخريب')).join('')}</div>`;
-  if(ph==='vote'){
-    if(pick){mid+=`<p class="do">اضغط على اللي تشك فيه، وأكّد</p>`;acts=`<button class="go" data-a="kgo" data-i="${kSel}" ${kSel<0?'disabled':''}>${kSel<0?'اختر لاعب':'صوّت على '+esc(V.p[kSel].n)}</button><button data-a="kgo" data-i="-1">تخطّي</button>`}
+  if(ph==='meet'){
+    if(pick){mid+=`<p class="do">تناقشوا، واضغط على اللي تشك فيه</p>`;acts=`<button class="go" data-a="kgo" data-i="${kSel}" ${kSel<0?'disabled':''}>${kSel<0?'اختر لاعب':'صوّت على '+esc(V.p[kSel].n)}</button><button data-a="kgo" data-i="-1">تخطّي</button>`}
     else mid+=`<p>${me.dead?'أنت طلعت، تفرّج ولا تتكلم':'صوتك وصل، ننتظر الباقين'}</p>`;
   }
   if(ph==='result'&&V.votes)mid+=`<ul class="kvotes">${Object.entries(V.votes).map(([a,b])=>`<li>${pill(+a)} ← ${b<0?'تخطّى':pill(b)}</li>`).join('')}</ul>`;
   const role=kHide?`<button class="kme hid" data-a="khide"><b>كرتك مخفي، اضغط تشوفه</b></button>`:`<button class="kme ${me.role==='x'?'bad':''}" data-a="khide">${kIcon(me.role,me.role==='x'?'#e8364f':'#f3d072')}<b>أنت ${KROLE[me.role]}</b><small>اضغط للإخفاء</small></button>`;
-  return `<div class="kh"><div class="khead"><span>مهام ناجحة <b>${V.clean}/${V.win}</b></span><span class="kclk ${V.left<=5?'low':''}"><b id="clk">${V.left}</b><s style="transform:scaleX(${V.left/V.lim})"></s></span><span class="bad">تخريب <b>${V.fail}/${V.lose}</b></span></div>
+  return `<div class="kh"><div class="khead"><span>المهام <b>${V.prog}/${V.goal}</b></span><span class="kclk ${V.left<=5?'low':''}"><b id="clk">${V.left}</b><s style="transform:scaleX(${V.left/V.lim})"></s></span></div>
   <div class="kps">${who}</div><div class="kmid" aria-live="polite">${mid}</div><div class="acts">${acts}</div><div class="kfoot">${role}${micBtn()}</div></div>`;
 }
 function resultsT(){
-  const bad=V.winner===1,boss=G||R?.info?.host;
+  const bad=V.winner===1,boss=G||R?.info?.host;kFx();
   return `<h2 class="fin-t">${bad?'الخاين فاز!':'الأوفياء فازوا!'}</h2><p class="fin-s">${V.why}</p>
-  <div class="kall">${V.p.map((x,i)=>`<div>${kCard(x.role,KROLE[x.role])}${pill(i)}</div>`).join('')}</div>
+  <div class="kall">${V.p.map((x,i)=>`<div>${kAv(i)}${kCard(x.role,KROLE[x.role])}${pill(i)}</div>`).join('')}</div>
   ${R?.info?.wait?.length?`<p class="fin-s">يدخل معكم الجولة الجاية: ${R.info.wait.map(esc).join(' و')}</p>`:''}${micBtn('wide-b')}
   <div class="acts" style="margin:0 0 20px">${boss?`<button class="go" data-a="next">قيم جديد</button><button data-a="${G?'quit':'lobby'}">تغيير اللاعبين</button>`:`<p>ننتظر ${esc(R?.info?.hostName||'صاحب الغرفة')} يبدأ قيم جديد...</p>`}</div>`;
 }
+// ضد البوتات: حركة البوتات من هني
+setInterval(()=>{if(G?.step&&V?.kind==='t'&&!document.hidden&&!document.querySelector('dialog[open]')&&G.step()){kPos(G.positions(0),G.snap===0);G.snap=undefined}},100);
 RULES.t=`<h2>قوانين الخاين</h2>
 <p><b>الأدوار (سرية):</b> خاين واحد (واثنين من 8 لاعبين)، ومحقق، وحارس (من 6 لاعبين)، والباقي أوفياء.</p>
-<p><b>الليل:</b> الخاين يختار مين يطلع، والمحقق يشيك على واحد، والحارس يحمي واحد (وما يحمي نفس الشخص مرتين ورا بعض). أول ليلة ما حد يطلع فيها.</p>
-<p><b>المهمة:</b> كل واحد يخلّص مهمته: صيد اللولو، ترتيب الأرقام، حفظ الترتيب، صب القهوة، شب الضو، طلّع المختلف، دوّر الأزواج، أو تركيب الأسلاك. بعدها الخاين يقدر يحط «تخريب»، بس مب جولتين ورا بعض. كرت تخريب واحد يخرّب المهمة.</p>
-<p><b>الاجتماع:</b> تناقشوا بالمايك وصوّتوا. اللي له أكثر الأصوات يطلع وينكشف كرته. وإذا تعادلت أو الأغلب تخطّى، محد يطلع.</p>
-<p><b>اللي يطلع</b> ما يتكلم ولا يصوّت.</p>
-<p><b>الأوفياء يفوزون</b> إذا طلعوا الخاين، أو نجحت 5 مهام (4 من 8 لاعبين). <b>الخاين يفوز</b> إذا تخرّبت 3 مهام (4 من 8 لاعبين)، أو صار عدد الخونة مثل عدد الباقين.</p>
+<p><b>الحركة:</b> حط إصبعك على الشاشة واسحب. ما تشوف إلا اللي حواليك.</p>
+<p><b>المهام:</b> كل واحد له 6 مهام. روح للعلامة الصفراء واضغط «المهمة».</p>
+<p><b>الخاين:</b> يقرّب من واحد ويضغط «طلّعه»، وبعدها ينتظر شوي. ويقدر يطفّي الأنوار لين حد يصلّحها في غرفة الكهرباء.</p>
+<p><b>بلّغ:</b> إذا لقيت واحد طالع. و<b>«اجتماع»</b> من زر الكافتيريا، مرة وحدة في القيم.</p>
+<p><b>الاجتماع:</b> تناقشوا بالمايك وصوّتوا. اللي له أكثر الأصوات يطلع. وإذا تعادلت أو الأغلب تخطّى، محد يطلع.</p>
+<p><b>المحقق</b> يفتّش واحد قريب منه، و<b>الحارس</b> يحمي واحد قريب منه، مرة بين كل اجتماعين.</p>
+<p><b>اللي يطلع</b> يصير روح: يكمّل مهامه، وما يتكلم ولا يصوّت.</p>
+<p><b>الأوفياء يفوزون</b> إذا خلصت كل المهام أو طلعوا الخاين. <b>الخاين يفوز</b> إذا صار عدد الخونة مثل عدد الباقين.</p>
 <p><b>العدد:</b> من 4 إلى 10.</p>`;
 /* ---------- الصوت ---------- */
 let mute=store.get('mst-mute')===true,AC=null;
@@ -1658,6 +1874,7 @@ addEventListener('visibilitychange',renew);addEventListener('pageshow',renew);se
 function render(){
   M.style.removeProperty('--rest');
   if(!V)gvOff();
+  if(!V||V.phase!=='roam')kClose();
   const s=V?(V.phase==='end'?'end':'game'):L||W?'lobby':'home';document.body.className='s-'+s;if(s!=='home')page=R?'on':'bots';$('ttl').textContent=KINDS[kind].name;
   $('bQuit').hidden=s==='home';$('ttl').hidden=s==='home';$('bBoard').hidden=s!=='game'||V.kind==='t';
   if(!R)$('net').hidden=true;
