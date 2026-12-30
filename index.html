@@ -60,6 +60,18 @@ body.tabs{--bg:#141117;--deep:#1d1921;--soft:#bfb4c4;background:radial-gradient(
 #kjoy{position:absolute;left:78px;top:calc(100% - 96px - env(safe-area-inset-bottom));width:112px;height:112px;translate:-50% -50%;border-radius:50%;background:#ffffff14;border:3px solid #ffffff55;pointer-events:none;direction:ltr}#kjoy.on{background:#ffffff24;border-color:#fff9}#kjoy i{position:absolute;left:31px;top:31px;width:44px;height:44px;border-radius:50%;background:#ffffffcc}
 #kbtns{position:absolute;right:10px;bottom:calc(14px + env(safe-area-inset-bottom));width:min(244px,calc(100% - 146px));display:flex;flex-wrap:wrap-reverse;flex-direction:row-reverse;justify-content:flex-start;gap:8px}#kbtns button{width:68px;height:68px;border-radius:50%;padding:0;border:3px solid #ffffff99;color:#fff;font-weight:800;font-size:15px;display:grid;place-content:center;background:#17131a}#kbtns button.big{width:80px;height:80px;font-size:17px}#kbtns .red{background:#8a1620}#kbtns .green{background:#1d6b45}#kbtns .gold{background:#96681a}#kbtns .dk{border-color:#d9a93a;color:#f3d072}#kbtns button:disabled{opacity:.4}#kbtns small{font-size:12px;display:block}#kbtns .pulse:not(:disabled){animation:kpulse .7s ease-in-out infinite alternate}@keyframes kpulse{to{transform:scale(1.1);box-shadow:0 0 22px #fff8}}
 #kpanel{position:absolute;inset:0;background:#000a;display:grid;place-items:center;padding:14px}#kpanel[hidden]{display:none}.kbox{position:relative;width:min(100%,360px);max-height:100%;overflow:auto;background:#2b2733;border:2px solid #d9a93a;border-radius:22px;padding:46px 12px 18px;text-align:center;--soft:#bfb4c4}.kbox h3{margin:0;font:400 24px/1.4 Lalezar,Tahoma,sans-serif}.kbox p{margin:0;color:#bfb4c4}.kx{position:absolute;top:8px;left:8px;width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;background:#0006;color:#fff}.kbox .go{min-width:140px}
+body.mjhome header,body.mjhome .sadu{display:none}body.mjhome #m{padding:0}
+.mj{display:grid;gap:12px;align-content:start;padding:0 16px 24px;width:100%;max-width:520px;margin:0 auto;text-align:start}
+.mjsadu{height:22px;margin:env(safe-area-inset-top) -16px 0;background:repeating-linear-gradient(135deg,#0000 0 8px,#2a0a12 8px 11px,#0000 11px 16px),repeating-linear-gradient(45deg,#c8232f 0 8px,#fff4e0 8px 11px,#c8232f 11px 16px);border-block:4px solid #2a0a12}
+.mjtop{display:flex;align-items:center;gap:10px;min-height:48px}.mjtop h2{margin:0;font:400 29px/1.1 Rakkas,Tajawal,serif}.mjtop button{width:48px;height:48px;min-height:48px;padding:0;border:0;border-radius:12px;background:#45081a;color:#fff4e0;display:grid;place-items:center}
+.mjic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mjme{display:flex;align-items:center;gap:10px;background:#45081a;border-radius:16px;padding:6px 10px}.mjme svg{width:44px;height:60px;flex:none}.mj .mjme input{flex:1;min-width:0;border:0;background:#0000;color:#fff4e0;font:800 19px Tajawal,sans-serif;min-height:48px;padding:0;text-align:start}.mjme input::placeholder{color:#e2b9ae}
+.mjmodes{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mjmodes button{min-height:92px;border:3px solid #0000;border-radius:18px;background:#0d7c78;color:#fff;display:grid;justify-items:center;align-content:center;gap:6px;font-size:16px;opacity:.75}.mjmodes button:last-child{background:#34408f}.mjmodes button[aria-pressed=true]{border-color:#f5b021;opacity:1}
+.mj .mjbox{background:#fff4e0;color:#2a0a12;border-radius:18px;padding:16px 13px;display:grid;gap:10px;margin:0}.mj .mjbox p{margin:0;color:#2a0a12}
+.mj .mjgo{background:#f5b021;color:#2a0a12;border:0;border-radius:12px;min-height:46px;font:800 18px Tajawal,sans-serif;padding:8px 18px;box-shadow:none}
+.mjjoin{display:flex;gap:10px}.mj .mjjoin input{flex:1;min-width:0;border:3px solid #2a0a12;border-radius:12px;background:#fff;color:#2a0a12;font:800 18px Tajawal,sans-serif;min-height:46px;padding:4px 14px;text-align:start;letter-spacing:normal}
+.mj .cnt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0}.mj .cnt button{min-height:48px;border-radius:12px;background:#0000;color:#2a0a12;border:2px solid #2a0a12;font-size:18px}.mj .cnt button[aria-pressed=true]{background:#0d7c78;border-color:#0d7c78;color:#fff}
+.mj details.mjbox{display:block}.mj summary{display:list-item;list-style:disclosure-closed inside;text-align:start;font-weight:800;min-height:28px;line-height:28px;cursor:pointer;color:#2a0a12}.mj details[open] summary{list-style-type:disclosure-open}.mj .mjjoin input::placeholder{text-align:right}.mj .mjjoin input:placeholder-shown{text-align:right}.mj details p{margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -94,7 +106,7 @@ button.c.pick:hover{transform:translateY(-5px)}
 <div class="sadu"></div>
 <header><button id="bQuit" hidden>خروج</button><h1 id="ttl">المستور</h1><div><button id="bMus"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button><button id="bSnd"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path id="waves"/></svg></button><button id="bBoard" hidden>الجدول</button><button id="bRules">القوانين</button><button id="bInst" class="go" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M5 20h14"/></svg>ثبّت</button></div></header>
 <main id="m"></main>
-<nav id="tabs" data-v="68" aria-label="الأقسام" hidden><button data-t="games"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الألعاب</button><button data-t="log"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الترتيب</button><button data-t="join"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>ادخل غرفة</button><button data-t="me"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>حسابي</button></nav>
+<nav id="tabs" data-v="69" aria-label="الأقسام" hidden><button data-t="games"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الألعاب</button><button data-t="log"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الترتيب</button><button data-t="join"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>ادخل غرفة</button><button data-t="me"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>حسابي</button></nav>
 </div>
 
 <style>
@@ -1070,7 +1082,7 @@ seats.forEach((s,i)=>s.b=i>0);
 // صفحة «الخاين» في تحدي المجلس تنبني من نفس الكود (window.SOLO)، واللعبة ما تنعرض في موقع المستور
 const SOLO=window.SOLO||null,LIST=Object.keys(KINDS).filter(k=>k!=='t');
 let kind=SOLO||(LIST.includes(store.get('mst-kind'))?store.get('mst-kind'):'m');
-if(SOLO&&seats[0].n==='أنت'){try{const n=localStorage.getItem('majlis-name');if(n)seats[0].n=n.slice(0,14)}catch{}}
+if(SOLO){try{const n=localStorage.getItem('majlis-name');if(n)seats[0].n=n.slice(0,14)}catch{}} // نفس الاسم في تحدي المجلس
 const PLAY={m:Game,s:Shayeb,k:Kathab,c:Hokm,d:Memory,j:Jackaroo,t:Khayen}, KEYS={m:'mst-g6',s:'mst-s1',k:'mst-k1',c:'mst-c1',d:'mst-d1',j:'mst-j1',t:'mst-t1'};
 let V=null, G=null, L=null, R=null, U={m:'',sel:-1,from:-1}, note='';
 // V: اللي أشوفه من اللعبة، G: لعبة محلية ضد البوتات، L: غرفة الانتظار، R: اتصال الغرفة
@@ -1724,7 +1736,7 @@ function beat(ac,out,i,t,table){ // خانة وحدة (نص نبضة)
   if(s%2===0)brush(ac,out,t,s%4?.11:.045,.28);
   else if(s===3||s===7)brush(ac,out,t,.05,.1);
 }
-let music=store.get('mst-music')!==false,MB=null,mi=0,mt=0;
+let music=!SOLO&&store.get('mst-music')!==false,MB=null,mi=0,mt=0;
 function tune(){ // تشتغل وتوقف حسب الحال. ما تشتغل في الغرف أبداً، وتوقف مع فيديو الشرح أو التطبيق بالخلفية
   const on=music&&!mute&&!document.hidden&&AC?.state==='running'&&!$('film').open&&!R;
   if(!on){if(MB){MB.disconnect();MB=null}return}
@@ -1895,6 +1907,7 @@ function render(){
   if(fresh_&&(s==='home'||s==='end')&&!busy)location.reload();
   $('bInst').hidden=!!SOLO||!(s==='home'&&page==='games'&&ONLINE&&!APP);$('bRules').hidden=tab;$('bSnd').hidden=page==='me'&&tab;$('bMus').hidden=$('bSnd').hidden||!!R;
   $('bQuit').textContent=s==='home'?'رجوع':'خروج';if(s==='home'){$('bQuit').hidden=tab;$('ttl').hidden=!tab}
+  if(SOLO){document.body.classList.toggle('mjhome',s==='home'&&!busy);$('bMus').hidden=true}
 }
 const IC={ // أيقونتين الشاشة الأولى
   on:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16a34 34 0 100 68 34 34 0 000-68z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M16 50h68M50 16c-22 20-22 48 0 68M50 16c22 20 22 48 0 68" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="24" cy="74" r="13" fill="#4fd8d0"/><path d="M4 100c0-26 40-26 40 0z" fill="#4fd8d0"/><circle cx="76" cy="74" r="13" fill="#ff9a4d"/><path d="M56 100c0-26 40-26 40 0z" fill="#ff9a4d"/></svg>',
@@ -1906,6 +1919,7 @@ function home(){
   const n=kind==='j'?3:seats.length-1,err=note?`<p class="note" role="alert">${esc(note)}</p>`:'',name=`<label for="n0">اسمك</label><input id="n0" maxlength="14" value="${esc(seats[0].n)}" autocomplete="off">`;
   if(busy&&['games','log','home','join','me'].includes(page))return '<div class="home wait"><h2>لحظة</h2><p>ندخلك الغرفة...</p></div>';
   if(page==='games')return `<div class="tab"><div class="quick"><label for="code">رقم الغرفة</label><input id="code" inputmode="numeric" maxlength="5" placeholder="اكتبه وتدخل على طول" autocomplete="off" value="${esc(wantCode)}"></div>${err}<h2 class="sec">كل الألعاب</h2><div class="apps">${LIST.map(k=>`<button data-a="game" data-k="${k}">${icon2(k)}<b>${KINDS[k].name}</b></button>`).join('')}</div>${lions()}<p id="vis">${visText()}</p></div>`;
+  if(SOLO)return mjHome(name,err);
   if(page==='log')return lbPage();
   if(page==='join')return `<div class="set tab"><p class="lead">اكتب رقم الغرفة اللي وصلك من ربعك، وتدخل على نفس اللعبة.</p>${err}<div class="box">${name}<label for="code">رقم الغرفة</label><input id="code" class="huge" inputmode="numeric" maxlength="5" placeholder="•••••" autocomplete="off" value="${esc(wantCode)}"></div><button class="go" data-a="join" ${busy?'disabled':''}>${busy?'لحظة...':'ادخل الغرفة'}</button></div>`;
   if(page==='me')return `<div class="set tab"><div class="box">${name}<small>هذا الاسم يطلع لربعك في الغرف</small></div><div class="rows"><button data-a="mute"><span>الأصوات</span><i class="sw ${mute?'':'on'}"></i></button><button data-a="music"><span>الموسيقى</span><i class="sw ${music&&!mute?'on':''}"></i></button>${ONLINE&&!APP?'<button data-a="inst"><span>ثبّت اللعبة على الجوال</span><i>‹</i></button>':''}<div><span>النسخة</span><i>${VER}</i></div></div></div>`;
@@ -1919,6 +1933,18 @@ function home(){
     <details><summary>غيّر أسماء البوتات</summary>${seats.slice(1,kind==='j'?4:undefined).map((s,i)=>`<input id="n${i+1}" maxlength="14" value="${esc(s.n)}" aria-label="اسم البوت ${i+1}" style="border-inline-start:10px solid ${COL[i+1]}">`).join('')}</details></div>`;
   return `<div class="gp">${icon2(kind)}<h2>${KINDS[kind].name}</h2><p>${TAG[kind]}</p><small class="chip">${kind==='j'?'4 لاعبين، فريقين':`من ${KINDS[kind].min} إلى 10 لاعبين`}</small>${err}
   <div class="modes">${ONLINE?`<button class="go" data-a="page" data-i="1">${IC.on}<span><b>أونلاين</b><small>غرفة مع ربعك</small></span></button>`:''}<button data-a="page" data-i="2">${IC.bot}<span><b>ضد البوتات</b><small>${kind==='j'?'3 بوتات، واحد منهم معك':`من ${KINDS[kind].min-1} إلى 5`}</small></span></button></div></div>`;
+}
+/* صفحة الخاين في تحدي المجلس: بنفس ترتيب باقي ألعاب المجلس */
+const mjIc=d=>`<svg class="mjic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const mjAv=()=>`<svg viewBox="8 6 84 114" aria-hidden="true"><path d="M14 120Q14 84 36 82H64Q86 84 86 120Z" fill="#0d7c78"/><path d="M38 82Q50 92 62 82" fill="none" stroke="#fff" stroke-width="4"/><text x="50" y="112" text-anchor="middle" font-family="Tajawal,sans-serif" font-weight="800" font-size="20" fill="#fff">1</text><rect x="22" y="20" width="56" height="62" rx="27" fill="#f5b021"/><circle cx="39" cy="50" r="4" fill="#2a0a12"/><circle cx="61" cy="50" r="4" fill="#2a0a12"/><path d="M40 64q10 8 20 0" fill="none" stroke="#2a0a12" stroke-width="3.5" stroke-linecap="round"/><path d="M24 34Q50 22 76 34V42Q50 30 24 42Z" fill="#0d7c78"/></svg>`;
+function mjHome(name,err){
+  const bot=page==='bots',n=seats.length-1,my=seats[0].n==='أنت'?'':seats[0].n;
+  return `<div class="mj"><div class="mjsadu"></div><div class="mjtop"><button data-a="mjback" aria-label="رجوع">${mjIc('<path d="M9 5l7 7-7 7"/>')}</button><h2>الخاين</h2></div>
+  <label class="mjme">${mjAv()}<input id="n0" maxlength="14" value="${esc(my)}" placeholder="اكتب اسمك" aria-label="اسمك" autocomplete="off"></label>${err}
+  <div class="mjmodes"><button data-a="page" data-i="1" aria-pressed="${!bot}">${mjIc('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-9 13-9 13 0M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5c2.5.8 3.5 3 3.5 5.5"/>')}<b>مع ربعك</b></button><button data-a="page" data-i="2" aria-pressed="${bot}">${mjIc('<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13v2M15 13v2M1.5 13v3M22.5 13v3"/><circle cx="12" cy="3" r="1"/>')}<b>ضد البوت</b></button></div>
+  <section class="mjbox">${bot?`<p>كم بوت تلعب ضده؟</p><div class="cnt" role="group">${[3,4,5].map(i=>`<button data-a="count" data-i="${i}" aria-pressed="${i===n}">${i}</button>`).join('')}</div><button class="mjgo" data-a="start">ابدأ اللعب</button>`
+  :`<p>من 4 إلى 10 لاعبين، كل واحد من جواله.</p><button class="mjgo" data-a="create" ${busy?'disabled':''}>${busy?'لحظة...':'سوّ غرفة جديدة'}</button><div class="mjjoin"><input id="code" inputmode="numeric" maxlength="5" placeholder="رمز الغرفة" aria-label="رمز الغرفة" autocomplete="off" value="${esc(wantCode)}"><button class="mjgo" data-a="join" ${busy?'disabled':''}>ادخل</button></div>`}</section>
+  <details class="mjbox"><summary>طريقة اللعب</summary>${RULES.t.replace(/<h2>.*?<\/h2>/,'')}</details></div>`;
 }
 /* ---------- التثبيت ---------- */
 const APP=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
@@ -2085,6 +2111,7 @@ addEventListener('keyup',e=>{if(e.key==='PrintScreen')cover(true)});
 const A={
   see(){},music(){$('bMus').onclick();render()},bk(i){lbKind=['',...LIST][i]||'';render()},
   count(n){while(seats.length>n+1)seats.pop();while(seats.length<n+1)seats.push({n:BOTS.find(b=>!seats.some(s=>s.n===b))||'بوت',b:true});saveSeats();render()},
+  mjback(){if(R)R.leave();location.href='/'},
   start(){note='';local();V=null;G.deal(seats.map((s,i)=>({n:s.n.replace(/[§|]/g,'').trim()||(i?`بوت ${i}`:'أنت'),b:s.b})))},
   game(){},
   pull(i){act({a:'pull',i})},pickc(id){pickd.has(id)?pickd.delete(id):pickd.size<4?pickd.add(id):toast('أكثر شي 4 كروت');render()},ask(){ui('rank')},throwc(){act({a:'throw',ids:[...pickd]})},rank(){},skip(){act({a:'skip'})},play(id){act({a:'play',id})},open(i){act({a:'open',i})},tap(){act({a:'tap'})},mute(){$('bSnd').click();render()},inst(){install()},toss(id){act({a:'toss',id})},pass(){act({a:'pass'})},doubt(){act({a:'doubt'})},trust(){act({a:'trust'})},
@@ -2117,7 +2144,7 @@ M.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.dis
   if(b.dataset.a==='game'){setKind(k);page='home';note='';M.scrollTop=0;return render()}
   if(b.dataset.a==='rank')return act({a:'throw',ids:[...pickd],r:b.dataset.r});
   A[b.dataset.a](+b.dataset.i)});
-M.addEventListener('input',e=>{if(/^n\d$/.test(e.target.id)){seats[+e.target.id[1]].n=e.target.value;saveSeats()}if(e.target.id==='code'){wantCode=e.target.value;if(!busy&&/^[\d٠-٩]{5}$/.test(wantCode))A.join()}});
+M.addEventListener('input',e=>{if(/^n\d$/.test(e.target.id)){seats[+e.target.id[1]].n=e.target.value;saveSeats()}if(SOLO&&e.target.id==='n0'){const v=e.target.value.trim();try{if(v)localStorage.setItem('majlis-name',v)}catch{}}if(e.target.id==='code'){wantCode=e.target.value;if(!busy&&/^[\d٠-٩]{5}$/.test(wantCode))A.join()}});
 M.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='code')A.join()});
 $('bQuit').onclick=()=>{if(!V&&!L&&!W){if(SOLO&&page==='home')return location.href='/';page=page==='home'?'games':'home';note='';if(R)R.leave();return render()}if(R&&V&&V.phase!=='end')$('sure').showModal();else quit()};
 $('whoF').onsubmit=e=>{e.preventDefault();const v=$('whoN').value.trim();if(!v)return $('whoN').focus();seats[0].n=v;saveSeats();$('who').close();room(wantCode)};$('whoX').onclick=()=>$('who').close();
