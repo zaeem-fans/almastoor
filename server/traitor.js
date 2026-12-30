@@ -63,7 +63,7 @@ export class Khayen extends Table {
   }
   meet(by, body) {
     const S = this.S; S.phase = 'meet'; S.left = KSEC.meet; S.picks = {}; S.next = null; this.stop(); S.dark = false;
-    S.ev = body ? `${N(by)} بلّغ!|لقى ${N(body.i)} طالع من اللعبة` : `${N(by)} طلب اجتماع`;
+    S.ev = body ? `${N(by)} لقى جثة!|${N(body.i)} طلع من اللعبة` : `${N(by)} طلب اجتماع`;
     S.p.forEach(x => { x.shield = false; }); S.bodies = []; this.home(); this.fx(body ? 'report' : 'meet'); this.later('close', KSEC.meet * 1000); this.sync();
   }
   waiting() { return this.alive.filter(i => !this.isBot(i) && !(i in this.S.picks)); }
