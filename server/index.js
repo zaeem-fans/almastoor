@@ -1,10 +1,11 @@
 // غرف المستور: كل غرفة Durable Object يدير اللعب، ويرسل لكل لاعب اللي يحق له يشوفه بس
+import { Khayen } from "./traitor.js";
 import { DurableObject } from "cloudflare:workers";
 import { Game } from "./engine.js";
 import { Shayeb, Kathab, KINDS } from "./games.js";
 import { Jackaroo } from "./jackaroo.js";
 import { Hokm, Memory } from "./party.js";
-const PLAY = { m: Game, s: Shayeb, k: Kathab, c: Hokm, d: Memory, j: Jackaroo };
+const PLAY = { m: Game, s: Shayeb, k: Kathab, c: Hokm, d: Memory, j: Jackaroo, t: Khayen };
 const MAX = 10, KEEP = 30 * 60e3, JSEAT = [0, 2, 1, 3];
 
 export class Room extends DurableObject {
@@ -20,7 +21,7 @@ export class Room extends DurableObject {
   score() { // لوحة الترتيب: قيم خلص وفيه لاعبين حقيقيين على الأقل
     const S = this.g.S, kind = this.r.kind || "m"; if (!S?.over || S.phase !== "end" || S.scored) return;
     S.scored = true;
-    const won = i => kind === "s" ? i !== S.winner : kind === "j" ? i % 2 === S.winner : i === S.winner;
+    const won = i => kind === "t" ? (S.p[i].role === "x") === (S.winner === 1) : kind === "s" ? i !== S.winner : kind === "j" ? i % 2 === S.winner : i === S.winner;
     const all = S.p.map((x, i) => ({ n: x.n, b: x.b, w: won(i) })).filter(x => !x.b);
     const list = all.filter(x => !/^(أنت|لاعب)( \d+)?$/.test(x.n) && !(x.n in {})).map(x => [x.n, x.w]);
     if (S.winner != null && all.length >= 2 && list.length) this.ctx.waitUntil(this.env.VISITS.get(this.env.VISITS.idFromName("board")).add(kind, list));

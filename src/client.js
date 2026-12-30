@@ -15,7 +15,7 @@ const BOTS=['سالم','حمدان','راشد','مبارك','خليفة','سيف
 let seats=store.get('mst-seats')||[{n:'أنت',b:false},...BOTS.slice(0,3).map(n=>({n,b:true}))];
 seats.forEach((s,i)=>s.b=i>0);
 let kind=KINDS[store.get('mst-kind')]?store.get('mst-kind'):'m';
-const PLAY={m:Game,s:Shayeb,k:Kathab,c:Hokm,d:Memory,j:Jackaroo}, KEYS={m:'mst-g6',s:'mst-s1',k:'mst-k1',c:'mst-c1',d:'mst-d1',j:'mst-j1'};
+const PLAY={m:Game,s:Shayeb,k:Kathab,c:Hokm,d:Memory,j:Jackaroo,t:Khayen}, KEYS={m:'mst-g6',s:'mst-s1',k:'mst-k1',c:'mst-c1',d:'mst-d1',j:'mst-j1',t:'mst-t1'};
 let V=null, G=null, L=null, R=null, U={m:'',sel:-1,from:-1}, note='';
 // V: اللي أشوفه من اللعبة، G: لعبة محلية ضد البوتات، L: غرفة الانتظار، R: اتصال الغرفة
 const ONLINE=/(^|\.)pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
@@ -194,7 +194,7 @@ setInterval(()=>{ // عداد الثواني. ضد البوتات يوقف إذ�
   }
   if(G)G.tick();
 },1000);
-const live_=()=>['turn','drawn','second','burn2','bot','claim'].includes(V.phase)||(!!R&&V.phase==='peek');
+const live_=()=>['turn','drawn','second','burn2','bot','claim'].includes(V.phase)||(!!R&&V.phase==='peek')||(V.kind==='t'&&V.phase!=='end');
 
 /* ---------- الرسم ---------- */
 const pill=i=>`<span class="pl" style="--p:${(V.kind==='j'?JC:COL)[i]}">${esc(V.p[i].n)}</span>`;
@@ -229,10 +229,10 @@ function render(){
   M.style.removeProperty('--rest');
   if(!V)gvOff();
   const s=V?(V.phase==='end'?'end':'game'):L||W?'lobby':'home';document.body.className='s-'+s;if(s!=='home')page=R?'on':'bots';$('ttl').textContent=KINDS[kind].name;
-  $('bQuit').hidden=s==='home';$('ttl').hidden=s==='home';$('bBoard').hidden=s!=='game';
+  $('bQuit').hidden=s==='home';$('ttl').hidden=s==='home';$('bBoard').hidden=s!=='game'||V.kind==='t';
   if(!R)$('net').hidden=true;
   const f=document.activeElement?.id,tk=[...document.querySelectorAll('.talking')].map(e=>e.dataset.s);
-  M.innerHTML=s==='home'?home():s==='lobby'?(W?waiting():lobby()):s==='end'?results():V.kind==='s'?tableS():({k:tableK,c:tableC,d:tableD,j:tableJ}[V.kind]||table)();
+  M.innerHTML=s==='home'?home():s==='lobby'?(W?waiting():lobby()):s==='end'?results():V.kind==='t'?tableT():V.kind==='s'?tableS():({k:tableK,c:tableC,d:tableD,j:tableJ}[V.kind]||table)();
   if(R){marks();tk.forEach(i=>document.querySelector(`#m [data-s="${i}"]`)?.classList.add('talking'))}
   if(f&&s==='home')$(f)?.focus();
   if(s!==scr){scr=s;M.scrollTop=0}
@@ -307,7 +307,7 @@ const badge=i=>{
   if(V.turn!==i||V.phase==='peek')return '';
   const w=i===V.me?(V.caller>=0?'دورك الأخير':'دورك'):V.drawn?(V.kk?(V.more?'سحب الأول':'سحب الثاني'):'سحب كرت'):'دوره';
   return `<span class="turn ${low()?'low':''}">${V.phase==='claim'?'رمى':w}${live_()?` <b id="clk">${V.left}</b><s style="transform:scaleX(${V.left/lim()})"></s>`:''}</span>`};
-const lim=()=>V.phase==='claim'?5:V.kind==='j'?JTIME:LIMIT,low=()=>live_()&&V.left<=(V.phase==='claim'?2:5);
+const lim=()=>V.kind==='t'?V.lim:V.phase==='claim'?5:V.kind==='j'?JTIME:LIMIT,low=()=>live_()&&V.left<=(V.phase==='claim'?2:5);
 // أماكن المستور: كم لاعب فوق وكم على كل جنب، والكروت تكبر على قد المساحة
 const SEATS=[,[1,0],[0,1],[1,1],[2,1],[3,1],[2,2],[3,2],[4,2],[5,2]];
 const seatAt=(n,q)=>{ // q: ترتيبه بعدي، من يميني
@@ -382,6 +382,7 @@ function board(){
   <tfoot><tr><td>المجموع</td>${V.p.map(x=>`<td class="${cls(x)}">${x.tot}</td>`).join('')}</tr></tfoot></table>`;
 }
 function results(){
+  if(V.kind==='t')return resultsT();
   const GOAL=KINDS[V.kind].goal,old=V.kind==='s',ix=x=>V.p.indexOf(x),o=[...V.p].sort((a,b)=>a.sum-b.sum),names=(l,w)=>l.length>1?'تعادل: '+l.map(x=>esc(x.n)).join(' و'):esc(l[0].n)+w;
   const w=o.filter(x=>x.sum===o[0].sum),mt=Math.min(...V.p.map(x=>x.tot)),out=V.p.filter(x=>x.tot>=GOAL),boss=G||R?.info?.host,T=V.kind==='j'?resultsJ():HI(V.kind)?resultsH():null;
   const lose=V.kind==='s',tie=!V.over&&V.tie?V.tie.map(i=>esc(V.p[i].n)).join(' و'):'',champ=V.over&&V.winner!=null?V.p[V.winner]:null;
@@ -457,7 +458,7 @@ const A={
   tgt(i){if(U.m==='jt')return ui('jt',{sel:U.sel,from:i});act(V.drawn.s==='R'?{a:'red',j:i}:{a:'black',i:U.sel,j:i})},
   grab(h){act({a:'jack',i:U.sel,j:U.from,h})}
 };
-Object.assign(A,jActs);
+Object.assign(A,jActs,tActs);
 M.addEventListener('keydown',e=>{const g=e.target.closest('[data-a=jm]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 M.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||(Date.now()-heldAt<350&&b.closest('.hand')))return;const k=b.dataset.k;
   if(b.dataset.a==='game'){setKind(k);page='home';note='';M.scrollTop=0;return render()}

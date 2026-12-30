@@ -41,6 +41,15 @@ button.go{background:var(--gold);color:#2b0610}
 .sadu{position:relative;z-index:3;height:22px;flex:none;background:var(--black) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Cpath d='M0 22 11 4l11 18L33 4l11 18z' fill='%23fff6ea'/%3E%3Cpath d='M6 22l5-8 5 8zM28 22l5-8 5 8z' fill='%23d3122f'/%3E%3Cpath d='M19 0h6l-3 6z' fill='%23ffc02e'/%3E%3C/svg%3E") center/44px 22px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 body.tabs{--bg:#141117;--deep:#1d1921;--soft:#bfb4c4;background:radial-gradient(circle at 50% 0,#332c38,#0c0a0e 70%)}.tabs #ttl{color:#f3d072}.tabs header button,.tabs .quick,.tabs .box{border:1px solid #d9a93a66}.tabs .quick label{color:#f3d072}.tabs #tabs{background:#08070a;border-top-color:#d9a93a66}.tabs #tabs button{color:#8d8290}.tabs #tabs [aria-current=page]{color:#f3d072}
+.kh{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0;width:100%;max-width:480px;margin:auto}.khead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--soft)}.khead b{color:var(--gold);font-size:16px}.khead .bad b{color:#ff6b7f}.kclk{position:relative;min-width:52px;text-align:center;background:#0006;border-radius:99px;overflow:hidden;padding:2px 10px}.kclk s{position:absolute;inset:auto 0 0;height:3px;background:var(--gold)}.kclk.low b{color:#ff6b7f}
+.kps{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:6px}.kp{background:#17131a;color:#fff;border:2px solid #d9a93a44;border-radius:14px;padding:5px 2px;display:grid;justify-items:center;gap:2px;min-width:0}.kp .pl{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kp small{font-size:11px;color:#bfb4c4}.kp.pick{border-color:#d9a93a}.kp.sel{background:#5a4310;border-color:#fff0b0}.kp.dead{opacity:.45}.kp.out{border-color:#e8364f}.kp.gone .pl{filter:grayscale(1)}
+.kmid{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;align-items:center;gap:8px;text-align:center}.kmid h2,.kmid h3{margin:0;font:400 24px/1.4 Lalezar,Tahoma,sans-serif}.kmid p{margin:0;color:var(--soft);font-size:15px}.kmid p.do{color:var(--gold);font-weight:600}
+.ktask{display:grid;justify-items:center;gap:8px;width:100%}.kg{display:grid;gap:8px;width:min(100%,300px);direction:ltr}.kg.c3{grid-template-columns:repeat(3,1fr);width:min(100%,240px)}.kg.c4{grid-template-columns:repeat(4,1fr)}.kg button{background:#17131a;border:2px solid #d9a93a66;border-radius:14px;min-height:56px;padding:0;color:#fff;font:400 26px/1 Lalezar,Tahoma,sans-serif;display:grid;place-items:center}.kg button.ok{background:#1d6b45}.pearl{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d9d4ea 55%,#8d86a8)}
+.kseq{display:flex;gap:8px;direction:ltr}.kseq i{font-style:normal;width:46px;height:46px;border-radius:12px;border:2px dashed #d9a93a66;display:grid;place-items:center;font-size:26px}.kseq em{font-style:normal;animation:kgone 0s forwards}@keyframes kgone{to{visibility:hidden}}
+.kcup{position:relative;width:96px;height:130px;border:4px solid #f3d072;border-top:0;border-radius:6px 6px 34px 34px;overflow:hidden}.kcup s{position:absolute;inset:auto 0 0;height:100%;background:#6b3a14;transform-origin:bottom;animation:kpour .9s linear infinite alternate}.kcup u{position:absolute;inset-inline:0;z-index:1;border-block:2px dashed #fff;background:#ffffff22}@keyframes kpour{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.kc{display:grid;justify-items:center;align-content:center;gap:4px;width:58px;height:84px;background:#17131a;border:2px solid #d9a93a;border-radius:9px;color:#f3d072}.kc svg{width:32px;height:36px}.kc b{font-size:13px}.kc.bad{color:#ff6b7f}.kcards{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.kvotes{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.kfoot{display:flex;gap:8px;align-items:center;justify-content:center}.kme{display:flex;align-items:center;gap:10px;background:#17131a;border:2px solid #d9a93a;border-radius:14px;padding:6px 14px;min-height:54px;color:#f3d072}.kme svg{width:32px;height:38px}.kme b{font:400 21px/1.3 Lalezar,Tahoma,sans-serif}.kme small{font-size:11px;color:#bfb4c4}.kme.bad{color:#ff6b7f;border-color:#e8364f}
+.kall{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:12px;margin:12px 0}.kall>div{display:grid;justify-items:center;gap:6px}
 </style>
 </head>
 <body>
@@ -75,7 +84,7 @@ button.c.pick:hover{transform:translateY(-5px)}
 <div class="sadu"></div>
 <header><button id="bQuit" hidden>خروج</button><h1 id="ttl">المستور</h1><div><button id="bMus"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button><button id="bSnd"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path id="waves"/></svg></button><button id="bBoard" hidden>الجدول</button><button id="bRules">القوانين</button><button id="bInst" class="go" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M5 20h14"/></svg>ثبّت</button></div></header>
 <main id="m"></main>
-<nav id="tabs" data-v="64" aria-label="الأقسام" hidden><button data-t="games"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الألعاب</button><button data-t="log"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الترتيب</button><button data-t="join"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>ادخل غرفة</button><button data-t="me"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>حسابي</button></nav>
+<nav id="tabs" data-v="65" aria-label="الأقسام" hidden><button data-t="games"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الألعاب</button><button data-t="log"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الترتيب</button><button data-t="join"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>ادخل غرفة</button><button data-t="me"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>حسابي</button></nav>
 </div>
 
 <style>
@@ -523,7 +532,8 @@ const KINDS = {
   k: { name: 'الكذاب', goal: 70, min: 3 },
   c: { name: 'الحكم', goal: 999, min: 2 },
   d: { name: 'الذاكرة', goal: 999, min: 2 },
-  j: { name: 'جاكارو', goal: 1, min: 2, max: 4 }
+  j: { name: 'جاكارو', goal: 1, min: 2, max: 4 },
+  t: { name: 'الخاين', goal: 1, min: 4 }
 };
 const order = c => RK.indexOf(c.r) * 4 + 'shcd'.indexOf(c.s);
 
@@ -869,6 +879,120 @@ class Jackaroo extends Table {
     return { ...this.common(seat), m: S.m, moved: S.moved, seq: S.seq, ctrl: jCtrl(S.m, seat), winner: S.winner, under: S.pile.slice(-1).map(c => ({ id: c.id, r: c.r, s: c.s })), can: moves ? { moves, ids: [...new Set(moves.map(x => x.c))] } : {} };
   }
 }
+// الخاين: لعبة أدوار بالورق. نفس واجهة Table في games.js
+const KSEC = { night: 25, dawn: 5, mission: 35, reveal: 6, vote: 60, result: 7 };
+const KWIN = 5, KFAIL = 3, KROLE = { x: 'الخاين', d: 'المحقق', g: 'الحارس', w: 'الوفي' };
+
+class Khayen extends Table {
+  deal(list, prev) {
+    this.start(list, prev, [], { clean: 0, fail: 0, night: 0, dead: [], picks: {}, cards: null, votes: null, out: -1, guard: -1 });
+    const S = this.S, n = S.p.length, roles = shuf([...'x'.repeat(n >= 8 ? 2 : 1), 'd', ...(n >= 6 ? ['g'] : [])].concat(Array(n).fill('w')).slice(0, n));
+    S.p.forEach((x, i) => { x.role = roles[i]; x.dead = false; x.seen = {}; x.last = false; x.sum = x.raw = 0; });
+    this.toNight();
+  }
+  get win() { return this.S.p.length >= 8 ? 4 : KWIN; }
+  get lose() { return this.S.p.length >= 8 ? 4 : KFAIL; }
+  get alive() { return this.S.p.map((x, i) => i).filter(i => !this.S.p[i].dead); }
+  // منو المطلوب منه يختار في هالمرحلة
+  needs(i) {
+    const S = this.S, x = S.p[i]; if (x.dead) return false;
+    if (S.phase === 'night') return x.role === 'd' || (S.night > 1 && (x.role === 'x' || x.role === 'g'));
+    return S.phase === 'mission' || S.phase === 'vote';
+  }
+  waiting() { return this.alive.filter(i => this.needs(i) && !this.isBot(i) && !(i in this.S.picks)); }
+  stage(phase, ev, f, ms) { const S = this.S; S.phase = phase; S.left = KSEC[phase]; S.ev = ev; this.later(f, ms); this.sync(); }
+  // مرحلة فيها اختيار: تخلص إذا اختاروا كلهم أو خلص الوقت
+  ask(phase, ev) {
+    const S = this.S; S.picks = {}; S.phase = phase; S.left = KSEC[phase]; S.ev = ev;
+    if (this.waiting().length) { this.stop(); S.next = null; } else this.later('close', 3500);
+    this.sync();
+  }
+  toNight() { const S = this.S; S.night++; S.cards = null; S.votes = null; S.out = -1; this.ask('night', S.night === 1 ? 'الليلة الأولى أمان، ما حد يطلع فيها' : 'الدنيا ليل... الخاين يختار ضحيته'); }
+  toMission() { this.ask('mission', 'خلّص مهمتك قبل لا يخلص الوقت'); }
+  toVote() { this.ask('vote', 'تناقشوا بالمايك، وصوّتوا منو الخاين'); }
+  // يختار بالنيابة عن البوت أو اللي ما اختار
+  auto(i) {
+    const S = this.S, x = S.p[i], others = this.alive.filter(j => j !== i), any = l => l[rnd(l.length)];
+    if (S.phase === 'mission') return this.canFail(i) && Math.random() < .6 ? 0 : 1;
+    if (S.phase === 'night') {
+      if (x.role === 'x') return any(others.filter(j => S.p[j].role !== 'x'));
+      if (x.role === 'd') { const l = others.filter(j => !(j in x.seen)); return any(l.length ? l : others); }
+      return any(this.alive.filter(j => j !== S.guard));
+    }
+    if (x.role === 'x') return any(others.filter(j => S.p[j].role !== 'x'));
+    const known = others.find(j => x.seen[j] === true); if (known !== undefined) return known;
+    const human = Object.entries(S.picks).filter(([k, v]) => !this.isBot(+k) && v >= 0 && v !== i && x.seen[v] !== false).map(([, v]) => v);
+    if (human.length && Math.random() < .5) return any(human);
+    const l = others.filter(j => x.seen[j] !== false); return Math.random() < .35 || !l.length ? -1 : any(l);
+  }
+  canFail(i) { const x = this.S.p[i]; return x.role === 'x' && !x.last; }
+  valid(i, v) {
+    const S = this.S, x = S.p[i], to = Number.isInteger(v) && S.p[v] && !S.p[v].dead;
+    if (S.phase === 'mission') return v === 1 || (v === 0 && this.canFail(i));
+    if (S.phase === 'vote') return v === -1 || (to && v !== i);
+    if (x.role === 'x') return to && S.p[v].role !== 'x';
+    if (x.role === 'd') return to && v !== i;
+    return to && v !== S.guard;
+  }
+  act(seat, m) {
+    const S = this.S; if (m?.a !== 'kp' || !S?.p[seat] || !this.needs(seat) || this.isBot(seat) || seat in S.picks || !this.valid(seat, m.v)) return;
+    S.picks[seat] = m.v;
+    if (S.phase === 'night' && S.p[seat].role === 'd') S.p[seat].seen[m.v] = S.p[m.v].role === 'x';
+    if (!this.waiting().length) this.close(); else this.sync();
+  }
+  setAway(i, away) { this.S.p[i].away = away; if (away && ['night', 'mission', 'vote'].includes(this.S.phase) && !this.waiting().length && !this.S.next) this.later('close', 2000); this.sync(); }
+  close() {
+    const S = this.S; if (!['night', 'mission', 'vote'].includes(S.phase)) return; this.stop(); S.next = null;
+    for (const i of this.alive) if (this.needs(i) && !(i in S.picks)) {
+      // الحقيقي اللي ما لحق: مهمته تنحسب شغل، وصوته تخطّي
+      const v = !this.isBot(i) && S.phase === 'mission' ? 1 : !this.isBot(i) && S.phase === 'vote' ? -1 : this.auto(i); if (v === undefined) continue; S.picks[i] = v;
+      if (S.phase === 'night' && S.p[i].role === 'd') S.p[i].seen[v] = S.p[v].role === 'x';
+    }
+    if (S.phase === 'night') this.dawn(); else if (S.phase === 'mission') this.reveal(); else this.count();
+  }
+  kill(i) { const S = this.S; S.p[i].dead = true; S.dead.push(i); S.out = i; }
+  dawn() {
+    const S = this.S, by = r => this.alive.filter(i => S.p[i].role === r && i in S.picks).map(i => S.picks[i]);
+    const hit = shuf(by('x'))[0], save = by('g')[0]; S.guard = save ?? -1; S.out = -1;
+    let ev = 'طلع الصبح، والكل بخير';
+    if (S.night > 1 && hit !== undefined) { if (hit === save) ev = 'الحارس أنقذ واحد الليلة!'; else { this.kill(hit); ev = `طلع الصبح... ${N(hit)} طلع من اللعبة|طلع ${KROLE[S.p[hit].role]}`; } }
+    this.stage('dawn', ev, 'afterDawn', 5000);
+  }
+  afterDawn() { if (!this.check()) this.toMission(); }
+  reveal() {
+    const S = this.S, l = this.alive.map(i => S.picks[i]); this.alive.forEach(i => { if (S.p[i].role === 'x') S.p[i].last = S.picks[i] === 0; });
+    S.cards = shuf(l); S.out = -1; const bad = l.filter(v => v === 0).length; if (bad) S.fail++; else S.clean++;
+    this.stage('reveal', bad ? `المهمة تخرّبت! (${bad === 1 ? 'كرت تخريب واحد' : bad + ' كروت تخريب'})` : 'المهمة نجحت!', 'afterReveal', 6000);
+  }
+  afterReveal() { if (!this.check()) this.toVote(); }
+  count() {
+    const S = this.S, c = {}; let skip = 0; for (const v of Object.values(S.picks)) if (v < 0) skip++; else c[v] = (c[v] || 0) + 1;
+    const top = Math.max(0, ...Object.values(c)), w = Object.keys(c).filter(k => c[k] === top).map(Number); S.votes = { ...S.picks }; S.out = -1;
+    let ev = 'تعادلت الأصوات، وما حد طلع';
+    if (w.length === 1 && top > skip) { this.kill(w[0]); ev = `التصويت طلّع ${N(w[0])}|طلع ${KROLE[S.p[w[0]].role]}`; } else if (skip >= top) ev = 'أغلبكم تخطّى، وما حد طلع';
+    this.stage('result', ev, 'afterVote', 7000);
+  }
+  afterVote() { if (!this.check()) this.toNight(); }
+  check() {
+    const S = this.S, x = this.alive.filter(i => S.p[i].role === 'x').length;
+    const loyal = !x || S.clean >= this.win, bad = !loyal && (S.fail >= this.lose || x >= this.alive.length - x); if (!loyal && !bad) return false;
+    S.phase = 'end'; S.next = null; S.over = true; S.winner = bad ? 1 : 0;
+    S.why = !x ? 'انكشف الخاين وطلع' : S.clean >= this.win ? `نجحت ${this.win} مهام` : S.fail >= this.lose ? `تخرّبت ${this.lose} مهام` : 'ما بقى أوفياء كفاية';
+    S.p.forEach(p => { p.sum = p.raw = (p.role === 'x') === bad ? 1 : 0; p.tot += p.sum; }); S.hist.push({ s: S.p.map(p => p.sum), d: -1 }); this.sync(); return true;
+  }
+  tick() {
+    const S = this.S; if (!S || S.phase === 'end') return; S.left = Math.max(0, S.left - 1);
+    if (!S.left && ['night', 'mission', 'vote'].includes(S.phase)) this.close();
+  }
+  view(seat) {
+    const S = this.S, v = this.common(seat), me = S.p[seat], end = S.phase === 'end', spy = me.role === 'x';
+    v.p.forEach((x, i) => { const p = S.p[i]; x.dead = p.dead; x.role = end || p.dead || i === seat || (spy && p.role === 'x') ? p.role : ''; x.done = !p.dead && S.phase !== 'night' && i in S.picks; });
+    const need = !end && this.needs(seat) && !(seat in S.picks);
+    return { ...v, turn: -1, lim: KSEC[S.phase] || 20, clean: S.clean, fail: S.fail, win: this.win, lose: this.lose, night: S.night, out: S.out, why: S.why, cards: S.phase === 'reveal' ? S.cards : null, votes: S.phase === 'result' ? S.votes : null,
+      seen: me.role === 'd' ? me.seen : {}, mine: seat in S.picks ? S.picks[seat] : null,
+      can: need ? { pick: true, fail: this.canFail(seat), ids: S.phase === 'mission' ? [] : this.alive.filter(i => this.valid(seat, i)) } : {} };
+  }
+}
 const $=i=>document.getElementById(i), M=$('m');
 const esc=t=>String(t).replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';');
 const SU={h:'♥\uFE0E',d:'♦\uFE0E',s:'♠\uFE0E',c:'♣\uFE0E'};
@@ -886,7 +1010,7 @@ const BOTS=['سالم','حمدان','راشد','مبارك','خليفة','سيف
 let seats=store.get('mst-seats')||[{n:'أنت',b:false},...BOTS.slice(0,3).map(n=>({n,b:true}))];
 seats.forEach((s,i)=>s.b=i>0);
 let kind=KINDS[store.get('mst-kind')]?store.get('mst-kind'):'m';
-const PLAY={m:Game,s:Shayeb,k:Kathab,c:Hokm,d:Memory,j:Jackaroo}, KEYS={m:'mst-g6',s:'mst-s1',k:'mst-k1',c:'mst-c1',d:'mst-d1',j:'mst-j1'};
+const PLAY={m:Game,s:Shayeb,k:Kathab,c:Hokm,d:Memory,j:Jackaroo,t:Khayen}, KEYS={m:'mst-g6',s:'mst-s1',k:'mst-k1',c:'mst-c1',d:'mst-d1',j:'mst-j1',t:'mst-t1'};
 let V=null, G=null, L=null, R=null, U={m:'',sel:-1,from:-1}, note='';
 // V: اللي أشوفه من اللعبة، G: لعبة محلية ضد البوتات، L: غرفة الانتظار، R: اتصال الغرفة
 const ONLINE=/(^|\.)pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
@@ -1102,7 +1226,8 @@ c:"<defs><radialGradient id=\"ic_bg\" cx=\".5\" cy=\".3\" r=\".85\"><stop stop-c
 d:"<defs><linearGradient id=\"id_back\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#a0132f\"/><stop offset=\"1\" stop-color=\"#4a0415\"/></linearGradient><radialGradient id=\"id_bg\" cx=\".5\" cy=\".3\" r=\".85\"><stop stop-color=\"#3a353c\"/><stop offset=\"1\" stop-color=\"#08070a\"/></radialGradient><linearGradient id=\"id_gold\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff0b0\"/><stop offset=\".35\" stop-color=\"#e3b443\"/><stop offset=\".6\" stop-color=\"#a9761c\"/><stop offset=\".8\" stop-color=\"#f3d072\"/><stop offset=\"1\" stop-color=\"#8d621a\"/></linearGradient><pattern id=\"id_lat\" width=\"6\" height=\"6\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><rect width=\"6\" height=\"6\" fill=\"none\"/><path d=\"M0 0h6M0 0v6\" stroke=\"#e3b443\" stroke-width=\".5\" opacity=\".6\"/></pattern><linearGradient id=\"id_paper\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#eae2d0\"/></linearGradient><filter id=\"id_sh\" x=\"-40%\" y=\"-40%\" width=\"190%\" height=\"200%\"><feDropShadow dx=\"2\" dy=\"4\" stdDeviation=\"2.6\" flood-opacity=\".55\"/></filter></defs><rect width=\"100\" height=\"100\" fill=\"url(#id_bg)\"/><path d=\"M0 0H100V30Q50 50 0 38z\" fill=\"#fff\" opacity=\".07\"/><g transform=\"translate(10 22) rotate(-10 19.0 28.0)\"><g filter=\"url(#id_sh)\"><rect width=\"38\" height=\"56\" rx=\"5\" fill=\"url(#id_paper)\" stroke=\"#c9bda5\" stroke-width=\".6\"/><text x=\"7.5\" y=\"12\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#b3122c\" font-family=\"Georgia,serif\">Q</text><text x=\"7.5\" y=\"21\" font-size=\"10\" text-anchor=\"middle\" fill=\"#b3122c\">♥</text><text x=\"20\" y=\"44\" font-size=\"24\" text-anchor=\"middle\" fill=\"#b3122c\">♥</text></g></g><g transform=\"translate(50 22) rotate(10 19.0 28.0)\"><g filter=\"url(#id_sh)\"><rect width=\"38\" height=\"56\" rx=\"5\" fill=\"url(#id_paper)\" stroke=\"#c9bda5\" stroke-width=\".6\"/><text x=\"7.5\" y=\"12\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#b3122c\" font-family=\"Georgia,serif\">Q</text><text x=\"7.5\" y=\"21\" font-size=\"10\" text-anchor=\"middle\" fill=\"#b3122c\">♦</text><text x=\"20\" y=\"44\" font-size=\"24\" text-anchor=\"middle\" fill=\"#b3122c\">♦</text></g></g><g transform=\"translate(31 36) rotate(0 18.0 26.0)\"><g filter=\"url(#id_sh)\"><rect width=\"36\" height=\"52\" rx=\"5\" fill=\"url(#id_back)\"/><rect x=\"3\" y=\"3\" width=\"30\" height=\"46\" rx=\"3\" fill=\"url(#id_lat)\" stroke=\"url(#id_gold)\" stroke-width=\"1.2\"/><path d=\"M18.0 17.0l7 9-7 9-7-9z\" fill=\"url(#id_gold)\"/></g></g><rect x=\"1.2\" y=\"1.2\" width=\"97.6\" height=\"97.6\" rx=\"22\" fill=\"none\" stroke=\"url(#id_gold)\" stroke-width=\"2.4\"/>",
 };
 const icon2=k=>`<span class="app" aria-hidden="true"><svg viewBox="0 0 100 100">${ART[k]}</svg></span>`;
-const TAG={j:'طلّع أحجارك ودخّلها الأمان، أنت وربعك ضد الفريق الثاني',m:'احفظ كروتك، وخل مجموعك أقل واحد',s:'تخلّص من الأزواج، ولا يبقى عندك الشايب',k:'ارمِ مقلوب وقل رقمها، واكشف الكذاب',c:'السبيت حكم ثابت، وخذ أكثر أكلات',d:'افتح كرتين متشابهين، واحفظ أماكنهم'};
+ART.t='<defs><radialGradient id="it_bg" cx=".5" cy=".3" r=".85"><stop stop-color="#3a353c"/><stop offset="1" stop-color="#08070a"/></radialGradient><linearGradient id="it_gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".4" stop-color="#e3b443"/><stop offset=".65" stop-color="#a9761c"/><stop offset="1" stop-color="#f3d072"/></linearGradient></defs><rect x="2" y="2" width="96" height="96" rx="22" fill="url(#it_bg)" stroke="url(#it_gold)" stroke-width="3"/><path d="M18 38Q50 24 82 38Q84 62 66 66Q56 66 50 56Q44 66 34 66Q16 62 18 38Z" fill="url(#it_gold)"/><path d="M27 45q9-6 16 1q-8 8-16-1zM73 45q-9-6-16 1q8 8 16-1z" fill="#08070a"/><path d="M50 70l6 6l-6 16l-6-16z" fill="#e8364f"/>';
+const TAG={t:'واحد منكم خاين... خلّصوا المهام واكشفوه',j:'طلّع أحجارك ودخّلها الأمان، أنت وربعك ضد الفريق الثاني',m:'احفظ كروتك، وخل مجموعك أقل واحد',s:'تخلّص من الأزواج، ولا يبقى عندك الشايب',k:'ارمِ مقلوب وقل رقمها، واكشف الكذاب',c:'السبيت حكم ثابت، وخذ أكثر أكلات',d:'افتح كرتين متشابهين، واحفظ أماكنهم'};
 const TB={log:'<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8 20h8M10 17h4"/>',games:'<path d="M4 7l9-3 5 13-9 3zM15 5l5 1-1 11" />',join:'<path d="M9 4L7 20M17 4l-2 16M4 9h16M3 15h16"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-9 16-9 16 0"/>'};
 /* ---------- شاشات الحكم والذاكرة ---------- */
 const floorRow=(l,f)=>`<div class="floor n${l.length>8?2:l.length>3?1:0}">${l.map(f).join('')}</div>`;
@@ -1247,6 +1372,89 @@ RULES.j=`<h2>قوانين الجاكارو</h2>
 <p><b>الأمان:</b> تدخله بالعدد المضبوط، وما تنط فوق حجرك فيه.</p>
 <p><b>إذا خلصت أحجارك:</b> تحرّك أحجار فريقك. <b>الوقت:</b> 30 ثانية.</p>
 <p><b>ممنوع:</b> تقول لخويك وش عندك من ورق، أو تلمّح له بالحركة.</p>`;
+/* ---------- لعبة الخاين: المهام والاجتماع والتصويت ---------- */
+const kIcon=(r,c)=>`<svg viewBox="-36 -40 72 80" aria-hidden="true">${r==='x'?`<path d="M-6-34Q14-8 8 14H-4Q4-8-6-34Z" fill="${c}"/><rect x="-14" y="14" width="30" height="7" rx="3" fill="${c}"/><rect x="-3" y="21" width="9" height="16" rx="3" fill="${c}"/>`:r==='d'?`<circle cx="-6" cy="-8" r="23" fill="none" stroke="${c}" stroke-width="7"/><path d="M11 9L29 30" stroke="${c}" stroke-width="10" stroke-linecap="round"/><circle cx="-6" cy="-8" r="6" fill="${c}"/>`:r==='g'?`<path d="M0-34L28-23Q28 20 0 36Q-28 20-28-23Z" fill="${c}"/>`:r==='0'?`<path d="M-24-24L24 24M24-24L-24 24" stroke="${c}" stroke-width="12" stroke-linecap="round"/>`:`<path d="M0-34L28-23Q28 20 0 36Q-28 20-28-23Z" fill="none" stroke="${c}" stroke-width="6"/><path d="M-12 0L-3 10L14-10" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`}</svg>`;
+const kCard=(r,name,cls='')=>`<span class="kc ${r==='x'||r==='0'?'bad':''} ${cls}">${kIcon(r,r==='x'||r==='0'?'#e8364f':'#f3d072')}<b>${name}</b></span>`;
+let kSel=-9,kHide=false,kt=null,kStage='';
+/* المهام: لكل لاعب مهمة، وتتغير كل جولة */
+const KTASK=['صيد اللولو','رتّب الأرقام','احفظ الترتيب','صب القهوة'],KSYM=['🌴','🐪','☕','⛵'];
+const kShuf=n=>shuf([...Array(n).keys()]);
+function kNew(key){
+  const t=(V.night+V.me)%4;kt={key,t,n:0,msg:'',done:false};
+  if(t===0)kt.at=rnd(9);
+  if(t===1)kt.order=kShuf(8);
+  if(t===2){kt.seq=Array.from({length:4},()=>rnd(4));kt.at=Date.now()}
+  if(t===3){kt.lo=55+rnd(20);kt.at=Date.now()}
+}
+const KPER=1800,kLevel=()=>{const p=(Date.now()-kt.at)%KPER/KPER;return 100*(p<.5?p*2:2-p*2)};
+function kTaskHtml(){
+  let h='';
+  if(kt.t===0)h=`<p>صيد 6 لولوات (${kt.n} من 6)</p><div class="kg c3">${Array.from({length:9},(_,i)=>`<button data-a="ktap" data-i="${i}" aria-label="خانة ${i+1}">${i===kt.at?'<span class="pearl"></span>':''}</button>`).join('')}</div>`;
+  if(kt.t===1)h=`<p>اضغط الأرقام بالترتيب من 1 إلى 8</p><div class="kg c4">${kt.order.map(i=>`<button data-a="ktap" data-i="${i}" ${i<kt.n?'class="ok"':''}>${i+1}</button>`).join('')}</div>`;
+  if(kt.t===2){const ms=Date.now()-kt.at;h=`<p>${kt.msg||'احفظ الترتيب، وبعدين اضغطه'} (${kt.n} من 4)</p><div class="kseq">${kt.seq.map((s,i)=>`<i>${i<kt.n?KSYM[s]:`<em style="animation-delay:${3000-ms}ms">${KSYM[s]}</em>`}</i>`).join('')}</div><div class="kg c4">${KSYM.map((s,i)=>`<button data-a="ktap" data-i="${i}">${s}</button>`).join('')}</div>`}
+  if(kt.t===3)h=`<p>${kt.msg||'وقّف الصب والقهوة عند الخط'}</p><div class="kcup"><u style="bottom:${kt.lo}%;height:16%"></u><s style="animation-delay:-${(Date.now()-kt.at)%KPER}ms"></s></div><button class="go" data-a="ktap" data-i="0">وقّف</button>`;
+  return `<div class="ktask"><h3>مهمتك: ${KTASK[kt.t]}</h3>${h}</div>`;
+}
+function kFinish(){
+  kt.done=true;snd('mine');
+  if(V.can.fail)return render();
+  act({a:'kp',v:1});
+}
+const tActs={
+  ktap(i){
+    if(!kt||kt.done||V.phase!=='mission')return;
+    if(kt.t===0){if(i!==kt.at)return;kt.n++;kt.at=(kt.at+1+rnd(8))%9;if(kt.n>=6)return kFinish()}
+    else if(kt.t===1){if(i!==kt.n)return;kt.n++;if(kt.n>=8)return kFinish()}
+    else if(kt.t===2){if(i===kt.seq[kt.n]){kt.n++;kt.msg='';if(kt.n>=4)return kFinish()}else{kt.n=0;kt.at=Date.now();kt.msg='غلط! شوف مرة ثانية'}}
+    else{const l=kLevel();if(l>=kt.lo-2&&l<=kt.lo+18)return kFinish();kt.msg=l<kt.lo?'ناقصة! جرّب مرة ثانية':'كبّيتها! جرّب مرة ثانية';kt.at=Date.now()}
+    render();
+  },
+  kpick(i){kSel=i;render()},
+  kgo(v){kSel=-9;act({a:'kp',v})},
+  khide(){kHide=!kHide;render()}
+};
+function tableT(){
+  const me=V.p[V.me],ph=V.phase,can=V.can,stage=`${R?.code||''}-${V.round}-${V.night}-${ph}`;
+  if(stage!==kStage){kStage=stage;kSel=-9;if(ph==='mission')kNew(stage);else snd('turn')}
+  if(ph==='mission'&&(!kt||kt.key!==stage))kNew(stage);
+  const pick=can.pick&&ph!=='mission',[ev,sub]=V.ev.split('|');
+  const who=V.p.map((x,i)=>{const ok=pick&&can.ids.includes(i),tag=ok?'button':'div',seen=V.seen[i];
+    return `<${tag} class="kp ${x.dead?'dead':''} ${x.away?'gone':''} ${kSel===i?'sel':''} ${ok?'pick':''} ${V.out===i?'out':''}" data-s="${i}" style="--p:${COL[i]}" ${ok?`data-a="kpick" data-i="${i}"`:''}>${pill(i)}<small>${x.role?KROLE[x.role]:seen===true?'خاين!':seen===false?'بريء':x.dead?'طلع':x.done?'✓ خلّص':i===V.me?'أنت':'&nbsp;'}</small></${tag}>`}).join('');
+  let mid=`<h2>${rich(ev)}</h2>${sub?`<p>${rich(sub)}</p>`:''}`,acts='';
+  if(ph==='night'){
+    if(pick){const what={x:'اختر مين تطلّعه الليلة',d:'اختر مين تشيك عليه',g:'اختر مين تحميه الليلة'}[me.role];mid+=`<p class="do">${what}</p>`;acts=`<button class="go" data-a="kgo" data-i="${kSel}" ${kSel<0?'disabled':''}>${kSel<0?'اختر لاعب':'أكّد على '+esc(V.p[kSel].n)}</button>`}
+    else mid+=`<p>${me.dead?'أنت طلعت، تفرّج ولا تتكلم':me.role==='d'&&V.mine!=null?`نتيجة الفحص: ${esc(V.p[V.mine].n)} ${V.seen[V.mine]?'هو الخاين!':'بريء'}`:'ننتظر اللي عندهم دور بالليل...'}</p>`;
+  }
+  if(ph==='mission'){
+    if(can.pick&&!kt.done)mid=kTaskHtml();
+    else if(can.pick&&can.fail){mid=`<h2>خلّصت المهمة</h2><p class="do">وش تحط عليها؟ محد بيعرف إنه منك</p>`;acts=`<button class="go" data-a="kgo" data-i="1">شغل ✓</button><button class="liar" data-a="kgo" data-i="0">تخريب ✖</button>`}
+    else mid=`<h2>${me.dead?'أنت طلعت من القيم':'ننتظر الباقين يخلصون مهامهم'}</h2>${V.mine!=null&&me.role==='x'&&!can.fail?'<p>خلصت مهمتك</p>':''}`;
+  }
+  if(ph==='reveal'&&V.cards)mid+=`<div class="kcards">${V.cards.map(c=>kCard(c?'w':'0',c?'شغل':'تخريب')).join('')}</div>`;
+  if(ph==='vote'){
+    if(pick){mid+=`<p class="do">اضغط على اللي تشك فيه، وأكّد</p>`;acts=`<button class="go" data-a="kgo" data-i="${kSel}" ${kSel<0?'disabled':''}>${kSel<0?'اختر لاعب':'صوّت على '+esc(V.p[kSel].n)}</button><button data-a="kgo" data-i="-1">تخطّي</button>`}
+    else mid+=`<p>${me.dead?'أنت طلعت، تفرّج ولا تتكلم':'صوتك وصل، ننتظر الباقين'}</p>`;
+  }
+  if(ph==='result'&&V.votes)mid+=`<ul class="kvotes">${Object.entries(V.votes).map(([a,b])=>`<li>${pill(+a)} ← ${b<0?'تخطّى':pill(b)}</li>`).join('')}</ul>`;
+  const role=kHide?`<button class="kme hid" data-a="khide"><b>كرتك مخفي، اضغط تشوفه</b></button>`:`<button class="kme ${me.role==='x'?'bad':''}" data-a="khide">${kIcon(me.role,me.role==='x'?'#e8364f':'#f3d072')}<b>أنت ${KROLE[me.role]}</b><small>اضغط للإخفاء</small></button>`;
+  return `<div class="kh"><div class="khead"><span>مهام ناجحة <b>${V.clean}/${V.win}</b></span><span class="kclk ${V.left<=5?'low':''}"><b id="clk">${V.left}</b><s style="transform:scaleX(${V.left/V.lim})"></s></span><span class="bad">تخريب <b>${V.fail}/${V.lose}</b></span></div>
+  <div class="kps">${who}</div><div class="kmid" aria-live="polite">${mid}</div><div class="acts">${acts}</div><div class="kfoot">${role}${micBtn()}</div></div>`;
+}
+function resultsT(){
+  const bad=V.winner===1,boss=G||R?.info?.host;
+  return `<h2 class="fin-t">${bad?'الخاين فاز!':'الأوفياء فازوا!'}</h2><p class="fin-s">${V.why}</p>
+  <div class="kall">${V.p.map((x,i)=>`<div>${kCard(x.role,KROLE[x.role])}${pill(i)}</div>`).join('')}</div>
+  ${R?.info?.wait?.length?`<p class="fin-s">يدخل معكم الجولة الجاية: ${R.info.wait.map(esc).join(' و')}</p>`:''}${micBtn('wide-b')}
+  <div class="acts" style="margin:0 0 20px">${boss?`<button class="go" data-a="next">قيم جديد</button><button data-a="${G?'quit':'lobby'}">تغيير اللاعبين</button>`:`<p>ننتظر ${esc(R?.info?.hostName||'صاحب الغرفة')} يبدأ قيم جديد...</p>`}</div>`;
+}
+RULES.t=`<h2>قوانين الخاين</h2>
+<p><b>الأدوار (سرية):</b> خاين واحد (واثنين من 8 لاعبين)، ومحقق، وحارس (من 6 لاعبين)، والباقي أوفياء.</p>
+<p><b>الليل:</b> الخاين يختار مين يطلع، والمحقق يشيك على واحد، والحارس يحمي واحد (وما يحمي نفس الشخص مرتين ورا بعض). أول ليلة ما حد يطلع فيها.</p>
+<p><b>المهمة:</b> كل واحد يخلّص مهمته: صيد اللولو، ترتيب الأرقام، حفظ الترتيب، أو صب القهوة. بعدها الخاين يقدر يحط «تخريب»، بس مب جولتين ورا بعض. كرت تخريب واحد يخرّب المهمة.</p>
+<p><b>الاجتماع:</b> تناقشوا بالمايك وصوّتوا. اللي له أكثر الأصوات يطلع وينكشف كرته. وإذا تعادلت أو الأغلب تخطّى، محد يطلع.</p>
+<p><b>اللي يطلع</b> ما يتكلم ولا يصوّت.</p>
+<p><b>الأوفياء يفوزون</b> إذا طلعوا الخاين، أو نجحت 5 مهام (4 من 8 لاعبين). <b>الخاين يفوز</b> إذا تخرّبت 3 مهام (4 من 8 لاعبين)، أو صار عدد الخونة مثل عدد الباقين.</p>
+<p><b>العدد:</b> من 4 إلى 10.</p>`;
 /* ---------- الصوت ---------- */
 let mute=store.get('mst-mute')===true,AC=null;
 /* ---------- الموسيقى: لحن أصلي هادي بإيقاع سوينغ بطيء (جلسة ورق)، يتولد في الجوال بدون ملفات ---------- */
@@ -1397,7 +1605,7 @@ setInterval(()=>{ // عداد الثواني. ضد البوتات يوقف إذ�
   }
   if(G)G.tick();
 },1000);
-const live_=()=>['turn','drawn','second','burn2','bot','claim'].includes(V.phase)||(!!R&&V.phase==='peek');
+const live_=()=>['turn','drawn','second','burn2','bot','claim'].includes(V.phase)||(!!R&&V.phase==='peek')||(V.kind==='t'&&V.phase!=='end');
 
 /* ---------- الرسم ---------- */
 const pill=i=>`<span class="pl" style="--p:${(V.kind==='j'?JC:COL)[i]}">${esc(V.p[i].n)}</span>`;
@@ -1432,10 +1640,10 @@ function render(){
   M.style.removeProperty('--rest');
   if(!V)gvOff();
   const s=V?(V.phase==='end'?'end':'game'):L||W?'lobby':'home';document.body.className='s-'+s;if(s!=='home')page=R?'on':'bots';$('ttl').textContent=KINDS[kind].name;
-  $('bQuit').hidden=s==='home';$('ttl').hidden=s==='home';$('bBoard').hidden=s!=='game';
+  $('bQuit').hidden=s==='home';$('ttl').hidden=s==='home';$('bBoard').hidden=s!=='game'||V.kind==='t';
   if(!R)$('net').hidden=true;
   const f=document.activeElement?.id,tk=[...document.querySelectorAll('.talking')].map(e=>e.dataset.s);
-  M.innerHTML=s==='home'?home():s==='lobby'?(W?waiting():lobby()):s==='end'?results():V.kind==='s'?tableS():({k:tableK,c:tableC,d:tableD,j:tableJ}[V.kind]||table)();
+  M.innerHTML=s==='home'?home():s==='lobby'?(W?waiting():lobby()):s==='end'?results():V.kind==='t'?tableT():V.kind==='s'?tableS():({k:tableK,c:tableC,d:tableD,j:tableJ}[V.kind]||table)();
   if(R){marks();tk.forEach(i=>document.querySelector(`#m [data-s="${i}"]`)?.classList.add('talking'))}
   if(f&&s==='home')$(f)?.focus();
   if(s!==scr){scr=s;M.scrollTop=0}
@@ -1510,7 +1718,7 @@ const badge=i=>{
   if(V.turn!==i||V.phase==='peek')return '';
   const w=i===V.me?(V.caller>=0?'دورك الأخير':'دورك'):V.drawn?(V.kk?(V.more?'سحب الأول':'سحب الثاني'):'سحب كرت'):'دوره';
   return `<span class="turn ${low()?'low':''}">${V.phase==='claim'?'رمى':w}${live_()?` <b id="clk">${V.left}</b><s style="transform:scaleX(${V.left/lim()})"></s>`:''}</span>`};
-const lim=()=>V.phase==='claim'?5:V.kind==='j'?JTIME:LIMIT,low=()=>live_()&&V.left<=(V.phase==='claim'?2:5);
+const lim=()=>V.kind==='t'?V.lim:V.phase==='claim'?5:V.kind==='j'?JTIME:LIMIT,low=()=>live_()&&V.left<=(V.phase==='claim'?2:5);
 // أماكن المستور: كم لاعب فوق وكم على كل جنب، والكروت تكبر على قد المساحة
 const SEATS=[,[1,0],[0,1],[1,1],[2,1],[3,1],[2,2],[3,2],[4,2],[5,2]];
 const seatAt=(n,q)=>{ // q: ترتيبه بعدي، من يميني
@@ -1585,6 +1793,7 @@ function board(){
   <tfoot><tr><td>المجموع</td>${V.p.map(x=>`<td class="${cls(x)}">${x.tot}</td>`).join('')}</tr></tfoot></table>`;
 }
 function results(){
+  if(V.kind==='t')return resultsT();
   const GOAL=KINDS[V.kind].goal,old=V.kind==='s',ix=x=>V.p.indexOf(x),o=[...V.p].sort((a,b)=>a.sum-b.sum),names=(l,w)=>l.length>1?'تعادل: '+l.map(x=>esc(x.n)).join(' و'):esc(l[0].n)+w;
   const w=o.filter(x=>x.sum===o[0].sum),mt=Math.min(...V.p.map(x=>x.tot)),out=V.p.filter(x=>x.tot>=GOAL),boss=G||R?.info?.host,T=V.kind==='j'?resultsJ():HI(V.kind)?resultsH():null;
   const lose=V.kind==='s',tie=!V.over&&V.tie?V.tie.map(i=>esc(V.p[i].n)).join(' و'):'',champ=V.over&&V.winner!=null?V.p[V.winner]:null;
@@ -1660,7 +1869,7 @@ const A={
   tgt(i){if(U.m==='jt')return ui('jt',{sel:U.sel,from:i});act(V.drawn.s==='R'?{a:'red',j:i}:{a:'black',i:U.sel,j:i})},
   grab(h){act({a:'jack',i:U.sel,j:U.from,h})}
 };
-Object.assign(A,jActs);
+Object.assign(A,jActs,tActs);
 M.addEventListener('keydown',e=>{const g=e.target.closest('[data-a=jm]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 M.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||(Date.now()-heldAt<350&&b.closest('.hand')))return;const k=b.dataset.k;
   if(b.dataset.a==='game'){setKind(k);page='home';note='';M.scrollTop=0;return render()}
