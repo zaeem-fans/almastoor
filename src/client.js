@@ -244,7 +244,7 @@ function render(){
   if(R){marks();tk.forEach(i=>document.querySelector(`#m [data-s="${i}"]`)?.classList.add('talking'))}
   if(f&&s==='home')$(f)?.focus();
   if(s!==scr){scr=s;M.scrollTop=0}
-  const tab=s==='home'&&TABS.includes(page);document.body.classList.toggle('tabs',tab);$('tabs').hidden=!tab;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===page?'page':'false'));
+  const tab=s==='home'&&TABS.includes(page);document.body.classList.toggle('tabs',tab);document.querySelector('meta[name=theme-color]')?.setAttribute('content',tab?'#2a242f':'#74102a');$('tabs').hidden=!tab;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===page?'page':'false'));
   if(tab){$('ttl').textContent={games:'ألعاب الورق',log:'النتايج',join:'ادخل غرفة',me:'حسابي'}[page]}
   const at=s+page;if(at!==was){if(was&&s==='home'&&M.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)M.animate(tab&&was.startsWith('home')&&TABS.includes(was.slice(4))?[{opacity:.2},{opacity:1}]:[{transform:`translateX(${tab?40:-40}px)`,opacity:.2},{transform:'none',opacity:1}],{duration:220,easing:'cubic-bezier(.2,.8,.3,1)'});was=at;M.scrollTop=0}
   if(fresh_&&(s==='home'||s==='end')&&!busy)location.reload();
@@ -255,8 +255,7 @@ const IC={ // أيقونتين الشاشة الأولى
   on:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16a34 34 0 100 68 34 34 0 000-68z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M16 50h68M50 16c-22 20-22 48 0 68M50 16c22 20 22 48 0 68" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="24" cy="74" r="13" fill="#4fd8d0"/><path d="M4 100c0-26 40-26 40 0z" fill="#4fd8d0"/><circle cx="76" cy="74" r="13" fill="#ff9a4d"/><path d="M56 100c0-26 40-26 40 0z" fill="#ff9a4d"/></svg>',
   bot:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8v14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="8" r="6" fill="#ffc02e"/><rect x="18" y="22" width="64" height="52" rx="16" fill="currentColor"/><rect x="6" y="38" width="9" height="20" rx="4" fill="currentColor"/><rect x="85" y="38" width="9" height="20" rx="4" fill="currentColor"/><circle cx="37" cy="45" r="7.5" fill="#d3122f"/><circle cx="63" cy="45" r="7.5" fill="#d3122f"/><path d="M37 61h26" stroke="#17131a" stroke-width="5" stroke-linecap="round"/><path d="M26 100c0-26 48-26 48 0z" fill="currentColor"/></svg>'};
 const LIONS_END=Date.parse('2026-12-31T04:10:00+04:00');
-const crown=w=>`<svg width="${w}" viewBox="0 0 60 40" aria-hidden="true"><defs><linearGradient id="crg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b0"/><stop offset=".5" stop-color="#d9a93a"/><stop offset="1" stop-color="#96681a"/></linearGradient></defs><path d="M6 32L2 8l16 11L30 2l12 17L58 8l-4 24z" fill="url(#crg)"/><rect x="6" y="34" width="48" height="5" rx="2" fill="url(#crg)"/></svg>`;
-const lions=()=>Date.now()<LIONS_END?`<div class="lions"><div>${crown(52)}<h2><span>أسود اللعبة</span> 🦁</h2><ul>${['أحمد سعيد','راشد سعيد','أيمن خليفة'].map(n=>`<li>${n}${crown(28)}</li>`).join('')}</ul></div></div>`:'';
+const lions=()=>Date.now()<LIONS_END?`<div class="lions"><h2>أسود اللعبة 🦁</h2><ul>${['أحمد سعيد','راشد سعيد','أيمن خليفة'].map(n=>`<li>👑 ${n}</li>`).join('')}</ul></div>`:'';
 let page='games'; // games / home / on / bots
 function home(){
   const n=kind==='j'?3:seats.length-1,err=note?`<p class="note" role="alert">${esc(note)}</p>`:'',name=`<label for="n0">اسمك</label><input id="n0" maxlength="14" value="${esc(seats[0].n)}" autocomplete="off">`;
