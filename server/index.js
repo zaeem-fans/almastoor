@@ -16,7 +16,15 @@ export class Room extends DurableObject {
       if (this.r) { this.r.ps.forEach(p => p.on = false); if (this.r.S) { this.game(); this.g.S = this.r.S; this.g.S.p.forEach((x, i) => { if (this.r.ps[i] && !this.r.ps[i].left) x.away = true; }); } }
     });
   }
-  game() { this.g = new (PLAY[this.r.kind] || Game)({ online: true, sync: () => { this.r.S = this.g.S; this.push(); } }); }
+  game() { this.g = new (PLAY[this.r.kind] || Game)({ online: true, sync: () => { this.r.S = this.g.S; this.score(); this.push(); } }); }
+  score() { // لوحة الترتيب: قيم خلص وفيه لاعبين حقيقيين على الأقل
+    const S = this.g.S, kind = this.r.kind || "m"; if (!S?.over || S.phase !== "end" || S.scored) return;
+    S.scored = true;
+    const won = i => kind === "s" ? i !== S.winner : kind === "j" ? i % 2 === S.winner : i === S.winner;
+    const all = S.p.map((x, i) => ({ n: x.n, b: x.b, w: won(i) })).filter(x => !x.b);
+    const list = all.filter(x => !/^(أنت|لاعب)( \d+)?$/.test(x.n) && !(x.n in {})).map(x => [x.n, x.w]);
+    if (S.winner != null && all.length >= 2 && list.length) this.ctx.waitUntil(this.env.VISITS.get(this.env.VISITS.idFromName("board")).add(kind, list));
+  }
   async fetch() {
     const [client, ws] = Object.values(new WebSocketPair()); ws.accept();
     const bye = () => { const id = this.ws.get(ws)?.id; if (!this.ws.delete(ws) || !id) return; this.off(id); };
@@ -143,6 +151,14 @@ export class Visits extends DurableObject {
     if (fresh && !this.busy(ip)) { v.n++; v.d++; await this.ctx.storage.put("visits", v); }
     return { n: BEFORE + v.n, d: v.d };
   }
+  // لوحة الترتيب: { الاسم: { اللعبة: [لعب، فاز] } }
+  async board() { return await this.ctx.storage.get("board") || {}; }
+  async add(kind, list) {
+    let b = await this.board();
+    for (const [n, w] of list) { const k = (b[n] ??= {})[kind] ??= [0, 0]; k[0]++; if (w) k[1]++; }
+    const all = Object.entries(b); if (all.length > 500) { const sum = x => Object.values(x).reduce((a, k) => a + k[1] * 1000 + k[0], 0); b = Object.fromEntries(all.sort((a, c) => sum(c[1]) - sum(a[1])).slice(0, 500)); }
+    await this.ctx.storage.put("board", b);
+  }
   // حد لكل شبكة في الساعة، عشان ما أحد ينفخ العداد
   busy(ip) {
     const n = Date.now(); if (this.ips.size > 5000) this.ips.clear();
@@ -154,10 +170,11 @@ export class Visits extends DurableObject {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
-    if (url.pathname === "/visits" && req.method === "POST") {
+    if ((url.pathname === "/visits" && req.method === "POST") || (url.pathname === "/board" && req.method === "GET")) {
       const o = req.headers.get("Origin") || ""; let h = ""; try { h = new URL(o).hostname; } catch {}
       if (!/^(.+\.)?(mstor|almastoor)\.pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(h)) return new Response("forbidden", { status: 403 });
-      const v = await env.VISITS.get(env.VISITS.idFromName("all")).hit(url.searchParams.get("new") === "1", req.headers.get("CF-Connecting-IP") || "?");
+      const board = url.pathname === "/board";
+      const v = board ? await env.VISITS.get(env.VISITS.idFromName("board")).board() : await env.VISITS.get(env.VISITS.idFromName("all")).hit(url.searchParams.get("new") === "1", req.headers.get("CF-Connecting-IP") || "?");
       return Response.json(v, { headers: { "cache-control": "no-store", "access-control-allow-origin": o, vary: "Origin" } });
     }
     const m = url.pathname.match(/^\/ws\/(\d{5})$/);

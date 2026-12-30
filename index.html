@@ -75,7 +75,7 @@ button.c.pick:hover{transform:translateY(-5px)}
 <div class="sadu"></div>
 <header><button id="bQuit" hidden>خروج</button><h1 id="ttl">المستور</h1><div><button id="bMus"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button><button id="bSnd"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path id="waves"/></svg></button><button id="bBoard" hidden>الجدول</button><button id="bRules">القوانين</button><button id="bInst" class="go" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M5 20h14"/></svg>ثبّت</button></div></header>
 <main id="m"></main>
-<nav id="tabs" data-v="63" aria-label="الأقسام" hidden><button data-t="games"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الألعاب</button><button data-t="log"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>النتايج</button><button data-t="join"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>ادخل غرفة</button><button data-t="me"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>حسابي</button></nav>
+<nav id="tabs" data-v="64" aria-label="الأقسام" hidden><button data-t="games"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الألعاب</button><button data-t="log"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>الترتيب</button><button data-t="join"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>ادخل غرفة</button><button data-t="me"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>حسابي</button></nav>
 </div>
 
 <style>
@@ -131,7 +131,7 @@ button:disabled{opacity:.5;cursor:default}
 #tabs button{background:none;border-radius:14px;min-height:52px;padding:4px;display:grid;justify-items:center;gap:1px;font-size:12.5px;color:#d99aa0}#tabs [aria-current=page]{color:var(--gold)}#tabs [aria-current=page] svg{fill:#ffc02e33}
 .app{display:block;aspect-ratio:1;border-radius:23%;overflow:hidden;box-shadow:0 5px 12px #0006,inset 0 0 0 1px #fff3}.app svg{display:block;width:100%;height:100%}
 .tab{width:100%;max-width:480px;margin:0 auto}
-.log{display:grid;gap:12px}.log .box{background:var(--deep);border-radius:20px;padding:12px 14px}.log h3{margin:0;font:400 22px/1.2 Lalezar,Tahoma,sans-serif}.log .hd{display:flex;gap:10px;align-items:center;margin-bottom:6px}.log .hd .app{width:44px;flex:none}.log small{display:block;font-size:12px;color:var(--soft)}.log .ln{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid #ffffff1a}.log .ln i{font-style:normal;font-size:12px;font-weight:700;background:var(--gold);color:#2b0610;border-radius:99px;padding:1px 10px;margin-inline-start:8px}.log .first{color:var(--gold)}.log .wipe{background:none;color:var(--soft);text-decoration:underline;min-height:44px}
+.lbp{display:flex;flex-direction:column;gap:8px}.bks{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:6px}.bks button{background:none;border:1px solid #d9a93a66;border-radius:99px;padding:5px 12px;font-size:14px;min-height:36px;color:var(--ink)}.bks [aria-pressed=true]{background:#f3d072;color:#1d1403}.br{display:flex;align-items:center;gap:12px;background:#17131a;border:1px solid #d9a93a55;border-radius:16px;padding:8px 14px}.br i{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#2a242f}.br i.top{background:linear-gradient(135deg,#fff0b0,#d9a93a 45%,#96681a);color:#2b1c04}.br span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 21px/1.5 Lalezar,Tahoma,sans-serif}.br b{color:#f3d072;font-size:15px;white-space:nowrap}
 .apps button:active,.modes button:active{scale:.97}.apps button,.modes button{transition:scale .12s}
 .quick{background:var(--deep);border-radius:20px;padding:8px 14px 8px 8px;display:flex;align-items:center;gap:12px;margin-bottom:12px}.quick label{font:400 21px/1 Lalezar,Tahoma,sans-serif;white-space:nowrap}.quick input{flex:1;border:0;border-radius:14px;background:var(--card);color:var(--black);min-height:48px;padding:0 10px}.quick #code{font:700 24px 'Readex Pro',Tahoma,sans-serif}.quick #code::placeholder{font-weight:400;font-size:14px}
 #who input{width:100%;font:600 18px 'Readex Pro',Tahoma,sans-serif;border:2px solid var(--deep);border-radius:12px;min-height:50px;padding:0 14px;background:#fff;color:var(--black)}#who .acts button{color:var(--ink)}#who .acts .go{color:#2b0610}
@@ -1307,27 +1307,20 @@ function snd(k){
   }catch{}
 }
 
-/* ---------- النتايج المحفوظة على الجهاز: سطر لكل قيم، ويتحدث بعد كل جولة ---------- */
-const LOG='mst-log',logs=()=>{const l=store.get(LOG);return Array.isArray(l)?l:[]};
-let wipe=false;
-function record(v){
-  if(!v.hist?.length)return;
-  const l=logs(),room=R?.code||'',h=JSON.stringify(v.hist),prev=JSON.stringify(v.hist.slice(0,-1)),same=e=>e.k===v.kind&&e.room===room;
-  if(l.some(e=>same(e)&&e.h===h))return; // نفس الجولة وصلت مرة ثانية بعد تحديث الصفحة
-  const i=v.hist.length>1?l.findIndex(e=>same(e)&&!e.over&&e.h===prev):-1;if(i>=0)l.splice(i,1);
-  l.unshift({k:v.kind,room,h,...(v.over&&v.winner!=null&&v.kind!=='s'?{w:v.winner}:{}),t:Date.now(),r:v.hist.length,over:!!v.over,me:v.me,p:v.p.map(x=>({n:x.n,tot:x.tot}))});
-  store.set(LOG,l.slice(0,100));
+/* ---------- لوحة الترتيب: عدد مرات الفوز في الغرف الأونلاين ---------- */
+let lb=null,lbErr=false,lbKind='',lbBusy=false;
+async function loadLb(){
+  if(lbBusy)return;lbBusy=true;lbErr=false;let got=null;
+  if(ONLINE)for(const s of SERVERS)try{
+    const r=await fetch(`${s.replace(/^ws/,'http')}/board`,{cache:'no-store'});if(!r.ok)continue;got=await r.json();break;
+  }catch{}
+  if(got)lb=got;else lbErr=true;lbBusy=false;if(page==='log'&&!V&&!L&&!W)render();
 }
-const lead=e=>{if(e.w!=null)return [e.w];const b=(HI(e.k)?Math.max:Math.min)(...e.p.map(x=>x.tot));return e.p.map((x,i)=>x.tot===b?i:-1).filter(i=>i>=0)};
-function logPage(){
-  const l=logs().filter(e=>KINDS[e.k]);
-  if(!l.length)return '<div class="set tab"><p class="lead">ما في نتايج لين الحين. أول ما تخلص جولة تنحفظ هني.</p></div>';
-  // نتيجتي أنا بس: اسم اللعبة، وبعدها مركزي، وبعدها نتيجتي
-  const rank=e=>{const me=e.p[e.me];if(e.w!=null&&e.w===e.me)return 1;return 1+e.p.filter((x,i)=>i!==e.me&&(HI(e.k)?x.tot>me.tot:x.tot<me.tot||i===e.w)).length};
-  const PLACE=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-  return `<div class="tab log">${l.filter(e=>e.p[e.me]).map(e=>{const r=rank(e);return `<div class="box"><div class="hd">${icon2(e.k)}<span><h3>${KINDS[e.k].name}</h3><small>${new Date(e.t).toLocaleString('ar-AE-u-nu-latn',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})} · ${e.room?'أونلاين':'ضد البوتات'}${e.over?'':' · ما خلص القيم'}</small></span></div>
-  <div class="ln ${r===1?'first':''}"><span>المركز</span><b>${PLACE[r-1]||r}</b></div><div class="ln"><span>نتيجتي</span><b>${e.p[e.me].tot}</b></div></div>`}).join('')}
-  <button class="wipe" data-a="wipe">${wipe?'اضغط مرة ثانية للمسح':'امسح النتايج'}</button></div>`;
+function lbPage(){
+  const rows=Object.entries(lb||{}).map(([n,g])=>{const l=Object.entries(g).filter(([k])=>KINDS[k]&&(!lbKind||k===lbKind));return {n,p:l.reduce((a,[,x])=>a+x[0],0),w:l.reduce((a,[,x])=>a+x[1],0)}}).filter(x=>x.p).sort((a,b)=>b.w-a.w||a.p-b.p||a.n.localeCompare(b.n,'ar'));
+  const chips=['',...Object.keys(KINDS)].map((k,i)=>`<button data-a="bk" data-i="${i}" aria-pressed="${k===lbKind}">${k?KINDS[k].name:'الكل'}</button>`).join('');
+  const body=rows.length?rows.map((x,i)=>`<div class="br"><i class="${i<3?'top':''}">${i+1}</i><span>${esc(x.n)}</span><b>${x.w} فوز</b></div>`).join(''):`<p class="lead">${board?'ما في نتايج لين الحين. العبوا قيم كامل في غرفة أونلاين، لاعبين أو أكثر، ويطلع اسمكم هني.':lbErr?'ما قدرنا نجيب اللوحة. تأكد من النت وافتحها مرة ثانية.':'لحظة...'}</p>`;
+  return `<div class="tab lbp"><div class="bks">${chips}</div>${body}</div>`;
 }
 
 /* ---------- مطرقة النيون: تدق مرتين لما لاعب ينهي الجولة ---------- */
@@ -1376,7 +1369,6 @@ function update(v){
   const o=V;V=v;if(!v.peek?.length)seen5.clear();
   if(v.tie&&v.phase!=='end'&&(!o||o.round!==v.round))toast(`الجولة الحاسمة بين ${v.tie.map(i=>v.p[i].n).join(' و')}`);
   if(!o||o.phase!==v.phase||o.turn!==v.turn||o.drawn?.id!==v.drawn?.id)U={m:'',sel:-1,from:-1};
-  if(v.phase==='end')record(v);
   if(o&&o.round===v.round&&o.hist.length===v.hist.length&&!(o.caller>=0)&&v.caller>=0&&v.phase!=='end')gavel(v.p[v.caller].n);
   const old=new Map();document.querySelectorAll('[data-c]').forEach(e=>old.set(e.dataset.c,[e.dataset.z,e.getBoundingClientRect()]));
   const deck=(v.src!=null?document.querySelector(`[data-s="${v.src}"]`):$('deck'))?.getBoundingClientRect();
@@ -1448,7 +1440,7 @@ function render(){
   if(f&&s==='home')$(f)?.focus();
   if(s!==scr){scr=s;M.scrollTop=0}
   const tab=s==='home'&&TABS.includes(page);document.body.classList.toggle('tabs',tab);document.querySelector('meta[name=theme-color]')?.setAttribute('content',tab?'#2a242f':'#74102a');$('tabs').hidden=!tab;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===page?'page':'false'));
-  if(tab){$('ttl').textContent={games:'ألعاب الورق',log:'النتايج',join:'ادخل غرفة',me:'حسابي'}[page]}
+  if(tab){$('ttl').textContent={games:'ألعاب الورق',log:'لوحة الترتيب',join:'ادخل غرفة',me:'حسابي'}[page]}
   const at=s+page;if(at!==was){if(was&&s==='home'&&M.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)M.animate(tab&&was.startsWith('home')&&TABS.includes(was.slice(4))?[{opacity:.2},{opacity:1}]:[{transform:`translateX(${tab?40:-40}px)`,opacity:.2},{transform:'none',opacity:1}],{duration:220,easing:'cubic-bezier(.2,.8,.3,1)'});was=at;M.scrollTop=0}
   if(fresh_&&(s==='home'||s==='end')&&!busy)location.reload();
   $('bInst').hidden=!(s==='home'&&page==='games'&&ONLINE&&!APP);$('bRules').hidden=tab;$('bSnd').hidden=page==='me'&&tab;$('bMus').hidden=$('bSnd').hidden||!!R;
@@ -1464,7 +1456,7 @@ function home(){
   const n=kind==='j'?3:seats.length-1,err=note?`<p class="note" role="alert">${esc(note)}</p>`:'',name=`<label for="n0">اسمك</label><input id="n0" maxlength="14" value="${esc(seats[0].n)}" autocomplete="off">`;
   if(busy&&['games','log','home','join','me'].includes(page))return '<div class="home wait"><h2>لحظة</h2><p>ندخلك الغرفة...</p></div>';
   if(page==='games')return `<div class="tab"><div class="quick"><label for="code">رقم الغرفة</label><input id="code" inputmode="numeric" maxlength="5" placeholder="اكتبه وتدخل على طول" autocomplete="off" value="${esc(wantCode)}"></div>${err}<h2 class="sec">كل الألعاب</h2><div class="apps">${Object.keys(KINDS).map(k=>`<button data-a="game" data-k="${k}">${icon2(k)}<b>${KINDS[k].name}</b></button>`).join('')}</div>${lions()}<p id="vis">${visText()}</p></div>`;
-  if(page==='log')return logPage();
+  if(page==='log')return lbPage();
   if(page==='join')return `<div class="set tab"><p class="lead">اكتب رقم الغرفة اللي وصلك من ربعك، وتدخل على نفس اللعبة.</p>${err}<div class="box">${name}<label for="code">رقم الغرفة</label><input id="code" class="huge" inputmode="numeric" maxlength="5" placeholder="•••••" autocomplete="off" value="${esc(wantCode)}"></div><button class="go" data-a="join" ${busy?'disabled':''}>${busy?'لحظة...':'ادخل الغرفة'}</button></div>`;
   if(page==='me')return `<div class="set tab"><div class="box">${name}<small>هذا الاسم يطلع لربعك في الغرف</small></div><div class="rows"><button data-a="mute"><span>الأصوات</span><i class="sw ${mute?'':'on'}"></i></button><button data-a="music"><span>الموسيقى</span><i class="sw ${music&&!mute?'on':''}"></i></button>${ONLINE&&!APP?'<button data-a="inst"><span>ثبّت اللعبة على الجوال</span><i>‹</i></button>':''}<div><span>النسخة</span><i>${VER}</i></div></div></div>`;
   if(page==='on')return `<div class="set sub"><div class="ico">${icon2(kind)}</div><h2>${KINDS[kind].name} أونلاين</h2>${name}${err}
@@ -1640,7 +1632,7 @@ addEventListener('blur',()=>cover(true));addEventListener('pagehide',()=>cover(t
 document.addEventListener('visibilitychange',()=>cover(document.hidden));$('veil').addEventListener('click',()=>cover(false));
 addEventListener('keyup',e=>{if(e.key==='PrintScreen')cover(true)});
 const A={
-  see(){},music(){$('bMus').onclick();render()},wipe(){if(wipe)store.set(LOG,[]);wipe=!wipe;render()},
+  see(){},music(){$('bMus').onclick();render()},bk(i){lbKind=['',...Object.keys(KINDS)][i]||'';render()},
   count(n){while(seats.length>n+1)seats.pop();while(seats.length<n+1)seats.push({n:BOTS.find(b=>!seats.some(s=>s.n===b))||'بوت',b:true});saveSeats();render()},
   start(){note='';local();V=null;G.deal(seats.map((s,i)=>({n:s.n.replace(/[§|]/g,'').trim()||(i?`بوت ${i}`:'أنت'),b:s.b})))},
   game(){},
@@ -1680,7 +1672,7 @@ $('bQuit').onclick=()=>{if(!V&&!L&&!W){page=page==='home'?'games':'home';note=''
 $('whoF').onsubmit=e=>{e.preventDefault();const v=$('whoN').value.trim();if(!v)return $('whoN').focus();seats[0].n=v;saveSeats();$('who').close();room(wantCode)};$('whoX').onclick=()=>$('who').close();
 $('bYes').onclick=()=>{$('sure').close();quit()};$('bNo').onclick=()=>$('sure').close();
 const icon=()=>{$('bSnd').setAttribute('aria-pressed',!mute);$('bSnd').setAttribute('aria-label',mute?'شغّل الصوت':'اقفل الصوت');$('waves').setAttribute('d',mute?'M16 9l6 6M22 9l-6 6':'M16 8.5a5 5 0 010 7M19 5.5a9 9 0 010 13')};
-document.querySelectorAll('#tabs button').forEach(b=>{b.querySelector('svg').innerHTML=TB[b.dataset.t];b.onclick=()=>{page=b.dataset.t;note='';wipe=false;render()}});
+document.querySelectorAll('#tabs button').forEach(b=>{b.querySelector('svg').innerHTML=TB[b.dataset.t];b.onclick=()=>{page=b.dataset.t;note='';if(page==='log')loadLb();render()}});
 $('bSnd').onclick=()=>{mute=!mute;store.set('mst-mute',mute);icon();snd('mine')};icon();
 addEventListener('pointerdown',wake);addEventListener('click',wake);
 const tabbed=()=>document.body.classList.contains('tabs');
