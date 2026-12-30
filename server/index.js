@@ -19,7 +19,7 @@ export class Room extends DurableObject {
   }
   game() { this.g = new (PLAY[this.r.kind] || Game)({ online: true, sync: () => { this.r.S = this.g.S; this.score(); this.push(); } }); }
   score() { // لوحة الترتيب: قيم خلص وفيه لاعبين حقيقيين على الأقل
-    const S = this.g.S, kind = this.r.kind || "m"; if (!S?.over || S.phase !== "end" || S.scored) return;
+    const S = this.g.S, kind = this.r.kind || "m"; if (kind === "t" || !S?.over || S.phase !== "end" || S.scored) return;
     S.scored = true;
     const won = i => kind === "t" ? (S.p[i].role === "x") === (S.winner === 1) : kind === "s" ? i !== S.winner : kind === "j" ? i % 2 === S.winner : i === S.winner;
     const all = S.p.map((x, i) => ({ n: x.n, b: x.b, w: won(i) })).filter(x => !x.b);
@@ -189,7 +189,8 @@ export default {
     if (!m) return new Response("المستور: خادم الغرف شغال", { status: url.pathname === "/" ? 200 : 404, headers: { "content-type": "text/plain; charset=utf-8" } });
     if (req.headers.get("Upgrade") !== "websocket") return new Response("websocket only", { status: 426 });
     const from = req.headers.get("Origin"), h = from ? new URL(from).hostname : "";
-    if (!/(^|\.)pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(h)) return new Response("forbidden", { status: 403 });
+    // tahaddi-majlis: لعبة الخاين في تحدي المجلس تستخدم نفس الغرف
+    if (!/(^|\.)pages\.dev$|^localhost$|^127\.0\.0\.1$|^tahaddi-majlis\.hmdoon99\.workers\.dev$/.test(h)) return new Response("forbidden", { status: 403 });
     return env.ROOMS.get(env.ROOMS.idFromName(m[1])).fetch(req);
   }
 };
