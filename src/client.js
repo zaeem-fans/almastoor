@@ -78,18 +78,7 @@ addEventListener('online',()=>R?.wake());
 //PARTY
 /* ---------- الصوت ---------- */
 let mute=store.get('mst-mute')===true,AC=null;
-//MUSIC
-let music=!SOLO&&store.get('mst-music')!==false,MB=null,mi=0,mt=0;
-function tune(){ // تشتغل وتوقف حسب الحال. ما تشتغل في الغرف أبداً، وتوقف مع فيديو الشرح أو التطبيق بالخلفية
-  const on=music&&!mute&&!document.hidden&&AC?.state==='running'&&!$('film').open&&!R;
-  if(!on){if(MB){MB.disconnect();MB=null}return}
-  if(!MB){MB=AC.createGain();MB.gain.value=.3;MB.connect(AC.destination);mi=0;mt=AC.currentTime+.1}
-  const table=!!V&&V.phase!=='end';
-  if(mt<AC.currentTime)mt=AC.currentTime+.05;
-  while(mt<AC.currentTime+.4){beat(AC,MB,mi,mt,table);mt+=mi++%2?.32:.46} // سوينغ: طويلة ثم قصيرة
-}
-setInterval(()=>{try{tune()}catch{}},120);
-const wake=()=>{try{if(music&&!mute)AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC&&AC.state!=='running')AC.resume()}catch{}};
+const wake=()=>{try{if(!mute)AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC&&AC.state!=='running')AC.resume()}catch{}};
 function snd(k){
   if(mute)return;
   try{
@@ -248,9 +237,9 @@ function render(){
   if(tab){$('ttl').textContent={games:'ألعاب الورق',log:'لوحة الترتيب',join:'ادخل غرفة',me:'حسابي'}[page]}
   const at=s+page;if(at!==was){if(was&&s==='home'&&M.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)M.animate(tab&&was.startsWith('home')&&TABS.includes(was.slice(4))?[{opacity:.2},{opacity:1}]:[{transform:`translateX(${tab?40:-40}px)`,opacity:.2},{transform:'none',opacity:1}],{duration:220,easing:'cubic-bezier(.2,.8,.3,1)'});was=at;M.scrollTop=0}
   if(fresh_&&(s==='home'||s==='end')&&!busy)location.reload();
-  $('bInst').hidden=!!SOLO||!(s==='home'&&page==='games'&&ONLINE&&!APP);$('bRules').hidden=tab;$('bSnd').hidden=page==='me'&&tab;$('bMus').hidden=$('bSnd').hidden||!!R;
+  $('bInst').hidden=!!SOLO||!(s==='home'&&page==='games'&&ONLINE&&!APP);$('bRules').hidden=tab;$('bSnd').hidden=page==='me'&&tab;
   $('bQuit').textContent=s==='home'?'رجوع':'خروج';if(s==='home'){$('bQuit').hidden=tab;$('ttl').hidden=!tab}
-  if(SOLO){document.body.classList.toggle('mjhome',s==='home'&&!busy);$('bMus').hidden=true}
+  if(SOLO){document.body.classList.toggle('mjhome',s==='home'&&!busy)}
 }
 const IC={ // أيقونتين الشاشة الأولى
   on:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16a34 34 0 100 68 34 34 0 000-68z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M16 50h68M50 16c-22 20-22 48 0 68M50 16c22 20 22 48 0 68" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="24" cy="74" r="13" fill="#4fd8d0"/><path d="M4 100c0-26 40-26 40 0z" fill="#4fd8d0"/><circle cx="76" cy="74" r="13" fill="#ff9a4d"/><path d="M56 100c0-26 40-26 40 0z" fill="#ff9a4d"/></svg>',
@@ -270,7 +259,7 @@ function home(){
   if(SOLO)return mjHome(name,err);
   if(page==='log')return lbPage();
   if(page==='join')return `<div class="set tab"><p class="lead">اكتب رقم الغرفة اللي وصلك من ربعك، وتدخل على نفس اللعبة.</p>${err}<div class="box">${name}<label for="code">رقم الغرفة</label><input id="code" class="huge" inputmode="numeric" maxlength="5" placeholder="•••••" autocomplete="off" value="${esc(wantCode)}"></div><button class="go" data-a="join" ${busy?'disabled':''}>${busy?'لحظة...':'ادخل الغرفة'}</button></div>`;
-  if(page==='me')return `<div class="set tab"><div class="box">${name}<small>هذا الاسم يطلع لربعك في الغرف</small></div><div class="rows"><button data-a="mute"><span>الأصوات</span><i class="sw ${mute?'':'on'}"></i></button><button data-a="music"><span>الموسيقى</span><i class="sw ${music&&!mute?'on':''}"></i></button>${ONLINE&&!APP?'<button data-a="inst"><span>ثبّت اللعبة على الجوال</span><i>‹</i></button>':''}<div><span>النسخة</span><i>${VER}</i></div></div></div>`;
+  if(page==='me')return `<div class="set tab"><div class="box">${name}<small>هذا الاسم يطلع لربعك في الغرف</small></div><div class="rows"><button data-a="mute"><span>الأصوات</span><i class="sw ${mute?'':'on'}"></i></button>${ONLINE&&!APP?'<button data-a="inst"><span>ثبّت اللعبة على الجوال</span><i>‹</i></button>':''}<div><span>النسخة</span><i>${VER}</i></div></div></div>`;
   if(page==='on')return `<div class="set sub"><div class="ico">${icon2(kind)}</div><h2>${KINDS[kind].name} أونلاين</h2>${name}${err}
     <button class="go" data-a="create" ${busy?'disabled':''}>${busy?'لحظة...':'أنشئ غرفة'}</button>
     <p class="or">أو ادخل غرفة ربعك</p>
@@ -457,7 +446,7 @@ addEventListener('blur',()=>cover(true));addEventListener('pagehide',()=>cover(t
 document.addEventListener('visibilitychange',()=>cover(document.hidden));$('veil').addEventListener('click',()=>cover(false));
 addEventListener('keyup',e=>{if(e.key==='PrintScreen')cover(true)});
 const A={
-  see(){},music(){$('bMus').onclick();render()},bk(i){lbKind=['',...LIST][i]||'';render()},
+  see(){},bk(i){lbKind=['',...LIST][i]||'';render()},
   count(n){while(seats.length>n+1)seats.pop();while(seats.length<n+1)seats.push({n:BOTS.find(b=>!seats.some(s=>s.n===b))||'بوت',b:true});saveSeats();render()},
   mjback(){if(R)R.leave();location.href='/'},
   start(){note='';local();V=null;G.deal(seats.map((s,i)=>({n:s.n.replace(/[§|]/g,'').trim()||(i?`بوت ${i}`:'أنت'),b:s.b})))},
@@ -502,8 +491,6 @@ document.querySelectorAll('#tabs button').forEach(b=>{b.querySelector('svg').inn
 $('bSnd').onclick=()=>{mute=!mute;store.set('mst-mute',mute);icon();snd('mine')};icon();
 addEventListener('pointerdown',wake);addEventListener('click',wake);
 const tabbed=()=>document.body.classList.contains('tabs');
-const note_=()=>{$('bMus').setAttribute('aria-pressed',music);$('bMus').setAttribute('aria-label',music?'اقفل الموسيقى':'شغّل الموسيقى')};
-$('bMus').onclick=()=>{if(mute){mute=false;music=true;store.set('mst-mute',false);icon()}else music=!music;store.set('mst-music',music);note_();wake();if(tabbed())render()};note_();
 $('bRules').onclick=()=>{$('rm').hidden=kind!=='m';$('rx').innerHTML=RULES[kind]||'';$('rules').showModal();$('rules').scrollTop=0};
 $('bBoard').onclick=()=>{$('bt').innerHTML=board();$('board').showModal()};
 $('bC2').onclick=()=>$('board').close();$('bClose').onclick=()=>$('rules').close();$('bVid').onclick=()=>{$('rules').close();A.video()};$('film').addEventListener('close',()=>$('vid').pause());$('bV2').onclick=()=>$('film').close();$('bInst').onclick=install;$('bI2').onclick=()=>$('inst').close();
