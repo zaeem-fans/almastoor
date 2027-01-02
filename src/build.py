@@ -2,7 +2,7 @@
 import os,json,re,sys
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 rd=lambda f:open(f,encoding='utf8').read()
-VER='71' # زيده مع كل تحديث: الجوالات تحدّث نفسها بناءً عليه
+VER='72' # زيده مع كل تحديث: الجوالات تحدّث نفسها بناءً عليه
 t=rd('src/app.html').replace('VERSION',VER).replace('<!--GAME-->','<script>\n{\n'+rd('server/engine.js').replace('export ','')+rd('server/games.js').replace('export ','').replace('import { LIMIT, SLOW, RK, N, rnd, shuf, pack, label, decide } from "./engine.js";\n','')+re.sub(r'(?m)^import .*\n','',rd('server/more.js')+rd('server/party.js')+rd('server/jackaroo.js')+rd('server/traitor.js')).replace('export ','')+rd('src/client.js').replace('//MUSIC\n',rd('src/music.js')).replace('//VOICE\n',rd('src/voice.js')).replace('//GAMES\n',rd('src/games.js')).replace('//MORE\n',rd('src/more.js')).replace('//PARTY\n',rd('src/icons.js')+rd('src/party.js')+rd('src/jackaroo.js')+rd('src/traitor.js'))+'}\n</script>')
 if len(sys.argv)>2 and sys.argv[1]=='--khayen':
     # صفحة الخاين لتحدي المجلس: ملف واحد، بدون تثبيت ولا خدمة المستور

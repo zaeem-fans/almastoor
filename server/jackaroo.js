@@ -85,7 +85,8 @@ export class Jackaroo extends Table {
   }
   moves() {
     const S = this.S, canBurn = S.p[(S.turn + 1) % 4].cards.length > 0, all = this.cur.cards.flatMap(c => jMoves(S.m, S.turn, c, canBurn));
-    return all.length ? all : this.cur.cards.map(c => ({ c: c.id, k: 'drop', after: S.m }));
+    // ما فيه حركة: يرمي ورقة وحدة يختارها، أو يحرق ورقه كله
+    return all.length ? all : [...this.cur.cards.map(c => ({ c: c.id, k: 'drop', after: S.m })), { c: this.cur.cards[0].id, k: 'dropall', after: S.m }];
   }
   begin() {
     const S = this.S; S.auto = this.isBot(S.turn); S.left = JTIME; S.phase = S.auto ? 'bot' : 'turn'; this.sync(); if (S.auto) this.later('bot', 1500 + rnd(900));
@@ -94,11 +95,11 @@ export class Jackaroo extends Table {
     const S = this.S, l = this.cur.cards, c = l.splice(l.findIndex(y => y.id === x.c), 1)[0], before = S.m;
     const v = (S.turn + 1) % 4, burnt = x.k === 'burn' ? S.p[v].cards.splice(rnd(S.p[v].cards.length), 1)[0] : null;
     if (burnt) S.pile.push(burnt);
-    if (x.k === 'drop') S.pile.push(...l.splice(0));
+    if (x.k === 'dropall') S.pile.push(...l.splice(0));
     S.m = x.after; S.pile.push(c); S.src = S.turn; S.seq++;
     S.moved = []; for (let o = 0; o < 4; o++) for (let i = 0; i < 4; i++) if (before[o][i] !== S.m[o][i]) S.moved.push({ id: o * 4 + i, from: before[o][i] });
     const ate = S.moved.filter(q => S.m[q.id >> 2][q.id & 3] < 0).map(q => N(q.id >> 2));
-    S.ev = `${late ? 'خلص الوقت! ' : ''}${N(S.turn)}${x.k === 'drop' ? ': ما فيه حركة، انحرق كل الورق' : ' '}${x.k === 'drop' ? '' : `لعب ${tag(c)}`}${ate.length ? `|أكل حجر ${ate.join(' و')}!` : x.k === 'out' ? '|طلّع حجر' : x.k === 'swap' ? '|بدّل مكانين' : x.k === 'split' ? `|قسمها ${x.n} و ${7 - x.n}` : ''}`;
+    S.ev = `${late ? 'خلص الوقت! ' : ''}${N(S.turn)}${x.k === 'dropall' ? ': ما فيه حركة، حرق كل ورقه' : x.k === 'drop' ? `: ما فيه حركة، رمى ${tag(c)}` : ` لعب ${tag(c)}`}${ate.length ? `|أكل حجر ${ate.join(' و')}!` : x.k === 'out' ? '|طلّع حجر' : x.k === 'swap' ? '|بدّل مكانين' : x.k === 'split' ? `|قسمها ${x.n} و ${7 - x.n}` : ''}`;
     if (burnt) S.ev = `${late ? 'خلص الوقت! ' : ''}${N(S.turn)} لعب ${tag(c)}|حرق ${tag(burnt)} من ${N(v)}`;
     const team = S.turn % 2; if (jDone(S.m[team]) && jDone(S.m[team + 2])) return this.win(team);
     S.phase = 'pause'; this.later('advance', 1700); this.sync();
@@ -117,11 +118,11 @@ export class Jackaroo extends Table {
   tick() { const S = this.S; if (!S || !['turn', 'bot'].includes(S.phase)) return; S.left = Math.max(0, S.left - 1); if (!S.left && this.mine(S.turn)) this.choose(true); }
   act(seat, q) {
     if (!q || q.a !== 'jk' || !this.mine(seat)) return;
-    const x = this.moves().find(y => y.c === q.c && y.k === q.k && (y.k === 'drop' || y.a === q.m && (y.b ?? null) === (q.b ?? null) && (y.n ?? null) === (q.n ?? null)));
+    const x = this.moves().find(y => y.c === q.c && y.k === q.k && (y.k === 'drop' || y.k === 'dropall' || y.a === q.m && (y.b ?? null) === (q.b ?? null) && (y.n ?? null) === (q.n ?? null)));
     if (x) this.play(x);
   }
   choose(late) {
-    const S = this.S, rate = x => jScore(x.after, S.turn) + rnd(18) + (x.k === 'burn' ? 8 : 0) - (x.k === 'drop' && 'AKJ'.includes(this.cur.cards.find(c => c.id === x.c).r) ? 30 : 0);
+    const S = this.S, rate = x => jScore(x.after, S.turn) + rnd(18) + (x.k === 'burn' ? 8 : 0) - (x.k === 'dropall' ? 200 : 0) - (x.k === 'drop' && 'AKJ'.includes(this.cur.cards.find(c => c.id === x.c).r) ? 30 : 0);
     this.play(this.moves().map(x => [rate(x), x]).sort((a, b) => b[0] - a[0])[0][1], late);
   }
   bot() { this.choose(false); }
