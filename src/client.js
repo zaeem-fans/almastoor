@@ -244,7 +244,7 @@ function render(){
   if(R){marks();tk.forEach(i=>document.querySelector(`#m [data-s="${i}"]`)?.classList.add('talking'))}
   if(f&&s==='home')$(f)?.focus();
   if(s!==scr){scr=s;M.scrollTop=0}
-  const tab=s==='home'&&TABS.includes(page);document.body.classList.toggle('tabs',tab);document.querySelector('meta[name=theme-color]')?.setAttribute('content',tab?'#2a242f':'#74102a');$('tabs').hidden=!tab;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===page?'page':'false'));
+  const tab=s==='home'&&TABS.includes(page);document.body.classList.toggle('tabs',tab);document.querySelector('meta[name=theme-color]')?.setAttribute('content',tab?'#f7f1e8':'#74102a');$('tabs').hidden=!tab;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===page?'page':'false'));
   if(tab){$('ttl').textContent={games:'ألعاب الورق',log:'لوحة الترتيب',join:'ادخل غرفة',me:'حسابي'}[page]}
   const at=s+page;if(at!==was){if(was&&s==='home'&&M.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)M.animate(tab&&was.startsWith('home')&&TABS.includes(was.slice(4))?[{opacity:.2},{opacity:1}]:[{transform:`translateX(${tab?40:-40}px)`,opacity:.2},{transform:'none',opacity:1}],{duration:220,easing:'cubic-bezier(.2,.8,.3,1)'});was=at;M.scrollTop=0}
   if(fresh_&&(s==='home'||s==='end')&&!busy)location.reload();
@@ -256,17 +256,17 @@ const IC={ // أيقونتين الشاشة الأولى
   on:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16a34 34 0 100 68 34 34 0 000-68z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M16 50h68M50 16c-22 20-22 48 0 68M50 16c22 20 22 48 0 68" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="24" cy="74" r="13" fill="#4fd8d0"/><path d="M4 100c0-26 40-26 40 0z" fill="#4fd8d0"/><circle cx="76" cy="74" r="13" fill="#ff9a4d"/><path d="M56 100c0-26 40-26 40 0z" fill="#ff9a4d"/></svg>',
   bot:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8v14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="8" r="6" fill="#ffc02e"/><rect x="18" y="22" width="64" height="52" rx="16" fill="currentColor"/><rect x="6" y="38" width="9" height="20" rx="4" fill="currentColor"/><rect x="85" y="38" width="9" height="20" rx="4" fill="currentColor"/><circle cx="37" cy="45" r="7.5" fill="#d3122f"/><circle cx="63" cy="45" r="7.5" fill="#d3122f"/><path d="M37 61h26" stroke="#17131a" stroke-width="5" stroke-linecap="round"/><path d="M26 100c0-26 48-26 48 0z" fill="currentColor"/></svg>'};
 const LIONS_END=Date.parse('2026-12-31T04:10:00+04:00');
-// الصفحة الرئيسية: المستور على منصة ذهبية، وباقي الألعاب أزرار بارزة تحته
+// الصفحة الرئيسية: المستور بطاقة كبيرة، وباقي الألعاب قائمة تحته
 const GI=['<path d="M2 16C9 6 23 6 30 16C23 26 9 26 2 16Z" fill="none" stroke="C" stroke-width="2.5"/><circle cx="16" cy="16" r="5" fill="C"/>','<path d="M4 24 2 9l8 6 6-10 6 10 8-6-2 15zM5 27h22v3H5z" fill="C"/>','<path d="M16 29C-6 14 7-2 16 9c9-11 22 5 0 20Z" fill="C"/>','<path d="M16 2c6 9 14 11 14 18 0 6-8 8-12 3l2 7h-8l2-7c-4 5-12 3-12-3C2 13 10 11 16 2Z" fill="C"/>','<path d="M16 1l11 15-11 15L5 16z" fill="C"/>','<path d="M11 2h10v9h9v10h-9v9H11v-9H2V11h9z" fill="C"/>'];
-const gold=(i,k)=>`<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="au-${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#d9a93f"/><stop offset="1" stop-color="#9a6d1c"/></linearGradient></defs>${GI[i%GI.length].replaceAll('"C"',`"url(#au-${k})"`)}</svg>`;
-const podium=()=>{const b=(k,i,c)=>`<button class="${c}" data-a="game" data-k="${k}">${gold(i,k)}<b>${KINDS[k].name}</b></button>`;
-  return `<div class="pdh"><i class="plinth"></i>${b(LIST[0],0,'pdb')}</div><h2 class="vh">باقي الألعاب</h2><div class="pods">${LIST.slice(1).map((k,i)=>b(k,i+1,'pod')).join('')}</div>`};
+const GC=['','#6b1730','#b3202c','#231a1c','#1d5c63','#7a5310'];
+const glyph=(i,col)=>`<svg viewBox="0 0 32 32" aria-hidden="true">${GI[i%GI.length].replaceAll('"C"',`"${col}"`)}</svg>`;
+const podium=()=>`<button class="ghero" data-a="game" data-k="${LIST[0]}"><span><b>${KINDS[LIST[0]].name}</b><small>اللعبة الرئيسية · العب</small></span>${glyph(0,'#f3cf6b')}</button><h2 class="vh">باقي الألعاب</h2><div class="glist">${LIST.slice(1).map((k,i)=>`<button class="grow" data-a="game" data-k="${k}"><i style="--c:${GC[(i+1)%GC.length]}">${glyph(i+1,'#fff')}</i><span><b>${KINDS[k].name}</b><small>${TAG[k]}</small></span></button>`).join('')}</div>`;
 const lions=()=>Date.now()<LIONS_END?`<div class="lions"><h2>أسود اللعبة 🦁</h2><ul>${['أحمد سعيد','راشد سعيد','أيمن خليفة'].map(n=>`<li>👑 ${n}</li>`).join('')}</ul></div>`:'';
 let page=SOLO?'home':'games'; // games / home / on / bots
 function home(){
   const n=kind==='j'?3:seats.length-1,err=note?`<p class="note" role="alert">${esc(note)}</p>`:'',name=`<label for="n0">اسمك</label><input id="n0" maxlength="14" value="${esc(seats[0].n)}" autocomplete="off">`;
   if(busy&&['games','log','home','join','me'].includes(page))return '<div class="home wait"><h2>لحظة</h2><p>ندخلك الغرفة...</p></div>';
-  if(page==='games')return `<div class="tab"><div class="quick"><label for="code">رقم الغرفة</label><input id="code" inputmode="numeric" maxlength="5" placeholder="اكتبه وتدخل على طول" autocomplete="off" value="${esc(wantCode)}"></div>${err}${podium()}${lions()}<p id="vis">${visText()}</p></div>`;
+  if(page==='games')return `<div class="tab">${err}${podium()}<div class="quick"><label for="code">رقم الغرفة</label><input id="code" inputmode="numeric" maxlength="5" placeholder="اكتبه وتدخل على طول" autocomplete="off" value="${esc(wantCode)}"></div>${lions()}<p id="vis">${visText()}</p></div>`;
   if(SOLO)return mjHome(name,err);
   if(page==='log')return lbPage();
   if(page==='join')return `<div class="set tab"><p class="lead">اكتب رقم الغرفة اللي وصلك من ربعك، وتدخل على نفس اللعبة.</p>${err}<div class="box">${name}<label for="code">رقم الغرفة</label><input id="code" class="huge" inputmode="numeric" maxlength="5" placeholder="•••••" autocomplete="off" value="${esc(wantCode)}"></div><button class="go" data-a="join" ${busy?'disabled':''}>${busy?'لحظة...':'ادخل الغرفة'}</button></div>`;
